@@ -38,14 +38,23 @@
       height: 100dvh;
     }
 
-    /* Top Switcher Bar - safe for mobile notch & touch */
+    /* Top safe-area spacer for iPhone notch / Dynamic Island */
+    .safe-top {
+      flex-shrink: 0;
+      width: 100%;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg-bar);
+      order: 0;
+    }
+
+    /* Switcher Bar: Bottom tab bar on mobile (avoids Dynamic Island), top bar on desktop */
     .hub-bar {
       flex-shrink: 0;
       width: 100%;
       background: var(--bg-bar);
-      border-bottom: 1px solid var(--border-bar);
-      padding-top: max(8px, env(safe-area-inset-top));
-      padding-bottom: 8px;
+      border-top: 1px solid var(--border-bar);
+      padding-top: 8px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
       padding-left: max(10px, env(safe-area-inset-left));
       padding-right: max(10px, env(safe-area-inset-right));
       display: flex;
@@ -55,6 +64,7 @@
       position: relative;
       z-index: 1000;
       touch-action: manipulation;
+      order: 2;
     }
 
     .hub-brand {
@@ -221,6 +231,7 @@
       background: #0B1120;
       overflow: hidden;
       z-index: 1;
+      order: 1;
     }
 
     .app-frame {
@@ -525,12 +536,25 @@
       .data-label-full { display: inline; }
     }
 
+    @media (min-width: 768px) {
+      .safe-top { display: none; }
+      .hub-bar {
+        order: 0;
+        border-top: none;
+        border-bottom: 1px solid var(--border-bar);
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+    }
+
     @media (min-width: 900px) {
       .hub-brand { display: flex; }
     }
   </style>
 </head>
 <body>
+  <div class="safe-top" aria-hidden="true"></div>
+
   <!-- Unified Selection Bar -->
   <header class="hub-bar">
     <div class="hub-brand">
