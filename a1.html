@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goethe A1 Ca Tối (22:00–00:00) – Lộ Trình 30 Đêm Đủ 4 Kỹ Năng</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #0B1120; color: #E2E8F0; }
+    .card-night { background-color: #111827; border: 1px solid #1F2937; }
+    .card-elev { background-color: #1E293B; border: 1px solid #334155; }
+    .art-der { color: #60A5FA; background-color: rgba(37, 99, 235, 0.16); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .art-die { color: #F87171; background-color: rgba(220, 38, 38, 0.16); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .art-das { color: #4ADE80; background-color: rgba(22, 163, 74, 0.16); border: 1px solid rgba(74, 222, 128, 0.35); }
+    .tab-active { background-color: #F59E0B; color: #0B1120; font-weight: 800; box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28); }
+    .tab-inactive { color: #CBD5E1; background-color: transparent; }
+    .tab-inactive:hover { background-color: #1E293B; color: #FFFFFF; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div id="standalone-nav-bar" style="background:#020617;color:#fff;padding:6px 14px;border-bottom:1px solid #1e293b;font-family:system-ui,sans-serif;font-size:12px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="./index.html" style="color:#fbbf24;font-weight:700;text-decoration:none;">← Trang chủ A1 &amp; A2</a>
+  <a href="./a2.html" style="color:#cbd5e1;font-weight:600;text-decoration:none;">Chuyển sang Học A2 sáng (06:00) →</a>
+</div>
+<script>if (window.self !== window.top) { const b = document.getElementById("standalone-nav-bar"); if (b) b.style.display = "none"; }</script>
+
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0B1120]/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow">
+            A1
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight flex items-center gap-1.5">
+              Goethe A1 Ca Tối <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">22:00–00:00</span>
+            </h1>
+            <p class="text-xs text-slate-400 hidden sm:block">30 đêm chinh phục Start Deutsch 1 · Dịu mắt ban đêm</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button type="button" data-tab="plan" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="moon" class="w-4 h-4"></i> Lộ trình 30 đêm
+          </button>
+          <button type="button" data-tab="hoeren" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="headphones" class="w-4 h-4"></i> Nghe (20')
+          </button>
+          <button type="button" data-tab="lesen" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Đọc (25')
+          </button>
+          <button type="button" data-tab="schreiben" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i> Viết (20')
+          </button>
+          <button type="button" data-tab="sprechen" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="mic" class="w-4 h-4"></i> Nói (15')
+          </button>
+        </nav>
+
+        <!-- Progress Pill + Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-full">
+            <span class="text-xs text-slate-400">Đã ôn:</span>
+            <span id="header-night-pct" class="text-xs font-extrabold text-amber-400">0/30 đêm</span>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+          <button type="button" data-tab="plan" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="moon" class="w-4 h-4"></i> Lộ trình 30 đêm
+          </button>
+          <button type="button" data-tab="hoeren" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="headphones" class="w-4 h-4"></i> Nghe (20')
+          </button>
+          <button type="button" data-tab="lesen" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Đọc (25')
+          </button>
+          <button type="button" data-tab="schreiben" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i> Viết (20')
+          </button>
+          <button type="button" data-tab="sprechen" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="mic" class="w-4 h-4"></i> Nói (15')
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Toast -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Confirm Reset Modal -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="card-elev rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade">
+        <h3 class="text-lg font-bold text-white mb-2">Đặt lại tiến độ 30 đêm?</h3>
+        <p class="text-sm text-slate-300 mb-5">Toàn bộ đánh dấu đêm học, đáp án trắc nghiệm và bài viết nháp A1 sẽ được xóa về trạng thái ban đầu.</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancel-reset-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 bg-slate-700 hover:bg-slate-600">Hủy</button>
+          <button type="button" id="confirm-reset-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500">Xác nhận xóa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Guided Night Flow Bar (22:00 -> 00:00) -->
+    <div id="night-guided-bar" class="hidden mb-5"></div>
+
+    <!-- Active View Mount -->
+    <div id="app-view" class="animate-fade"></div>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-[#0B1120] py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>Ôn luyện chuẩn cấu trúc <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong> (65' viết + 15' nói · Đậu từ 60/100 điểm).</p>
+      <p>Mã màu giống danh từ: <span class="font-bold text-blue-400">der</span> · <span class="font-bold text-red-400">die</span> · <span class="font-bold text-green-400">das</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA: GOETHE-ZERTIFIKAT A1 (22:00 - 00:00, 30 NIGHTS)
+    // =========================================================================
+    const NIGHT_SLOTS = [
+      { id: "ns-0", time: "22:00 – 22:25", startMin: 1320, endMin: 1345, durationMin: 25, isBreak: false, title: "Ca 1: Luyện Nghe A1 (Hören Teil 1–3)", skill: "Hören", actionLabel: "Vào phòng Nghe A1", tab: "hoeren", detail: "Khởi động tai với số đếm, giờ giấc, giá tiền và làm 1 bài nghe chuẩn Start Deutsch 1 (nghe 2 lần -> kiểm tra bẫy)." },
+      { id: "ns-1", time: "22:25 – 22:50", startMin: 1345, endMin: 1370, durationMin: 25, isBreak: false, title: "Ca 2: Luyện Đọc A1 (Lesen Teil 1–3)", skill: "Lesen", actionLabel: "Vào phòng Đọc A1", tab: "lesen", detail: "Đọc nhanh Email ngắn, chọn Website A/B và biển báo Richtig/Falsch. Gạch chân từ khóa phủ định (nicht, kein, nur)." },
+      { id: "ns-2", time: "22:50 – 23:00", startMin: 1370, endMin: 1380, durationMin: 10, isBreak: true, title: "Nghỉ giải lao mắt & Nghe nhẹ", skill: "Pause 10'", actionLabel: "Mở web nghe thư giãn", tab: "plan", sub: "break", detail: "Rời màn hình 10 phút, uống ngụm nước ấm, nghe nhẹ Slow German hoặc Deutschlandfunk Nova để giữ tỉnh táo." },
+      { id: "ns-3", time: "23:00 – 23:25", startMin: 1380, endMin: 1405, durationMin: 25, isBreak: false, title: "Ca 3: Luyện Viết A1 (Formular & Thư 30 từ)", skill: "Schreiben", actionLabel: "Vào phòng Viết A1", tab: "schreiben", detail: "10 phút điền chuẩn 5 ô Formular (Teil 1) + 15 phút viết 1 bức thư/tin nhắn ~30 từ đủ 3 ý bắt buộc (Teil 2)." },
+      { id: "ns-4", time: "23:25 – 23:50", startMin: 1405, endMin: 1430, durationMin: 25, isBreak: false, title: "Ca 4: Luyện Nói A1 (Sprechen Teil 1–2–3)", skill: "Sprechen", actionLabel: "Vào phòng Nói A1", tab: "sprechen", detail: "Tập tự giới thiệu + đánh vần tên + đọc số điện thoại (Teil 1), đặt câu hỏi thẻ chủ đề (Teil 2) và câu nhờ vả lịch sự (Teil 3)." },
+      { id: "ns-5", time: "23:50 – 00:00", startMin: 1430, endMin: 1440, durationMin: 10, isBreak: false, title: "Tổng kết 5 lỗi sai & Chốt đêm đi ngủ", skill: "Review", actionLabel: "Đánh dấu hoàn thành đêm nay", tab: "plan", sub: "checklist", detail: "Ghi nhanh 3–5 từ hay nhầm vào sổ tay, tích hoàn thành Đêm hôm nay rồi tắt màn hình đi ngủ đúng 00:00." }
+    ];
+
+    const BREAK_SITES = [
+      { name: "Slow German – Annik Rubens", tag: "Podcast nói chậm có lời thoại", url: "https://slowgerman.com/podcast-hoeren/", desc: "Giọng đọc chậm, êm dịu rất hợp nghe giải lao lúc 22:50." },
+      { name: "Easy German (Super Easy A1)", tag: "Video phụ đề Đức–Anh", url: "https://www.easygerman.org/", desc: "Hội thoại đời sống cực tự nhiên giúp quen phản xạ A1." },
+      { name: "Deutschlandfunk Nova", tag: "Radio nhạc Pop Đức không quảng cáo", url: "https://www.deutschlandfunknova.de/", desc: "Bật nhẹ 10 phút giúp mắt nghỉ ngơi mà tai vẫn tắm tiếng Đức." },
+      { name: "Deutsche Welle (DW) – Nicos Weg A1", tag: "Phim học tiếng Đức miễn phí", url: "https://www.dw.com/", desc: "Series phim ngắn Nicos Weg A1 bám sát 100% từ vựng thi Start Deutsch 1." }
+    ];
+
+    const NIGHT_WEEKS = [
+      {
+        week: 1, title: "Tuần 1 (Đêm 1 – Đêm 7): Nền tảng A1 & Làm chủ Teil 1",
+        goal: "Nắm chắc số đếm, giờ giấc, đánh vần, điền Formular 5/5 điểm và mẫu giới thiệu bản thân.",
+        nights: [
+          { id: "n1", label: "Đêm 1", focus: "Làm quen cấu trúc đề A1", task: "Hören Teil 1 (số & giờ) · Lesen Teil 1 (Email) · Schreiben Formular #1 · Sprechen Phần 1 (tự giới thiệu)." },
+          { id: "n2", label: "Đêm 2", focus: "Chủ đề Gia đình & Đời sống", task: "Nghe hội thoại gia đình · Đọc tin nhắn ngắn · Viết thư mời sinh nhật ~30 từ · Luyện đánh vần bảng chữ cái Đức." },
+          { id: "n3", label: "Đêm 3", focus: "Chủ đề Mua sắm & Giá tiền", task: "Nghe giá tiền & cửa hàng · Đọc quảng cáo giảm giá · Điền Formular đặt hàng · Đặt câu hỏi thẻ 'Einkaufen'." },
+          { id: "n4", label: "Đêm 4", focus: "Chủ đề Ăn uống & Nhà hàng", task: "Nghe gọi món · Đọc thực đơn & biển báo · Viết tin nhắn rủ bạn đi ăn · Luyện thẻ 'Essen & Trinken' (Teil 2)." },
+          { id: "n5", label: "Đêm 5", focus: "Chủ đề Thời gian & Lịch hẹn", task: "Nghe lịch hẹn bác sĩ · Đọc giờ mở cửa · Viết thư dời lịch hẹn · Luyện thẻ nhờ vả lịch sự Teil 3." },
+          { id: "n6", label: "Đêm 6", focus: "Tổng ôn Tuần 1 (Từ vựng + Ngữ pháp)", task: "Ôn chia động từ hiện tại, giống der/die/das, câu hỏi W-Fragen & Ja/Nein-Fragen. Làm lại câu sai." },
+          { id: "n7", label: "Đêm 7", focus: "Mini Test Tuần 1 (Full 4 kỹ năng)", task: "Thi thử 1 bộ rút gọn 80 phút (Nghe + Đọc + Viết + Nói) & chấm điểm mục tiêu ≥ 55/100." }
+        ]
+      },
+      {
+        week: 2, title: "Tuần 2 (Đêm 8 – Đêm 14): Tăng tốc Teil 2 & Teil 3",
+        goal: "Bắt trọn bẫy thông báo loa (Hören Teil 2), chọn website A/B (Lesen Teil 2) và viết thư chuẩn khung.",
+        nights: [
+          { id: "n8", label: "Đêm 8", focus: "Chủ đề Giao thông & Nhà ga", task: "Hören Teil 2 (loa nhà ga/sân bay) · Lesen Teil 3 (biển cấm/lưu ý) · Viết tin nhắn báo trễ tàu · Thẻ 'Verkehr'." },
+          { id: "n9", label: "Đêm 9", focus: "Chủ đề Du lịch & Khách sạn", task: "Nghe đặt phòng khách sạn · Đọc website du lịch A/B · Điền Formular đặt phòng · Viết Email hỏi giá phòng." },
+          { id: "n10", label: "Đêm 10", focus: "Chủ đề Nhà ở & Đồ đạc", task: "Nghe tìm phòng trọ · Đọc tin rao cho thuê · Viết thư cảm ơn lời mời tân gia · Thẻ 'Wohnen' & nhờ vả." },
+          { id: "n11", label: "Đêm 11", focus: "Chủ đề Sức khỏe & Cơ thể", task: "Nghe tin nhắn phòng khám · Đọc bảng giờ khám · Viết Email xin nghỉ học vì ốm · Tập nói câu xin phép." },
+          { id: "n12", label: "Đêm 12", focus: "Chủ đề Công việc & Trường học", task: "Nghe hỏi về nghề nghiệp · Đọc thông báo trường tiếng · Điền Formular đăng ký khóa học · Thẻ 'Beruf'." },
+          { id: "n13", label: "Đêm 13", focus: "Tổng ôn Tuần 2 & Vá lỗi bẫy", task: "Ôn Modalverben (können, müssen, wollen, möchten), Imperativ và các bẫy Richtig/Falsch hay gặp." },
+          { id: "n14", label: "Đêm 14", focus: "Mock Exam #1 (Chuẩn giờ 80')", task: "Thi thử trọn vẹn 65' viết + 15' nói đúng giờ thi thật. Mục tiêu ≥ 65/100 điểm." }
+        ]
+      },
+      {
+        week: 3, title: "Tuần 3 (Đêm 15 – Đêm 22): Luyện đề chuyên sâu từng kỹ năng",
+        goal: "Tăng tốc độ đọc hiểu, đạt tối thiểu 12/15 câu Hören & Lesen, viết thư không lỗi ngữ pháp cơ bản.",
+        nights: [
+          { id: "n15", label: "Đêm 15", focus: "Chuyên sâu Hören Teil 1–2–3", task: "Làm 2 đề Hören liên tiếp + chép chính tả đoạn sai. Tập trung bắt từ khóa thay đổi (aber, leider, doch)." },
+          { id: "n16", label: "Đêm 16", focus: "Chuyên sâu Lesen Teil 1–2–3", task: "Làm 2 đề Lesen bấm giờ 25'/đề. Luyện kỹ thuật quét từ khóa chọn website A/B trong 5 phút." },
+          { id: "n17", label: "Đêm 17", focus: "Chuyên sâu Schreiben (5 đề mẫu)", task: "Điền 2 Formular + viết 3 Email/SMS dạng hay thi nhất (xin nghỉ, đặt phòng, mời tiệc) tự kiểm lỗi." },
+          { id: "n18", label: "Đêm 18", focus: "Chuyên sâu Sprechen (Phản xạ)", task: "Tự nói liên tục 3 bộ đề Sprechen không nhìn giấy, ghi âm điện thoại và tự chấm phát âm." },
+          { id: "n19", label: "Đêm 19", focus: "Luyện đề tổng hợp #2 (Đọc + Nghe)", task: "Làm 1 đề Hören + 1 đề Lesen bấm giờ nghiêm ngặt, chữa từng câu và học từ đồng nghĩa." },
+          { id: "n20", label: "Đêm 20", focus: "Luyện đề tổng hợp #2 (Viết + Nói)", task: "Viết 1 đề Schreiben hoàn chỉnh (20') + Luyện nói 15' đủ 3 phần với đồng hồ đếm ngược." },
+          { id: "n21", label: "Đêm 21", focus: "Tổng ôn Perfekt & Giới từ A1", task: "Hệ thống hóa 30 động từ Perfekt hay gặp ở A1 và giới từ thời gian (am, um, im, von...bis)." },
+          { id: "n22", label: "Đêm 22", focus: "Mock Exam #2 (Full 4 kỹ năng)", task: "Thi thử trọn bộ Start Deutsch 1 trong 80 phút + 40 phút chữa lỗi sâu. Mục tiêu ≥ 75/100." }
+        ]
+      },
+      {
+        week: 4, title: "Tuần 4 (Đêm 23 – Đêm 30): Chạy nước rút & Tự tin đậu A1",
+        goal: "Giữ phong độ ổn định ≥ 80/100 điểm, thuộc lòng bộ khung câu ăn điểm và tâm lý vững vàng.",
+        nights: [
+          { id: "n23", label: "Đêm 23", focus: "Đề thực chiến #3 (Full 80')", task: "22:00–23:20 Thi nghiêm túc 4 kỹ năng · 23:20–00:00 Chữa đề & cập nhật sổ lỗi sai." },
+          { id: "n24", label: "Đêm 24", focus: "Đề thực chiến #4 (Full 80')", task: "22:00–23:20 Thi nghiêm túc 4 kỹ năng · 23:20–00:00 Chữa đề & viết lại bài Schreiben." },
+          { id: "n25", label: "Đêm 25", focus: "Xử lý kỹ năng điểm thấp nhất", task: "Dành trọn 2 tiếng cày lại đúng kỹ năng còn yếu nhất từ 4 đề thi thử trước." },
+          { id: "n26", label: "Đêm 26", focus: "Đề thực chiến #5 (Full 80')", task: "Thi thử đúng áp lực thời gian (chú ý 5 phút cuối chuyển đáp án sang Antwortbogen)." },
+          { id: "n27", label: "Đêm 27", focus: "Tổng duyệt Sprechen 3 phần", task: "Quét lại toàn bộ 15 thẻ hỏi-đáp Teil 2 và 12 thẻ nhờ vả Teil 3 + luyện đánh vần tên họ nhanh." },
+          { id: "n28", label: "Đêm 28", focus: "Tổng duyệt Schreiben & Redemittel", task: "Học thuộc lòng bộ câu mở đầu – kết thúc trang trọng (Sie) và thân mật (du), soát lỗi chính tả." },
+          { id: "n29", label: "Đêm 29", focus: "Đề thực chiến #6 (Tổng duyệt cuối)", task: "Làm nhẹ nhàng 1 đề cuối để chốt phong độ ≥ 80/100 điểm, không thức quá 00:00." },
+          { id: "n30", label: "Đêm 30", focus: "Ôn nhẹ & Sẵn sàng thi đậu A1!", task: "Đọc lướt sổ lỗi sai 30 phút, nghe nhẹ Slow German, chuẩn bị giấy tờ thi và ngủ sớm giữ sức!" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. START DEUTSCH 1 PRACTICE DATA (4 SKILLS)
+    // =========================================================================
+    const A1_HOEREN = [
+      {
+        id: "ah1",
+        teil: "Hören Teil 1 – Hội thoại ngắn (Chọn A, B hoặc C · Nghe 2 lần)",
+        title: "Mua vé tàu & Tìm phòng học",
+        audioText: "Nummer 1: Guten Tag, ich möchte eine Fahrkarte nach Hamburg. – Einfach oder hin und zurück? – Hin und zurück, bitte. Was kostet das? – Normalerweise 48 Euro, aber heute gibt es ein Angebot für 35 Euro. – Super, die nehme ich! ... Nummer 2: Entschuldigung, wo ist der Deutschkurs A1? Im ersten Stock? – Nein, im ersten Stock ist das Büro. Ihr Kurs ist heute im zweiten Stock, Raum 208. Der Aufzug ist leider kaputt, nehmen Sie bitte die Treppe.",
+        transcriptVi: "Câu 1: Chào cô, tôi muốn mua vé đi Hamburg. – Một chiều hay khứ hồi? – Khứ hồi ạ. Bao nhiêu tiền vậy? – Bình thường 48 Euro, nhưng hôm nay có ưu đãi chỉ 35 Euro. – Tuyệt quá, tôi lấy vé đó! ... Câu 2: Xin lỗi, lớp tiếng Đức A1 ở đâu ạ? Tầng 1 phải không? – Không, tầng 1 là văn phòng. Lớp của bạn hôm nay ở tầng 2, phòng 208. Thang máy bị hỏng rồi, bạn đi cầu thang bộ nhé.",
+        questions: [
+          {
+            id: "ah1-q1", q: "Wie viel bezahlt der Mann für die Fahrkarte?",
+            options: ["35 Euro.", "48 Euro.", "83 Euro."], correct: 0,
+            explanation: "Nhân viên bán vé nói: 'heute gibt es ein Angebot für 35 Euro' (hôm nay có giá ưu đãi 35 Euro) và người đàn ông đồng ý mua.",
+            trap: "Bẫy giá gốc: 48 Euro là giá bình thường ('normalerweise'), nhưng hôm nay được giảm còn 35 Euro.",
+            vocab: "die Fahrkarte (vé tàu/xe), hin und zurück (khứ hồi), das Angebot (ưu đãi)"
+          },
+          {
+            id: "ah1-q2", q: "Wo ist der Deutschkurs A1 heute?",
+            options: ["Im ersten Stock.", "Im zweiten Stock, Raum 208.", "Im Büro."], correct: 1,
+            explanation: "Người hướng dẫn nói rõ: 'Ihr Kurs ist heute im zweiten Stock, Raum 208.'",
+            trap: "Bẫy câu hỏi lặp lại: 'Im ersten Stock' là lời đoán sai của học viên, bị phủ định ngay bằng 'Nein, im ersten Stock ist das Büro.'",
+            vocab: "der Stock (tầng lầu), der Aufzug (thang máy), die Treppe (cầu thang bộ)"
+          }
+        ]
+      },
+      {
+        id: "ah2",
+        teil: "Hören Teil 2 – Thông báo công cộng (Đúng / Sai · Nghe 1 lần)",
+        title: "Thông báo tại nhà ga & siêu thị",
+        audioText: "Achtung am Gleis 4! Der Regionalzug nach München fährt heute nicht um 14 Uhr 15, sondern erst um 14 Uhr 35 ab. Außerdem fährt der Zug heute von Gleis 7. Bitte gehen Sie zu Gleis 7. ... Liebe Kunden, unser Supermarkt schließt heute schon um 19 Uhr. Bitte gehen Sie jetzt zur Kasse. Vielen Dank für Ihren Einkauf!",
+        transcriptVi: "Chú ý tại sân ga số 4! Chuyến tàu vùng đi München hôm nay không khởi hành lúc 14:15 mà lùi sang 14:35. Ngoài ra tàu hôm nay chạy từ sân ga số 7. Xin quý khách di chuyển sang sân ga số 7. ... Kính thưa quý khách, siêu thị chúng tôi hôm nay đóng cửa sớm lúc 19 giờ. Xin quý khách vui lòng ra quầy thanh toán ngay bây giờ!",
+        questions: [
+          {
+            id: "ah2-q1", q: "Der Zug nach München fährt heute von Gleis 4 ab.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch (Sai) – Loa thông báo đổi sân ga: 'Außerdem fährt der Zug heute von Gleis 7.'",
+            trap: "Bẫy mở đầu câu: Loa gọi 'Achtung am Gleis 4' để gọi hành khách đang đứng ở sân ga 4 đi sang sân ga 7!",
+            vocab: "das Gleis (sân ga/đường ray), abfahren (khởi hành)"
+          },
+          {
+            id: "ah2-q2", q: "Die Kunden sollen jetzt bezahlen gehen.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 0,
+            explanation: "Richtig (Đúng) – 'Bitte gehen Sie jetzt zur Kasse' đồng nghĩa với việc ra quầy thanh toán (bezahlen).",
+            trap: "Bẫy từ đồng nghĩa: Bài nghe dùng 'zur Kasse gehen', đề bài diễn đạt lại bằng 'bezahlen gehen'.",
+            vocab: "der Kunde (khách hàng), die Kasse (quầy thu ngân), schließen (đóng cửa)"
+          }
+        ]
+      },
+      {
+        id: "ah3",
+        teil: "Hören Teil 3 – Tin nhắn thoại (Chọn A, B hoặc C · Nghe 2 lần)",
+        title: "Tin nhắn hẹn gặp của bác sĩ & bạn bè",
+        audioText: "Guten Tag, hier ist die Praxis Dr. Meier. Sie haben am Dienstag um 10 Uhr einen Termin. Leider ist Herr Dr. Meier am Dienstag krank. Können Sie am Donnerstag um 11 Uhr 30 kommen? Bitte rufen Sie uns unter der Nummer 030 45 89 12 an. Auf Wiederhören!",
+        transcriptVi: "Xin chào, đây là phòng khám Bác sĩ Meier. Ông/Bà có lịch hẹn vào thứ Ba lúc 10 giờ. Rất tiếc thứ Ba bác sĩ Meier bị ốm. Ông/Bà có thể đến vào thứ Năm lúc 11:30 không? Xin vui lòng gọi lại cho chúng tôi theo số 030 45 89 12. Xin chào tạm biệt!",
+        questions: [
+          {
+            id: "ah3-q1", q: "Wann soll der Patient jetzt zum Arzt kommen?",
+            options: ["Am Dienstag um 10:00 Uhr.", "Am Donnerstag um 11:30 Uhr.", "Am Freitag um 11:30 Uhr."], correct: 1,
+            explanation: "Phòng khám đề xuất lịch mới: 'Können Sie am Donnerstag um 11 Uhr 30 kommen?'",
+            trap: "Bẫy ngày cũ vs. ngày mới: Thứ Ba 10:00 là lịch cũ bị hủy vì bác sĩ ốm.",
+            vocab: "die Praxis (phòng khám), der Termin (lịch hẹn), anrufen (gọi điện)"
+          },
+          {
+            id: "ah3-q2", q: "Welche Telefonnummer hat die Arztpraxis?",
+            options: ["030 45 89 12", "030 54 98 12", "030 45 89 21"], correct: 0,
+            explanation: "Số điện thoại đọc từng cặp hai chữ số: 0-3-0 / 45 (fünfundvierzig) / 89 (neunundachtzig) / 12 (zwölf).",
+            trap: "Bẫy đọc ngược số tiếng Đức: 45 đọc là 'fünf-und-vierzig' (5 trước 4 sau), rất dễ nghe nhầm thành 54!",
+            vocab: "die Nummer (con số), zurückrufen (gọi lại)"
+          }
+        ]
+      }
+    ];
+
+    const A1_LESEN = [
+      {
+        id: "al1",
+        teil: "Lesen Teil 1 – Email ngắn (Đúng / Sai)",
+        title: "Email mời tiệc sinh nhật của Lisa",
+        passage: "Liebe Minh,\n\nam kommenden Sonntag habe ich Geburtstag. Ich möchte gern mit dir feiern und lade dich herzlich zu meiner Party am Samstagabend ein. Wir fangen um 20 Uhr an. Es kommen viele Freunde aus dem Deutschkurs. Kannst du vielleicht einen Salat mitbringen? Getränke und Kuchen habe ich schon gekauft. Und vergiss bitte eine Jacke nicht – wir feiern draußen im Garten!\n\nBis Samstag!\nDeine Lisa",
+        questions: [
+          {
+            id: "al1-q1", q: "Die Party von Lisa ist am Sonntagabend.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch (Sai) – Sinh nhật của Lisa rơi vào Chủ Nhật ('am kommenden Sonntag'), NHƯNG bữa tiệc lại tổ chức vào tối thứ Bảy ('zu meiner Party am Samstagabend').",
+            trap: "Bẫy cực kinh điển trong Start Deutsch 1! Phân biệt ngày sinh nhật thật và ngày tổ chức tiệc.",
+            vocab: "der Geburtstag (sinh nhật), einladen (mời), draußen (ở ngoài trời)"
+          },
+          {
+            id: "al1-q2", q: "Minh soll Getränke zur Party mitbringen.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch (Sai) – Lisa nhờ mang 'einen Salat', còn đồ uống và bánh ngọt ('Getränke und Kuchen') Lisa đã mua sẵn rồi.",
+            trap: "Bẫy ghép nhầm chủ thể: Từ 'Getränke' có xuất hiện nhưng là thứ Lisa đã mua.",
+            vocab: "mitbringen (mang theo), das Getränk (đồ uống), die Jacke (áo khoác)"
+          }
+        ]
+      },
+      {
+        id: "al2",
+        teil: "Lesen Teil 2 – Chọn trang web đúng (A hoặc B)",
+        title: "Tìm thông tin thời tiết & lớp học tiếng Đức",
+        passage: "Tình huống: Bạn muốn tìm một khóa học tiếng Đức buổi tối cho người mới bắt đầu (Anfänger) ở Berlin.\n\n[Trang A] www.sprachschule-berlin-mitte.de\nIntensivkurse Deutsch A1–C1. Unterricht: Montag bis Freitag von 9:00 bis 13:00 Uhr. Kleine Gruppen, zentrale Lage.\n\n[Trang B] www.abendkurs-deutsch.de\nDeutsch für Berufstätige und Studenten in Berlin! Kurse für Anfänger (A1) und Fortgeschrittene. Montag und Mittwoch, 18:30–21:00 Uhr.",
+        questions: [
+          {
+            id: "al2-q1", q: "Welche Webseite passt für Sie? (Khóa buổi tối cho người mới bắt đầu)",
+            options: ["Trang A (sprachschule-berlin-mitte.de)", "Trang B (abendkurs-deutsch.de)"], correct: 1,
+            explanation: "Chọn Trang B vì có 'Abendkurs' (18:30–21:00 Uhr) và dạy trình độ 'Anfänger (A1)'.",
+            trap: "Trang A cũng có lớp A1 ở Berlin nhưng chỉ học buổi sáng (9:00–13:00 Uhr).",
+            vocab: "der Anfänger (người mới bắt đầu), der Abendkurs (lớp buổi tối), der Unterricht (giờ học)"
+          }
+        ]
+      },
+      {
+        id: "al3",
+        teil: "Lesen Teil 3 – Biển báo công cộng (Đúng / Sai)",
+        title: "Biển báo tại trường học & nhà ga",
+        passage: "[Biển báo 1 – Tại trung tâm tiếng Đức]\nSPRACHZENTRUM: In der 10-Uhr-Pause bekommen Sie an der Rezeption belegte Brötchen und Kaffee für 2 Euro.\n\n[Biển báo 2 – Tại phòng khám bác sĩ]\nWichtiger Hinweis: Vom 15. bis 22. August machen wir Urlaub. In dringenden Fällen gehen Sie bitte zu Dr. Weber, Bahnhofstraße 12.",
+        questions: [
+          {
+            id: "al3-q1", q: "In der Sprachschule kann man etwas zu essen kaufen.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 0,
+            explanation: "Richtig (Đúng) – Ở quầy lễ tân có bán bánh mì kẹp ('belegte Brötchen') và cà phê giá 2 Euro.",
+            trap: "Từ đồng nghĩa: 'etwas zu essen kaufen' = 'belegte Brötchen für 2 Euro bekommen'.",
+            vocab: "das Brötchen (bánh mì nhỏ), die Rezeption (quầy lễ tân)"
+          },
+          {
+            id: "al3-q2", q: "Am 18. August ist die Arztpraxis geöffnet.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch (Sai) – Từ ngày 15 đến 22 tháng 8 phòng khám nghỉ phép ('machen wir Urlaub'), nên ngày 18/8 đóng cửa.",
+            trap: "Bẫy khoảng thời gian: Ngày 18 nằm trong khoảng 15–22/8.",
+            vocab: "der Urlaub (kỳ nghỉ), geöffnet (mở cửa), der Hinweis (lưu ý/thông báo)"
+          }
+        ]
+      }
+    ];
+
+    const FORMULAR_EXERCISE = {
+      scenario: "Bạn điền phiếu đăng ký đặt phòng khách sạn giúp bạn của mình là chị **Lan Tran** (sinh ngày 14.05.1999, sống tại đường **Hauptstraße 45, 10115 Berlin**). Chị ấy muốn đi du lịch cùng chồng và 1 con nhỏ (**tổng cộng 3 người**), đến nhận phòng vào ngày **10.07.** và ở lại **4 đêm**. Chị ấy muốn thanh toán bằng **thẻ tín dụng (Kreditkarte)**.",
+      fields: [
+        { id: "f1", label: "1. Familienname / Vorname (Họ và tên)", expected: ["lan tran", "tran lan", "tran, lan"], hint: "Lan Tran" },
+        { id: "f2", label: "2. Adresse / Wohnort (Địa chỉ)", expected: ["hauptstraße 45, 10115 berlin", "hauptstrasse 45, 10115 berlin", "hauptstraße 45", "berlin"], hint: "Hauptstraße 45, 10115 Berlin" },
+        { id: "f3", label: "3. Anzahl der Personen (Số người)", expected: ["3", "drei", "3 personen"], hint: "3" },
+        { id: "f4", label: "4. Anzahl der Nächte (Số đêm lưu trú)", expected: ["4", "vier", "4 nächte"], hint: "4" },
+        { id: "f5", label: "5. Zahlungsart (Hình thức thanh toán)", expected: ["kreditkarte", "mit kreditkarte", "karte"], hint: "Kreditkarte" }
+      ]
+    };
+
+    const A1_WRITING_PROMPTS = [
+      {
+        id: "aw1",
+        title: "Đề 1: Viết Email hỏi thông tin du lịch thành phố Dresden (Trang trọng – Sie)",
+        scenario: "Bạn muốn đi du lịch Dresden vào tháng 8. Hãy viết một Email (~30 từ) gửi phòng thông tin du lịch (Touristeninformation Dresden):",
+        points: [
+          "Nói lý do viết thư (bạn muốn đi du lịch Dresden vào tháng 8).",
+          "Hỏi về khách sạn giá rẻ gần trung tâm.",
+          "Hỏi về các điểm tham quan / sự kiện văn hóa."
+        ],
+        redemittel: [
+          "Sehr geehrte Damen und Herren,",
+          "im August möchte ich nach Dresden fahren.",
+          "Können Sie mir bitte Informationen über günstige Hotels schicken?",
+          "Welche Sehenswürdigkeiten gibt es im Zentrum?",
+          "Vielen Dank! Mit freundlichen Grüßen,"
+        ],
+        model: "Sehr geehrte Damen und Herren,\n\nim August möchte ich eine Woche Urlaub in Dresden machen. Können Sie mir bitte Informationen über ein günstiges Hotel im Zentrum schicken? Außerdem möchte ich wissen, welche Sehenswürdigkeiten es gibt.\n\nVielen Dank im Voraus!\nMit freundlichen Grüßen\nMinh Nguyen",
+        modelVi: "Kính gửi Quý Ông/Bà, vào tháng 8 tôi muốn đi nghỉ một tuần tại Dresden. Quý vị có thể vui lòng gửi cho tôi thông tin về một khách sạn giá rẻ ở trung tâm không ạ? Ngoài ra tôi muốn biết có những điểm tham quan nào. Xin cảm ơn trước! Trân trọng, Minh Nguyen."
+      },
+      {
+        id: "aw2",
+        title: "Đề 2: Viết thư từ chối lời mời sinh nhật bạn thân (Thân mật – du)",
+        scenario: "Bạn của bạn tên là Tom mời bạn đến dự tiệc sinh nhật vào thứ Bảy tuần này, nhưng bạn không đi được. Hãy viết cho Tom (~30 từ):",
+        points: [
+          "Cảm ơn lời mời của Tom.",
+          "Xin lỗi và nói lý do bạn không đến được.",
+          "Đề nghị gặp nhau vào tuần sau."
+        ],
+        redemittel: [
+          "Lieber Tom,",
+          "vielen Dank für deine Einladung!",
+          "Es tut mir leid, aber am Samstag kann ich leider nicht kommen, weil ich arbeiten muss.",
+          "Hast du nächste Woche Zeit? Dann gehen wir zusammen Kaffee trinken.",
+          "Alles Gute zum Geburtstag! Liebe Grüße,"
+        ],
+        model: "Lieber Tom,\n\nvielen Dank für deine nette Einladung! Es tut mir sehr leid, aber am Samstag kann ich leider nicht kommen, weil ich meine Eltern besuche. Hast du nächste Woche Zeit? Ich wünsche dir eine tolle Party!\n\nLiebe Grüße,\nMinh",
+        modelVi: "Tom thân mến, cảm ơn lời mời dễ thương của cậu nhé! Mình rất xin lỗi nhưng thứ Bảy mình không thể đến được vì mình đi thăm bố mẹ. Tuần sau cậu có rảnh không? Chúc cậu một bữa tiệc thật vui! Thân mến, Minh."
+      }
+    ];
+
+    const A1_SPEAKING = {
+      introLines: [
+        "Hallo! Ich heiße [Tên của bạn].",
+        "Ich bin [Số tuổi] Jahre alt.",
+        "Ich komme aus Vietnam und wohne in Ho-Chi-Minh-Stadt.",
+        "Ich spreche Vietnamesisch, ein bisschen Englisch und ich lerne Deutsch.",
+        "Von Beruf bin ich [Nghề nghiệp / Schüler / Student].",
+        "Meine Hobbys sind Musik hören, lesen und Sport machen."
+      ],
+      spellWords: [
+        { word: "NGUYEN", phone: "0912 485 730" },
+        { word: "MÜNCHEN", phone: "0176 392 841" },
+        { word: "BAHNHOF", phone: "030 647 219" },
+        { word: "DEUTSCH", phone: "089 512 904" }
+      ],
+      teil2Cards: [
+        { topic: "Essen & Trinken", word: "Lieblingsessen", q: "Was ist dein Lieblingsessen?", a: "Mein Lieblingsessen ist Pho und Pizza." },
+        { topic: "Freizeit", word: "Wochenende", q: "Was machst du am Wochenende?", a: "Am Wochenende treffe ich Freunde und schlafe lange." },
+        { topic: "Einkaufen", word: "Supermarkt", q: "Wann gehst du in den Supermarkt?", a: "Ich gehe meistens am Samstagvormittag einkaufen." },
+        { topic: "Wohnen", word: "Zimmer", q: "Wie viele Zimmer hat deine Wohnung?", a: "Meine Wohnung hat drei Zimmer, eine Küche und ein Bad." },
+        { topic: "Alltag", word: "Aufstehen", q: "Wann stehst du morgens auf?", a: "Ich stehe jeden Tag um 6 Uhr auf." },
+        { topic: "Urlaub", word: "Sommer", q: "Wohin fährst du im Sommer?", a: "Im Sommer fahre ich gern ans Meer." }
+      ],
+      teil3Cards: [
+        { icon: "🪟", title: "Cửa sổ (Das Fenster)", req: "Entschuldigung, könnten Sie bitte das Fenster öffnen? Es ist sehr warm hier.", res: "Ja, natürlich! Kein Problem." },
+        { icon: "🖊️", title: "Cây bút (Der Kugelschreiber)", req: "Kannst du mir bitte deinen Kugelschreiber geben? Ich muss etwas schreiben.", res: "Ja, gern! Hier, bitte schön." },
+        { icon: "🚭", title: "Cấm hút thuốc (Nicht rauchen)", req: "Entschuldigung, rauchen Sie hier bitte nicht! Das ist verboten.", res: "Oh, tut mir leid! Ich mache die Zigarette sofort aus." },
+        { icon: "📷", title: "Máy ảnh (Foto machen)", req: "Könnten Sie bitte ein Foto von uns machen?", res: "Ja, sehr gern! Bitte lächeln!" },
+        { icon: "☕", title: "Cà phê (Kaffee)", req: "Möchtest du eine Tasse Kaffee trinken?", res: "Ja, danke! Mit ein bisschen Milch, bitte." }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE & SAFE PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = "goethe_a1_night_state_v1";
+
+    function loadState() {
+      const def = {
+        activeTab: "plan",
+        selectedWeek: 1,
+        completedNights: {},
+        completedTodaySlots: {},
+        guidedActive: false,
+        guidedSlotIdx: 0,
+        selectedHoeren: "ah1",
+        selectedLesen: "al1",
+        showTranscript: {},
+        quizAnswers: {},
+        formValues: {},
+        formChecked: false,
+        selectedWriting: "aw1",
+        writingDrafts: {},
+        writingChecks: {},
+        showWritingModel: {},
+        sprechenPart: "teil1",
+        spellIdx: 0,
+        card2Idx: 0,
+        card3Idx: 0
+      };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return Object.assign(def, JSON.parse(raw));
+      } catch (e) {}
+      return def;
+    }
+
+    let state = loadState();
+    let timer = { seconds: 25 * 60, total: 25 * 60, running: false, intervalId: null };
+    let ttsRate = 0.85;
+    let progressChart = null;
+
+    function notifyParentState() {
+      try {
+        if (window.self !== window.top) {
+          const m = typeof getMetrics === "function" ? getMetrics() : null;
+          window.parent.postMessage({ type: "study-state-updated", app: "a1", metrics: m }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      notifyParentState();
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      const el = document.createElement("div");
+      const cls = type === "success" ? "bg-emerald-600" : type === "warn" ? "bg-amber-600" : "bg-slate-800 border border-slate-600";
+      el.className = `${cls} text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xl pointer-events-auto animate-fade`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function playNightBell() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch (e) {}
+    }
+
+    function speakDE(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "de-DE";
+        u.rate = ttsRate;
+        const voices = window.speechSynthesis.getVoices();
+        const de = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+        if (de) u.voice = de;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopDE() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getMetrics() {
+      const doneNights = Object.values(state.completedNights).filter(Boolean).length;
+      const pct = Math.round((doneNights / 30) * 100);
+      const allQ = [...A1_HOEREN.flatMap(x => x.questions), ...A1_LESEN.flatMap(x => x.questions)];
+      let ans = 0, cor = 0;
+      allQ.forEach(q => {
+        if (state.quizAnswers[q.id] !== undefined) {
+          ans++;
+          if (state.quizAnswers[q.id] === q.correct) cor++;
+        }
+      });
+      const acc = ans > 0 ? Math.round((cor / ans) * 100) : 0;
+      return { doneNights, pct, hours: doneNights * 2, ans, cor, totalQ: allQ.length, acc };
+    }
+
+    // =========================================================================
+    // 4. GUIDED NIGHT FLOW ENGINE (22:00 -> 00:00)
+    // =========================================================================
+    function startNightSlot(idx) {
+      const safeIdx = Math.max(0, Math.min(idx, NIGHT_SLOTS.length - 1));
+      const slot = NIGHT_SLOTS[safeIdx];
+      state.guidedActive = true;
+      state.guidedSlotIdx = safeIdx;
+      saveState();
+
+      if (timer.intervalId) clearInterval(timer.intervalId);
+      timer.total = slot.durationMin * 60;
+      timer.seconds = slot.durationMin * 60;
+      timer.running = true;
+      timer.intervalId = setInterval(() => {
+        if (timer.seconds > 0) {
+          timer.seconds--;
+          const el = document.getElementById("night-timer-disp");
+          if (el) el.textContent = fmtTime(timer.seconds);
+        } else {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+          timer.running = false;
+          playNightBell();
+          renderGuidedBar();
+          showToast(`Hết giờ ${slot.time}! Bấm "Xong ca" để sang khung tiếp theo.`, "success");
+        }
+      }, 1000);
+
+      jumpSlotTab(safeIdx);
+      showToast(`Bắt đầu ${slot.time}: ${slot.title}`, "success");
+    }
+
+    function startNightByClock() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let idx = NIGHT_SLOTS.findIndex(s => mins >= s.startMin && mins < s.endMin);
+      if (idx === -1) {
+        idx = 0;
+        showToast("Hiện ngoài khung 22:00–00:00, tự động bắt đầu từ 22:00 (Ca 1).", "info");
+      }
+      startNightSlot(idx);
+    }
+
+    function jumpSlotTab(idx) {
+      const slot = NIGHT_SLOTS[idx];
+      if (!slot) return;
+      stopDE();
+      state.activeTab = slot.tab;
+      saveState();
+      renderApp();
+      if (slot.sub === "break") {
+        setTimeout(() => {
+          const el = document.getElementById("night-break-sites");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleNightTimer() {
+      if (timer.running) {
+        clearInterval(timer.intervalId);
+        timer.intervalId = null;
+        timer.running = false;
+      } else {
+        if (timer.seconds <= 0) timer.seconds = timer.total;
+        timer.running = true;
+        timer.intervalId = setInterval(() => {
+          if (timer.seconds > 0) {
+            timer.seconds--;
+            const el = document.getElementById("night-timer-disp");
+            if (el) el.textContent = fmtTime(timer.seconds);
+          } else {
+            clearInterval(timer.intervalId);
+            timer.intervalId = null;
+            timer.running = false;
+            playNightBell();
+            renderGuidedBar();
+            showToast("Hết giờ ca hiện tại!", "success");
+          }
+        }, 1000);
+      }
+      renderGuidedBar();
+    }
+
+    function nextNightSlot() {
+      const cur = NIGHT_SLOTS[state.guidedSlotIdx];
+      if (cur) state.completedTodaySlots[cur.id] = true;
+      playNightBell();
+      if (state.guidedSlotIdx + 1 < NIGHT_SLOTS.length) {
+        startNightSlot(state.guidedSlotIdx + 1);
+      } else {
+        if (timer.intervalId) clearInterval(timer.intervalId);
+        timer.intervalId = null;
+        timer.running = false;
+        state.guidedActive = false;
+        saveState();
+        switchTab("plan");
+        showToast("Chúc mừng! Bạn đã hoàn thành trọn vẹn ca tối 22:00–00:00. Ngủ ngon nhé!", "success");
+      }
+    }
+
+    function closeNightGuided() {
+      if (timer.intervalId) clearInterval(timer.intervalId);
+      timer.intervalId = null;
+      timer.running = false;
+      state.guidedActive = false;
+      saveState();
+      renderApp();
+    }
+
+    function renderGuidedBar() {
+      const bar = document.getElementById("night-guided-bar");
+      if (!bar) return;
+      if (!state.guidedActive) {
+        bar.classList.add("hidden");
+        bar.innerHTML = "";
+        return;
+      }
+      const idx = Math.max(0, Math.min(state.guidedSlotIdx, NIGHT_SLOTS.length - 1));
+      const s = NIGHT_SLOTS[idx];
+      const next = NIGHT_SLOTS[idx + 1];
+      bar.classList.remove("hidden");
+      bar.innerHTML = `
+        <div class="rounded-2xl p-4 sm:p-5 border shadow-xl ${s.isBreak ? 'bg-amber-950/70 border-amber-500/40' : 'bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-amber-500/40'}">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Bước ${idx + 1}/6 · ${s.time}</span>
+                <span class="text-xs font-semibold text-sky-300">${s.skill}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">${s.title}</h3>
+              <p class="text-xs text-slate-300 max-w-2xl">${s.detail}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div id="night-timer-disp" class="px-3.5 py-2 rounded-xl bg-black/50 border border-slate-700 font-mono text-lg font-extrabold text-amber-300">${fmtTime(timer.seconds)}</div>
+              <button type="button" onclick="toggleNightTimer()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                ${timer.running ? "Tạm dừng" : "Chạy giờ"}
+              </button>
+              <button type="button" onclick="jumpSlotTab(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition">
+                ${s.actionLabel}
+              </button>
+              <button type="button" onclick="nextNightSlot()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                ${next ? "Xong ca → " + next.time.split(" ")[0] : "Chốt đêm 00:00 ✓"}
+              </button>
+              <button type="button" onclick="closeNightGuided()" title="Đóng thanh hướng dẫn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. VIEW RENDERERS
+    // =========================================================================
+    function renderPlan() {
+      const m = getMetrics();
+      const wk = NIGHT_WEEKS.find(w => w.week === state.selectedWeek) || NIGHT_WEEKS[0];
+      const slotsDone = NIGHT_SLOTS.filter(s => state.completedTodaySlots[s.id]).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero -->
+          <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/30 shadow-xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                  <i data-lucide="moon-star" class="w-3.5 h-3.5"></i> Lịch ôn thi A1 chuyên biệt ca tối: 22:00 – 00:00 (2 giờ/đêm)
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">30 Đêm Chinh Phục Goethe-Zertifikat A1</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Mỗi tối đúng <strong>22:00</strong> bạn chỉ cần bấm 1 nút để chạy lần lượt đủ <strong>4 kỹ năng (Nghe 25' → Đọc 25' → Nghỉ mắt 10' → Viết 25' → Nói 25' → Chốt lỗi 10')</strong>. Giao diện nền tối giúp bảo vệ mắt và dễ ngủ lúc 00:00.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="startNightSlot(0)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg transition">
+                  <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu ca tối 22:00
+                </button>
+                <button type="button" onclick="startNightByClock()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-600 flex items-center gap-2 transition">
+                  <i data-lucide="clock" class="w-4 h-4"></i> Vào đúng giờ hiện tại
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-night rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-400 mb-1.5">TIẾN ĐỘ 30 ĐÊM</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">${m.doneNights}<span class="text-base text-slate-500">/30</span></div>
+              <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+                <div class="bg-amber-400 h-full rounded-full" style="width:${m.pct}%"></div>
+              </div>
+              <p class="text-xs text-slate-400 mt-1.5">${m.pct}% kế hoạch 1 tháng</p>
+            </div>
+            <div class="card-night rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-400 mb-1.5">GIỜ ÔN TÍCH LŨY</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">${m.hours}<span class="text-base text-slate-500">/60h</span></div>
+              <p class="text-xs text-slate-400 mt-3">Đều đặn 2 giờ/đêm</p>
+              <p class="text-xs text-slate-500">22:00 – 00:00 mỗi ngày</p>
+            </div>
+            <div class="card-night rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-400 mb-1.5">CHÍNH XÁC NGHE & ĐỌC</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">${m.ans > 0 ? m.acc + "%" : "—"}</div>
+              <p class="text-xs text-slate-400 mt-3">${m.cor}/${m.ans} câu đúng (${m.totalQ} câu mẫu)</p>
+              <p class="text-xs text-emerald-400/90">Chuẩn đậu A1: ≥ 60%</p>
+            </div>
+            <div class="card-night rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-400 mb-1.5">CA TỐI HÔM NAY</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">${slotsDone}<span class="text-base text-slate-500">/6</span></div>
+              <p class="text-xs text-slate-400 mt-3">Hoàn thành khung 22h–00h</p>
+              ${slotsDone > 0 ? `<button type="button" onclick="resetTodayNightSlots()" class="text-[11px] text-sky-400 hover:underline mt-0.5">Làm mới cho đêm mới</button>` : `<p class="text-xs text-slate-500">Chưa bắt đầu đêm nay</p>`}
+            </div>
+          </div>
+
+          <!-- Timetable (22:00-00:00) + 30-Night Roadmap -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: 22:00 - 00:00 Sequential Slots -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="card-night rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-extrabold text-white">Khung giờ chuẩn 22:00 – 00:00</h3>
+                    <p class="text-xs text-slate-400">Bấm từng ca để chạy giờ & mở thẳng bài luyện</p>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">${slotsDone}/6 ca</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${NIGHT_SLOTS.map((s, idx) => {
+                    const active = state.guidedActive && state.guidedSlotIdx === idx;
+                    const done = !!state.completedTodaySlots[s.id];
+                    return `
+                      <div class="p-3.5 rounded-xl border transition space-y-2 ${active ? 'bg-indigo-950/90 border-amber-400 ring-1 ring-amber-400/50' : done ? 'bg-emerald-950/30 border-emerald-700/50' : s.isBreak ? 'bg-amber-950/25 border-amber-700/40' : 'bg-slate-900/90 border-slate-800'}">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded ${s.isBreak ? 'bg-amber-500 text-slate-950' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">${s.time}</span>
+                            <span class="text-[11px] text-slate-400">${s.durationMin} phút</span>
+                          </div>
+                          <button type="button" onclick="toggleNightSlotDone('${s.id}')" class="text-xs font-bold ${done ? 'text-emerald-400' : 'text-slate-400 hover:text-emerald-400'}">
+                            ${done ? "✓ Đã xong" : "Đánh dấu"}
+                          </button>
+                        </div>
+                        <h4 class="text-sm font-bold ${done ? 'line-through text-slate-500' : 'text-white'}">${s.title}</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">${s.detail}</p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          <button type="button" onclick="startNightSlot(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i> ${active ? "Đang chạy" : "Bắt đầu ca"}
+                          </button>
+                          <button type="button" onclick="jumpSlotTab(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                            ${s.actionLabel} →
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <!-- Official A1 Blueprint -->
+              <div class="card-night rounded-2xl p-5 space-y-3">
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Cấu trúc thi thật Goethe-Zertifikat A1
+                </h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><strong class="text-sky-400">Hören</strong><p class="text-slate-400 mt-0.5">~20 phút · 3 phần · 25đ</p></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><strong class="text-indigo-400">Lesen</strong><p class="text-slate-400 mt-0.5">25 phút · 3 phần · 25đ</p></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><strong class="text-violet-400">Schreiben</strong><p class="text-slate-400 mt-0.5">20 phút · 2 phần · 25đ</p></div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-slate-800"><strong class="text-rose-400">Sprechen</strong><p class="text-slate-400 mt-0.5">15 phút · 3 phần · 25đ</p></div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-700/40 text-xs text-emerald-200">
+                  <strong>Điều kiện đậu Start Deutsch 1:</strong> Tổng điểm <strong>≥ 60/100 điểm</strong> (60%) và hoàn thành đủ cả 4 phần thi.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 4-Week / 30-Night Interactive Checklist + Chart -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="card-night rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-extrabold text-white">Lộ trình chi tiết 30 Đêm (4 Tuần)</h3>
+                    <p class="text-xs text-slate-400">Tích hoàn thành sau mỗi đêm học lúc 23:55</p>
+                  </div>
+                  <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                    ${NIGHT_WEEKS.map(w => {
+                      const dn = w.nights.filter(n => state.completedNights[n.id]).length;
+                      const act = w.week === state.selectedWeek;
+                      return `
+                        <button type="button" onclick="selectNightWeek(${w.week})"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold border transition shrink-0 ${act ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500/50'}">
+                          Tuần ${w.week} (${dn}/${w.nights.length})
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div class="text-sm font-extrabold text-amber-300">${wk.title}</div>
+                  <p class="text-xs text-slate-300 mt-1"><strong>Mục tiêu:</strong> ${wk.goal}</p>
+                </div>
+
+                <div class="space-y-2.5">
+                  ${wk.nights.map(n => {
+                    const ck = !!state.completedNights[n.id];
+                    return `
+                      <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${ck ? 'bg-emerald-950/35 border-emerald-700/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'}">
+                        <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleNightDone('${n.id}')" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                        <div class="flex-1">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${n.label}</span>
+                            <span class="text-sm font-bold ${ck ? 'line-through text-slate-500' : 'text-white'}">${n.focus}</span>
+                          </div>
+                          <p class="text-xs ${ck ? 'text-slate-500' : 'text-slate-300'} mt-1 leading-relaxed">${n.task}</p>
+                        </div>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <!-- Chart -->
+              <div class="card-night rounded-2xl p-5">
+                <h3 class="text-sm font-extrabold text-white mb-3">Biểu đồ hoàn thành 4 tuần (30 đêm)</h3>
+                <div class="relative h-52">
+                  <canvas id="nightProgressChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Night Break Websites -->
+          <div id="night-break-sites" class="card-night rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="radio" class="w-4 h-4 text-amber-400"></i> Web nghe giải lao 10 phút lúc 22:50 (Dịu mắt, luyện tai A1)
+                </h3>
+                <p class="text-xs text-slate-400">Mở nghe thụ động khi nghỉ giữa giờ để không mỏi mắt mà vẫn giữ mạch tiếng Đức</p>
+              </div>
+              <button type="button" id="open-reset-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
+                Đặt lại tiến độ
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${BREAK_SITES.map(b => `
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-400/60 transition flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-extrabold text-white">${b.name}</div>
+                    <div class="text-[11px] font-semibold text-amber-300 mt-0.5">${b.tag}</div>
+                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${b.desc}</p>
+                  </div>
+                  <div class="text-xs font-bold text-sky-400 flex items-center gap-1 pt-1">Mở trang nghe <i data-lucide="external-link" class="w-3 h-3"></i></div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizList(questions) {
+      return questions.map((q, idx) => {
+        const ans = state.quizAnswers[q.id];
+        const done = ans !== undefined;
+        const ok = ans === q.correct;
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+            <div class="text-sm sm:text-base font-bold text-white">Câu ${idx + 1}: ${q.q}</div>
+            <div class="space-y-2">
+              ${q.options.map((opt, oIdx) => {
+                let cls = "bg-slate-800/70 border-slate-700 text-slate-200 hover:border-amber-400";
+                if (done) {
+                  if (oIdx === q.correct) cls = "bg-emerald-950/70 border-emerald-500 text-emerald-200 font-bold";
+                  else if (oIdx === ans) cls = "bg-rose-950/70 border-rose-500 text-rose-200";
+                  else cls = "bg-slate-900 border-slate-800 text-slate-500";
+                }
+                return `
+                  <button type="button" onclick="pickQuiz('${q.id}', ${oIdx})" class="w-full text-left p-3 rounded-xl border text-sm transition flex items-center gap-3 ${cls}">
+                    <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${done ? `
+              <div class="p-4 rounded-xl border text-xs sm:text-sm space-y-1.5 animate-fade ${ok ? 'bg-emerald-950/40 border-emerald-700/60 text-emerald-100' : 'bg-rose-950/40 border-rose-700/60 text-rose-100'}">
+                <div class="font-extrabold">${ok ? "✓ Chính xác!" : "✕ Chưa đúng – Xem phân tích:"}</div>
+                <p><strong>Giải thích:</strong> ${q.explanation}</p>
+                <p><strong>Phân tích bẫy:</strong> ${q.trap}</p>
+                <p class="pt-1 border-t border-white/10 text-slate-300"><strong>Từ vựng chính:</strong> ${q.vocab}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHoeren() {
+      const task = A1_HOEREN.find(x => x.id === state.selectedHoeren) || A1_HOEREN[0];
+      const showTr = !!state.showTranscript[task.id];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 space-y-2.5">
+            <div class="card-night rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-extrabold text-white mb-2">Hören A1 – 3 Phần thi chuẩn (20 phút)</h2>
+              ${A1_HOEREN.map(t => `
+                <button type="button" onclick="selectHoeren('${t.id}')" class="w-full text-left p-3.5 rounded-xl border transition ${t.id === task.id ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold' : 'bg-slate-900 text-slate-200 border-slate-800 hover:border-slate-600'}">
+                  <div class="text-[11px] font-extrabold ${t.id === task.id ? 'text-slate-900' : 'text-sky-400'}">${t.teil}</div>
+                  <div class="text-sm font-bold mt-0.5">${t.title}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 card-night rounded-2xl p-6 space-y-5">
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-950 to-slate-900 border border-indigo-500/30 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-amber-300">${task.teil}</span>
+                  <h3 class="text-lg font-extrabold text-white mt-0.5">${task.title}</h3>
+                </div>
+                <div class="flex bg-black/30 p-1 rounded-lg border border-slate-700">
+                  <button type="button" onclick="setRate(0.75)" class="px-2.5 py-1 rounded text-xs font-bold ${ttsRate === 0.75 ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">0.75x Chậm</button>
+                  <button type="button" onclick="setRate(0.95)" class="px-2.5 py-1 rounded text-xs font-bold ${ttsRate !== 0.75 ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">1.0x Chuẩn</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="speakDE('${task.audioText.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                  <i data-lucide="play" class="w-4 h-4"></i> Nghe bài đọc tiếng Đức
+                </button>
+                <button type="button" onclick="stopDE()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">Dừng</button>
+                <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
+                  ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
+                </button>
+              </div>
+              ${showTr ? `
+                <div class="p-4 rounded-xl bg-black/40 border border-slate-700 text-xs sm:text-sm space-y-2 animate-fade">
+                  <p class="text-slate-200 leading-relaxed"><strong>Deutsch:</strong> ${task.audioText}</p>
+                  <p class="text-sky-200 leading-relaxed pt-2 border-t border-slate-700"><strong>Tiếng Việt:</strong> ${task.transcriptVi}</p>
+                </div>
+              ` : ""}
+            </div>
+            <div class="space-y-4">${renderQuizList(task.questions)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLesen() {
+      const task = A1_LESEN.find(x => x.id === state.selectedLesen) || A1_LESEN[0];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 space-y-2.5">
+            <div class="card-night rounded-2xl p-4 space-y-2">
+              <h2 class="text-sm font-extrabold text-white mb-2">Lesen A1 – 3 Phần thi chuẩn (25 phút)</h2>
+              ${A1_LESEN.map(t => `
+                <button type="button" onclick="selectLesen('${t.id}')" class="w-full text-left p-3.5 rounded-xl border transition ${t.id === task.id ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold' : 'bg-slate-900 text-slate-200 border-slate-800 hover:border-slate-600'}">
+                  <div class="text-[11px] font-extrabold ${t.id === task.id ? 'text-slate-900' : 'text-sky-400'}">${t.teil}</div>
+                  <div class="text-sm font-bold mt-0.5">${t.title}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 card-night rounded-2xl p-6 space-y-5">
+            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-amber-300 uppercase">${task.teil}</span>
+                <button type="button" onclick="speakDE('${task.passage.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc bài
+                </button>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">${task.title}</h3>
+              <p class="text-sm sm:text-base text-slate-200 whitespace-pre-line leading-relaxed">${task.passage}</p>
+            </div>
+            <div class="space-y-4">${renderQuizList(task.questions)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSchreiben() {
+      const p = A1_WRITING_PROMPTS.find(x => x.id === state.selectedWriting) || A1_WRITING_PROMPTS[0];
+      const draft = state.writingDrafts[p.id] || "";
+      const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+      const showModel = !!state.showWritingModel[p.id];
+
+      // Formular scoring
+      let formScore = 0;
+      const formRows = FORMULAR_EXERCISE.fields.map(f => {
+        const val = (state.formValues[f.id] || "").trim();
+        const isOk = f.expected.some(e => val.toLowerCase().includes(e));
+        if (state.formChecked && isOk) formScore++;
+        return `
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-300">${f.label}</label>
+            <input type="text" value="${val.replace(/"/g, '&quot;')}" oninput="updateFormVal('${f.id}', this.value)"
+              placeholder="Nhập thông tin từ đề bài..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-sm text-white outline-none ${state.formChecked ? (isOk ? 'border-emerald-500' : 'border-rose-500') : 'border-slate-700 focus:border-amber-400'}" />
+            ${state.formChecked ? `<div class="text-xs font-semibold ${isOk ? 'text-emerald-400' : 'text-rose-400'}">${isOk ? '✓ Chính xác!' : '✕ Đáp án chuẩn: ' + f.hint}</div>` : ''}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-6">
+          <!-- Teil 1: Formular -->
+          <div class="card-night rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-amber-400 uppercase">Schreiben Teil 1 – Điền biểu mẫu (Formular · 5 điểm dễ ăn nhất!)</span>
+                <h2 class="text-lg font-extrabold text-white mt-0.5">Phiếu đăng ký khách sạn (Hotelanmeldung)</h2>
+              </div>
+              ${state.formChecked ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Kết quả: ${formScore}/5 ô đúng</span>` : ''}
+            </div>
+            <p class="text-sm text-slate-300 bg-slate-900 p-4 rounded-xl border border-slate-800 leading-relaxed">${FORMULAR_EXERCISE.scenario.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${formRows}</div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="checkFormular()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm">Chấm điểm Formular</button>
+              <button type="button" onclick="resetFormular()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm">Làm lại</button>
+            </div>
+          </div>
+
+          <!-- Teil 2: Kurze Mitteilung (~30 words) -->
+          <div class="card-night rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold text-sky-400 uppercase">Schreiben Teil 2 – Viết thư / Email ngắn (~30 từ · 10 điểm)</span>
+                <h2 class="text-lg font-extrabold text-white mt-0.5">${p.title}</h2>
+              </div>
+              <div class="flex gap-2">
+                ${A1_WRITING_PROMPTS.map((item, i) => `
+                  <button type="button" onclick="selectWriting('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${item.id === p.id ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-900 text-slate-300 border-slate-700'}">Đề ${i + 1}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <p class="text-sm text-slate-200">${p.scenario}</p>
+              <div class="space-y-1.5 pt-1">
+                ${p.points.map((pt, i) => {
+                  const k = `${p.id}-${i}`;
+                  const ck = !!state.writingChecks[k];
+                  return `
+                    <label class="flex items-start gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer">
+                      <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleWCheck('${k}')" class="mt-0.5 accent-amber-500" />
+                      <span class="${ck ? 'line-through text-slate-500' : ''}">${pt}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-slate-400 mb-2">Bấm mẫu câu Redemittel chuẩn A1 để chèn nhanh:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.redemittel.map(r => `
+                  <button type="button" onclick="insertA1Redemittel('${p.id}', '${r.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700">+ ${r}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-slate-300">Bài viết của bạn:</span>
+                <span id="a1-wc-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${words >= 25 && words <= 45 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${words} từ (Mục tiêu: ~30 từ)</span>
+              </div>
+              <textarea id="a1-writing-box" rows="6" oninput="updateWDraft('${p.id}', this.value)" placeholder="Viết thư tiếng Đức tại đây (nhớ Anrede mở đầu & Grußformel kết thư)..."
+                class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 text-sm text-white outline-none leading-relaxed">${draft}</textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleWModel('${p.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold">
+                ${showModel ? "Ẩn bài mẫu" : "Xem bài mẫu chuẩn A1 (Musterlösung)"}
+              </button>
+              <button type="button" onclick="updateWDraft('${p.id}', ''); renderApp();" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Xóa nháp</button>
+            </div>
+
+            ${showModel ? `
+              <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-700/50 space-y-2.5 animate-fade">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-300 uppercase">Bài mẫu đạt điểm tối đa</span>
+                  <button type="button" onclick="speakDE('${p.model.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs font-bold border border-emerald-700/50">Nghe đọc mẫu</button>
+                </div>
+                <p class="text-sm text-white whitespace-pre-line bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">${p.model}</p>
+                <p class="text-xs text-emerald-200"><strong>Dịch nghĩa:</strong> ${p.modelVi}</p>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSprechen() {
+      const part = state.sprechenPart;
+      let body = "";
+
+      if (part === "teil1") {
+        const sp = A1_SPEAKING.spellWords[state.spellIdx % A1_SPEAKING.spellWords.length];
+        const spelled = sp.word.split("").join(" – ");
+        body = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="card-night rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">1. Khung tự giới thiệu bản thân (6 câu ăn trọn 3 điểm)</h3>
+                <button type="button" onclick="speakDE('${A1_SPEAKING.introLines.join(' ').replace(/\[.*?\]/g, 'Minh')}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Nghe mẫu</button>
+              </div>
+              <div class="space-y-2">
+                ${A1_SPEAKING.introLines.map(l => `<div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-200">${l}</div>`).join("")}
+              </div>
+            </div>
+
+            <div class="card-night rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-extrabold text-white">2. Luyện đánh vần (Buchstabieren) & Đọc số điện thoại</h3>
+              <p class="text-xs text-slate-400">Giám khảo A1 luôn hỏi: <em>"Wie buchstabiert man Ihren Namen?"</em> và <em>"Wie ist Ihre Telefonnummer?"</em></p>
+              <div class="p-5 rounded-2xl bg-slate-900 border border-amber-500/40 text-center space-y-3">
+                <div class="text-xs text-amber-300 font-bold uppercase">Từ cần đánh vần</div>
+                <div class="text-3xl font-extrabold text-white tracking-widest">${sp.word}</div>
+                <div class="text-sm font-mono text-sky-300">${spelled}</div>
+                <div class="pt-3 border-t border-slate-800">
+                  <div class="text-xs text-slate-400">Số điện thoại luyện đọc từng chữ số:</div>
+                  <div class="text-2xl font-mono font-extrabold text-emerald-400 mt-1">${sp.phone}</div>
+                </div>
+                <div class="flex justify-center gap-2 pt-2">
+                  <button type="button" onclick="speakDE('${sp.word.split('').join(', ')}. ${sp.phone.split('').join(' ')}')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Nghe đọc chậm</button>
+                  <button type="button" onclick="nextSpell()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600">Đổi từ & số khác</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (part === "teil2") {
+        const c = A1_SPEAKING.teil2Cards[state.card2Idx % A1_SPEAKING.teil2Cards.length];
+        body = `
+          <div class="max-w-2xl mx-auto card-night rounded-2xl p-6 space-y-4 text-center">
+            <div class="text-xs font-bold uppercase text-amber-300">Sprechen Teil 2 – Hỏi & Trả lời theo thẻ (6 điểm)</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">Chủ đề: ${c.topic}</div>
+            <div class="text-3xl font-extrabold text-white py-3">${c.word}</div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-left space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div><span class="text-[11px] font-bold text-sky-400 uppercase">Câu hỏi mẫu:</span><div class="text-sm font-bold text-white mt-0.5">${c.q}</div></div>
+                <button type="button" onclick="speakDE('${c.q.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-sky-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                <div><span class="text-[11px] font-bold text-emerald-400 uppercase">Câu trả lời mẫu:</span><div class="text-sm text-slate-200 mt-0.5">${c.a}</div></div>
+                <button type="button" onclick="speakDE('${c.a.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="flex justify-center gap-2">
+              <button type="button" onclick="navCard2(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Thẻ trước</button>
+              <button type="button" onclick="navCard2(1)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Rút thẻ tiếp theo</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const c = A1_SPEAKING.teil3Cards[state.card3Idx % A1_SPEAKING.teil3Cards.length];
+        body = `
+          <div class="max-w-2xl mx-auto card-night rounded-2xl p-6 space-y-4 text-center">
+            <div class="text-xs font-bold uppercase text-amber-300">Sprechen Teil 3 – Đưa ra lời nhờ vả / Đề nghị theo thẻ hình (6 điểm)</div>
+            <div class="text-5xl py-2">${c.icon}</div>
+            <div class="text-xl font-extrabold text-white">${c.title}</div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-left space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div><span class="text-[11px] font-bold text-amber-400 uppercase">Lời nhờ vả / Đề nghị (Bitte):</span><div class="text-sm font-bold text-white mt-0.5">${c.req}</div></div>
+                <button type="button" onclick="speakDE('${c.req.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-amber-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                <div><span class="text-[11px] font-bold text-emerald-400 uppercase">Phản hồi tự nhiên (Reaktion):</span><div class="text-sm text-slate-200 mt-0.5">${c.res}</div></div>
+                <button type="button" onclick="speakDE('${c.res.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="flex justify-center gap-2">
+              <button type="button" onclick="navCard3(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Thẻ trước</button>
+              <button type="button" onclick="navCard3(1)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Rút thẻ tiếp theo</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-5">
+          <div class="card-night rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Sprechen A1 – Đủ 3 phần thi nhóm (15 phút)</h2>
+              <p class="text-xs text-slate-400">Nghe phát âm mẫu tiếng Đức và tự nói to thành tiếng để luyện phản xạ</p>
+            </div>
+            <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+              <button type="button" onclick="setSprechenPart('teil1')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${part === 'teil1' ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">Teil 1 (Giới thiệu)</button>
+              <button type="button" onclick="setSprechenPart('teil2')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${part === 'teil2' ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">Teil 2 (Hỏi-Đáp)</button>
+              <button type="button" onclick="setSprechenPart('teil3')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${part === 'teil3' ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">Teil 3 (Nhờ vả)</button>
+            </div>
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. CHART & MAIN RENDER
+    // =========================================================================
+    function renderNightChart() {
+      const ctx = document.getElementById("nightProgressChart");
+      if (!ctx || typeof Chart === "undefined") return;
+      if (progressChart) { progressChart.destroy(); progressChart = null; }
+      const labels = NIGHT_WEEKS.map(w => `Tuần ${w.week}`);
+      const done = NIGHT_WEEKS.map(w => w.nights.filter(n => state.completedNights[n.id]).length);
+      const rem = NIGHT_WEEKS.map((w, i) => w.nights.length - done[i]);
+
+      progressChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "Đêm đã ôn", data: done, backgroundColor: "#F59E0B", borderRadius: 6 },
+            { label: "Đêm còn lại", data: rem, backgroundColor: "#1E293B", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: "#94A3B8" }, grid: { display: false } },
+            y: { stacked: true, max: 8, ticks: { color: "#94A3B8", stepSize: 2 }, grid: { color: "#1E293B" } }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { color: "#CBD5E1", boxWidth: 12 } }
+          }
+        }
+      });
+    }
+
+    function renderApp() {
+      const mount = document.getElementById("app-view");
+      if (!mount) return;
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const act = btn.getAttribute("data-tab") === state.activeTab;
+        btn.classList.toggle("tab-active", act);
+        btn.classList.toggle("tab-inactive", !act);
+      });
+      const m = getMetrics();
+      const pill = document.getElementById("header-night-pct");
+      if (pill) pill.textContent = `${m.doneNights}/30 đêm`;
+
+      renderGuidedBar();
+
+      if (state.activeTab === "plan") mount.innerHTML = renderPlan();
+      else if (state.activeTab === "hoeren") mount.innerHTML = renderHoeren();
+      else if (state.activeTab === "lesen") mount.innerHTML = renderLesen();
+      else if (state.activeTab === "schreiben") mount.innerHTML = renderSchreiben();
+      else if (state.activeTab === "sprechen") mount.innerHTML = renderSprechen();
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      if (state.activeTab === "plan") {
+        renderNightChart();
+        const rst = document.getElementById("open-reset-btn");
+        if (rst) rst.addEventListener("click", () => document.getElementById("reset-modal").classList.remove("hidden"));
+      }
+    }
+
+    // =========================================================================
+    // 7. EVENT HANDLERS
+    // =========================================================================
+    function switchTab(tab) {
+      stopDE();
+      state.activeTab = tab;
+      saveState();
+      const mob = document.getElementById("mobile-nav");
+      if (mob) mob.classList.add("hidden");
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectNightWeek(w) { state.selectedWeek = w; saveState(); renderApp(); }
+    function toggleNightDone(id) {
+      state.completedNights[id] = !state.completedNights[id];
+      saveState();
+      renderApp();
+      if (state.completedNights[id]) showToast("Tuyệt vời! Đã hoàn thành thêm 1 đêm ôn thi A1.", "success");
+    }
+    function toggleNightSlotDone(id) { state.completedTodaySlots[id] = !state.completedTodaySlots[id]; saveState(); renderApp(); }
+    function resetTodayNightSlots() { state.completedTodaySlots = {}; saveState(); renderApp(); showToast("Đã làm mới 6 ca cho đêm học mới."); }
+
+    function selectHoeren(id) { stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
+    function selectLesen(id) { stopDE(); state.selectedLesen = id; saveState(); renderApp(); }
+    function toggleTr(id) { state.showTranscript[id] = !state.showTranscript[id]; saveState(); renderApp(); }
+    function setRate(r) { ttsRate = r; renderApp(); showToast(`Tốc độ giọng đọc: ${r === 0.75 ? '0.75x (Chậm)' : '1.0x (Chuẩn)'}`); }
+    function pickQuiz(qId, oIdx) { state.quizAnswers[qId] = oIdx; saveState(); renderApp(); }
+
+    function updateFormVal(id, val) { state.formValues[id] = val; saveState(); }
+    function checkFormular() { state.formChecked = true; saveState(); renderApp(); }
+    function resetFormular() { state.formValues = {}; state.formChecked = false; saveState(); renderApp(); }
+
+    function selectWriting(id) { state.selectedWriting = id; saveState(); renderApp(); }
+    function toggleWCheck(k) { state.writingChecks[k] = !state.writingChecks[k]; saveState(); renderApp(); }
+    function toggleWModel(id) { state.showWritingModel[id] = !state.showWritingModel[id]; saveState(); renderApp(); }
+    function updateWDraft(id, val) {
+      state.writingDrafts[id] = val;
+      saveState();
+      const b = document.getElementById("a1-wc-badge");
+      if (b) {
+        const w = val.trim() ? val.trim().split(/\s+/).length : 0;
+        b.textContent = `${w} từ (Mục tiêu: ~30 từ)`;
+        b.className = `text-xs font-extrabold px-2.5 py-0.5 rounded-full ${w >= 25 && w <= 45 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`;
+      }
+    }
+    function insertA1Redemittel(id, phrase) {
+      const cur = state.writingDrafts[id] || "";
+      const sep = cur && !cur.endsWith("\n") && !cur.endsWith(" ") ? " " : "";
+      state.writingDrafts[id] = cur + sep + phrase;
+      saveState();
+      renderApp();
+      const box = document.getElementById("a1-writing-box");
+      if (box) box.focus();
+    }
+
+    function setSprechenPart(p) { stopDE(); state.sprechenPart = p; saveState(); renderApp(); }
+    function nextSpell() { stopDE(); state.spellIdx = (state.spellIdx + 1) % A1_SPEAKING.spellWords.length; renderApp(); }
+    function navCard2(d) { stopDE(); const l = A1_SPEAKING.teil2Cards.length; state.card2Idx = (state.card2Idx + d + l) % l; renderApp(); }
+    function navCard3(d) { stopDE(); const l = A1_SPEAKING.teil3Cards.length; state.card3Idx = (state.card3Idx + d + l) % l; renderApp(); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+      const mob = document.getElementById("mobile-menu-btn");
+      if (mob) mob.addEventListener("click", () => document.getElementById("mobile-nav").classList.toggle("hidden"));
+      document.getElementById("cancel-reset-btn").addEventListener("click", () => document.getElementById("reset-modal").classList.add("hidden"));
+      document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+        state = loadState();
+        document.getElementById("reset-modal").classList.add("hidden");
+        renderApp();
+        notifyParentState();
+        showToast("Đã đặt lại toàn bộ tiến độ 30 đêm A1.");
+      });
+      window.addEventListener("message", (ev) => {
+        if (ev.data && ev.data.type === "reload-state") {
+          state = loadState();
+          renderApp();
+          notifyParentState();
+        }
+      });
+      renderApp();
+      notifyParentState();
+    });
+  </script>
+</body>
+</html>

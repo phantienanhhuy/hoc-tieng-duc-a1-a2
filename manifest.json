@@ -1,0 +1,10 @@
+{
+  "name": "Học Tiếng Đức A1 & A2",
+  "short_name": "Tiếng Đức A1-A2",
+  "description": "Lộ trình tích hợp Netzwerk neu A2 (Ban ngày) & Ôn thi Goethe A1 (Ca tối) với tự động lưu tiến độ.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "lang": "vi"
+}
