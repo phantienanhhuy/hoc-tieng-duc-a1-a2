@@ -2,17 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Học Tiếng Đức" />
   <title>Học Tiếng Đức A1 &amp; A2 — Lộ Trình Tích Hợp</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Crect x='8' y='14' width='48' height='12' rx='3' fill='%23111827'/%3E%3Crect x='8' y='26' width='48' height='12' rx='2' fill='%23DC2626'/%3E%3Crect x='8' y='38' width='48' height='12' rx='3' fill='%23F59E0B'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='800' fill='%23FFFFFF'%3EDE%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bar-h: 54px;
       --bg-bar: #0F172A;
       --border-bar: #1E293B;
       --track-bg: #1E293B;
@@ -29,22 +28,33 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: #0F172A;
       color: var(--text-main);
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* Top Switcher Bar */
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Top Switcher Bar - safe for mobile notch & touch */
     .hub-bar {
-      height: var(--bar-h);
+      flex-shrink: 0;
       width: 100%;
       background: var(--bg-bar);
       border-bottom: 1px solid var(--border-bar);
-      padding: 0 10px;
+      padding-top: max(8px, env(safe-area-inset-top));
+      padding-bottom: 8px;
+      padding-left: max(10px, env(safe-area-inset-left));
+      padding-right: max(10px, env(safe-area-inset-right));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       position: relative;
-      z-index: 50;
-      user-select: none;
+      z-index: 1000;
+      touch-action: manipulation;
     }
 
     .hub-brand {
@@ -73,11 +83,12 @@
       align-items: center;
       background: var(--track-bg);
       border: 1px solid #334155;
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 3px;
-      gap: 3px;
+      gap: 4px;
       flex: 1;
       max-width: 520px;
+      min-width: 0;
     }
 
     .switch-btn {
@@ -86,22 +97,31 @@
       background: transparent;
       color: #CBD5E1;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 9px;
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       white-space: nowrap;
       min-width: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .switch-btn:active {
+      transform: scale(0.97);
     }
 
     .switch-btn:hover:not(.active-a2):not(.active-a1) {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
     }
 
@@ -131,6 +151,11 @@
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.14);
       line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .switch-btn > span {
+      pointer-events: none;
     }
 
     .switch-btn:not(.active-a2):not(.active-a1) .pill-stat {
@@ -151,9 +176,10 @@
       background: #1E293B;
       color: #E2E8F0;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 10px;
+      min-height: 38px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
@@ -161,6 +187,8 @@
       gap: 6px;
       transition: background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .data-btn:hover {
@@ -177,15 +205,22 @@
       flex-shrink: 0;
     }
 
+    .save-dot.cloud {
+      background: #38BDF8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+
     .data-label-full { display: none; }
 
     /* App Frames Viewport */
     .stage {
+      flex: 1;
+      min-height: 0;
       width: 100%;
-      height: calc(100vh - var(--bar-h));
-      height: calc(100dvh - var(--bar-h));
       position: relative;
       background: #0B1120;
+      overflow: hidden;
+      z-index: 1;
     }
 
     .app-frame {
@@ -195,6 +230,7 @@
       height: 100%;
       border: none;
       display: none;
+      background: transparent;
     }
 
     .app-frame.visible {
@@ -205,8 +241,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      background: rgba(2, 6, 23, 0.75);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -220,7 +256,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: #111827;
       border: 1px solid #334155;
       border-radius: 18px;
@@ -229,6 +265,7 @@
       color: #F8FAFC;
       max-height: 90dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-head {
@@ -250,14 +287,15 @@
       background: #1E293B;
       border: 1px solid #334155;
       color: #CBD5E1;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
     }
 
     .close-btn:hover { background: #334155; color: #FFFFFF; }
@@ -297,7 +335,7 @@
     }
 
     .stat-box .v {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #F8FAFC;
     }
@@ -306,6 +344,106 @@
       font-size: 11.5px;
       color: #CBD5E1;
       margin-top: 3px;
+    }
+
+    /* Cloud Sync Section */
+    .cloud-box {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cloud-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cloud-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #7DD3FC;
+    }
+
+    .cloud-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #CBD5E1;
+    }
+
+    .cloud-status.ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86EFAC;
+    }
+
+    .cloud-desc {
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .cloud-desc a {
+      color: #38BDF8;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+      margin-top: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: #38BDF8;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #38BDF8;
+    }
+
+    .section-divider {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 0 8px;
     }
 
     .action-stack {
@@ -333,9 +471,13 @@
       justify-content: center;
       gap: 6px;
       transition: opacity 0.15s ease, transform 0.1s ease;
+      touch-action: manipulation;
     }
 
     .modal-btn:active { transform: scale(0.98); }
+    .modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sky { background: #0284C7; color: #FFFFFF; }
+    .btn-emerald { background: #059669; color: #FFFFFF; }
     .btn-primary { background: #2563EB; color: #FFFFFF; }
     .btn-amber { background: #F59E0B; color: #0B1120; }
     .btn-secondary { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
@@ -350,7 +492,7 @@
 
     .hub-toast {
       position: fixed;
-      bottom: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0F172A;
@@ -360,12 +502,13 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
-      white-space: nowrap;
+      z-index: 3000;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .hub-toast.show {
@@ -374,7 +517,10 @@
     }
 
     @media (min-width: 640px) {
-      .hub-bar { padding: 0 18px; }
+      .hub-bar {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
       .switch-sub { display: inline; }
       .data-label-full { display: inline; }
     }
@@ -399,7 +545,6 @@
         role="tab"
         aria-selected="true"
         class="switch-btn active-a2"
-        onclick="switchCourse('a2')"
       >
         <span>☀️ A2</span>
         <span class="switch-sub">Ban ngày · 06:00</span>
@@ -412,7 +557,6 @@
         role="tab"
         aria-selected="false"
         class="switch-btn"
-        onclick="switchCourse('a1')"
       >
         <span>🌙 A1</span>
         <span class="switch-sub">Ca tối · 22:00</span>
@@ -421,9 +565,9 @@
     </div>
 
     <div class="hub-actions">
-      <button type="button" class="data-btn" onclick="openDataModal()" title="Sao lưu &amp; khôi phục dữ liệu học tập">
-        <span class="save-dot" aria-hidden="true"></span>
-        <span>💾 <span class="data-label-full">Dữ liệu</span></span>
+      <button type="button" id="btn-data-modal" class="data-btn" title="Sao lưu &amp; đồng bộ dữ liệu học tập">
+        <span id="save-dot" class="save-dot" aria-hidden="true"></span>
+        <span>☁️ <span class="data-label-full">Dữ liệu</span></span>
       </button>
     </div>
   </header>
@@ -434,16 +578,12 @@
     <iframe id="frame-a1" class="app-frame" title="Goethe A1 Ca Tối (30 Đêm)"></iframe>
   </main>
 
-  <!-- Data Backup & Restore Modal -->
-  <div id="data-modal" class="modal-backdrop" onclick="if(event.target===this) closeDataModal()">
+  <!-- Data Backup & Cloud Sync Modal -->
+  <div id="data-modal" class="modal-backdrop">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
       <div class="modal-head">
-        <h2 id="data-modal-title">💾 Lưu &amp; Đồng Bộ Dữ Liệu</h2>
-        <button type="button" class="close-btn" onclick="closeDataModal()" aria-label="Đóng">×</button>
-      </div>
-
-      <div class="status-banner">
-        <strong>Tự động lưu đang bật:</strong> Mọi tiến độ ngày học, từ vựng đã thuộc, đáp án trắc nghiệm và bài viết nháp của cả <strong>A2</strong> và <strong>A1</strong> đều được lưu tự động trên trình duyệt này.
+        <h2 id="data-modal-title">☁️ Lưu &amp; Đồng Bộ Online</h2>
+        <button type="button" id="btn-close-modal" class="close-btn" aria-label="Đóng">×</button>
       </div>
 
       <div class="stat-grid">
@@ -459,23 +599,56 @@
         </div>
       </div>
 
+      <!-- Cloud Sync via Private GitHub Gist -->
+      <div class="cloud-box">
+        <div class="cloud-head">
+          <span class="cloud-title">☁️ Đồng bộ Cloud (GitHub Gist riêng tư)</span>
+          <span id="cloud-status-badge" class="cloud-status">Chưa bật</span>
+        </div>
+        <p class="cloud-desc">
+          Miễn phí &amp; riêng tư bằng tài khoản GitHub của bạn.
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Hoc-Tieng-Duc-A1-A2-Sync" target="_blank" rel="noopener">Bấm vào đây để tạo Token (đã tích sẵn quyền gist)</a>, cuộn xuống bấm <strong>Generate token</strong> rồi dán vào ô bên dưới.
+        </p>
+
+        <label class="field-label" for="gist-token-input">GitHub Token (chỉ lưu trên máy bạn)</label>
+        <input id="gist-token-input" class="field-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+
+        <label class="field-label" for="gist-id-input">Gist ID (để trống lần đầu để tự tạo, dán cùng ID trên máy khác)</label>
+        <input id="gist-id-input" class="field-input" type="text" placeholder="Tự động điền sau khi bấm Đẩy lên Cloud" autocomplete="off" />
+
+        <label class="checkbox-row">
+          <input id="cloud-autosync-check" type="checkbox" checked />
+          <span>Tự động lưu lên Cloud mỗi khi học xong</span>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" id="btn-cloud-push" class="modal-btn btn-sky">
+            ☁️ Đẩy lên Cloud
+          </button>
+          <button type="button" id="btn-cloud-pull" class="modal-btn btn-emerald">
+            📥 Tải từ Cloud
+          </button>
+        </div>
+      </div>
+
+      <div class="section-divider">Sao lưu thủ công (Offline)</div>
       <div class="action-stack">
         <div class="btn-row">
-          <button type="button" class="modal-btn btn-primary" onclick="exportBackupFile()">
-            ⬇️ Tải file sao lưu
+          <button type="button" id="btn-export-file" class="modal-btn btn-primary">
+            ⬇️ Tải file .json
           </button>
-          <button type="button" class="modal-btn btn-amber" onclick="document.getElementById('import-file-input').click()">
+          <button type="button" id="btn-import-file" class="modal-btn btn-amber">
             ⬆️ Khôi phục file
           </button>
         </div>
-        <button type="button" class="modal-btn btn-secondary" onclick="copyBackupToClipboard()">
-          📋 Sao chép mã sao lưu (chuyển sang máy khác)
+        <button type="button" id="btn-copy-backup" class="modal-btn btn-secondary">
+          📋 Sao chép mã sao lưu
         </button>
-        <input id="import-file-input" type="file" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)" />
+        <input id="import-file-input" type="file" accept=".json,application/json" style="display:none" />
       </div>
 
       <p class="modal-note">
-        Mẹo: Khi mở bằng GitHub Pages trên điện thoại, hãy bấm <strong>Chia sẻ / ⋮ → Thêm vào màn hình chính</strong>. Dữ liệu sẽ luôn được giữ nguyên, và bạn có thể tải file sao lưu bất cứ lúc nào để chuyển giữa điện thoại và máy tính.
+        Tiến độ A1 &amp; A2 luôn tự động lưu trên trình duyệt này. Khi bật đồng bộ Cloud, bạn chỉ cần nhập cùng <strong>Token</strong> &amp; <strong>Gist ID</strong> trên điện thoại và máy tính để dữ liệu luôn khớp nhau.
       </p>
     </div>
   </div>
@@ -486,10 +659,14 @@
     const KEY_A2 = "netzwerk_neu_a2_state_v1";
     const KEY_A1 = "goethe_a1_night_state_v1";
     const KEY_HUB = "german_hub_active_course_v1";
+    const KEY_CLOUD = "german_hub_cloud_cfg_v1";
+    const GIST_FILENAME = "hoc-tieng-duc-a1-a2-backup.json";
 
     let activeCourse = null;
     const loadedFrames = { a2: false, a1: false };
     let toastTimer = null;
+    let autoSyncTimer = null;
+    let isSyncing = false;
 
     function showHubToast(msg) {
       const el = document.getElementById("hub-toast");
@@ -505,6 +682,46 @@
         return raw ? JSON.parse(raw) : null;
       } catch (e) {
         return null;
+      }
+    }
+
+    function writeJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function getCloudCfg() {
+      const def = { token: "", gistId: "", autoSync: true, lastSync: "" };
+      const saved = readJson(KEY_CLOUD);
+      return saved ? Object.assign(def, saved) : def;
+    }
+
+    function saveCloudCfgFromInputs() {
+      const cur = getCloudCfg();
+      const token = (document.getElementById("gist-token-input").value || "").trim();
+      const gistId = (document.getElementById("gist-id-input").value || "").trim();
+      const autoSync = Boolean(document.getElementById("cloud-autosync-check").checked);
+      const next = Object.assign(cur, { token, gistId, autoSync });
+      writeJson(KEY_CLOUD, next);
+      updateCloudIndicator();
+      return next;
+    }
+
+    function updateCloudIndicator() {
+      const cfg = getCloudCfg();
+      const dot = document.getElementById("save-dot");
+      const badge = document.getElementById("cloud-status-badge");
+      if (cfg.token && cfg.gistId) {
+        dot.classList.add("cloud");
+        badge.classList.add("ok");
+        badge.textContent = cfg.lastSync ? `Đã đồng bộ ${cfg.lastSync}` : "Đã kết nối";
+      } else if (cfg.token) {
+        dot.classList.remove("cloud");
+        badge.classList.remove("ok");
+        badge.textContent = "Sẵn sàng đẩy";
+      } else {
+        dot.classList.remove("cloud");
+        badge.classList.remove("ok");
+        badge.textContent = "Chưa bật";
       }
     }
 
@@ -556,26 +773,27 @@
       const targetFrame = course === "a2" ? frameA2 : frameA1;
       const otherFrame = course === "a2" ? frameA1 : frameA2;
 
-      if (!loadedFrames[course]) {
-        targetFrame.src = course === "a2" ? "./a2.html" : "./a1.html";
-        loadedFrames[course] = true;
-      }
-
       otherFrame.classList.remove("visible");
       targetFrame.classList.add("visible");
 
-      // Trigger resize so Chart.js canvases render cleanly after tab switch
-      try {
-        if (targetFrame.contentWindow) {
-          targetFrame.contentWindow.dispatchEvent(new Event("resize"));
-        }
-      } catch (e) {}
+      if (!loadedFrames[course]) {
+        targetFrame.src = course === "a2" ? "./a2.html" : "./a1.html";
+        loadedFrames[course] = true;
+      } else {
+        try {
+          if (targetFrame.contentWindow) {
+            targetFrame.contentWindow.dispatchEvent(new Event("resize"));
+          }
+        } catch (e) {}
+      }
 
       if (savePref) {
         try { localStorage.setItem(KEY_HUB, course); } catch (e) {}
-        if (window.location.hash !== `#${course}`) {
-          history.replaceState(null, "", `#${course}`);
-        }
+        try {
+          if (window.location.hash !== `#${course}`) {
+            history.replaceState(null, "", `#${course}`);
+          }
+        } catch (e) {}
       }
 
       document.title = course === "a2"
@@ -587,6 +805,11 @@
 
     function openDataModal() {
       refreshStats();
+      const cfg = getCloudCfg();
+      document.getElementById("gist-token-input").value = cfg.token || "";
+      document.getElementById("gist-id-input").value = cfg.gistId || "";
+      document.getElementById("cloud-autosync-check").checked = cfg.autoSync !== false;
+      updateCloudIndicator();
       document.getElementById("data-modal").classList.add("open");
     }
 
@@ -605,6 +828,130 @@
           [KEY_A1]: readJson(KEY_A1)
         }
       };
+    }
+
+    function applyBackupObject(parsed, silent = false) {
+      if (!parsed || typeof parsed !== "object" || !parsed.data) {
+        throw new Error("Dữ liệu sao lưu không hợp lệ.");
+      }
+      if (parsed.data[KEY_A2]) {
+        localStorage.setItem(KEY_A2, JSON.stringify(parsed.data[KEY_A2]));
+      }
+      if (parsed.data[KEY_A1]) {
+        localStorage.setItem(KEY_A1, JSON.stringify(parsed.data[KEY_A1]));
+      }
+      ["frame-a2", "frame-a1"].forEach(id => {
+        const f = document.getElementById(id);
+        try {
+          if (f && f.contentWindow) {
+            f.contentWindow.postMessage({ type: "reload-state" }, "*");
+          }
+        } catch (e) {}
+      });
+      refreshStats();
+      if (!silent) {
+        showHubToast("Đã khôi phục dữ liệu A1 & A2 thành công!");
+      }
+    }
+
+    async function pushToCloud(silent = false) {
+      if (isSyncing) return;
+      const cfg = silent ? getCloudCfg() : saveCloudCfgFromInputs();
+      if (!cfg.token) {
+        if (!silent) showHubToast("Hãy dán GitHub Token trước khi đẩy lên Cloud.");
+        return;
+      }
+
+      isSyncing = true;
+      const pushBtn = document.getElementById("btn-cloud-push");
+      if (!silent && pushBtn) pushBtn.disabled = true;
+
+      try {
+        const content = JSON.stringify(buildBackupPayload(), null, 2);
+        const body = {
+          description: "Sao lưu tiến độ Học Tiếng Đức A1 & A2",
+          public: false,
+          files: { [GIST_FILENAME]: { content } }
+        };
+
+        const isUpdate = Boolean(cfg.gistId);
+        const url = isUpdate
+          ? `https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`
+          : "https://api.github.com/gists";
+
+        const res = await fetch(url, {
+          method: isUpdate ? "PATCH" : "POST",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const json = await res.json();
+        const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+        const updated = Object.assign(cfg, { gistId: json.id || cfg.gistId, lastSync: nowStr });
+        writeJson(KEY_CLOUD, updated);
+        const idInput = document.getElementById("gist-id-input");
+        if (idInput) idInput.value = updated.gistId;
+        updateCloudIndicator();
+        if (!silent) showHubToast(`Đã lưu lên Cloud lúc ${nowStr}!`);
+      } catch (err) {
+        if (!silent) showHubToast("Lỗi đẩy lên Cloud — kiểm tra lại Token (quyền gist) hoặc Gist ID.");
+      } finally {
+        isSyncing = false;
+        if (pushBtn) pushBtn.disabled = false;
+      }
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (isSyncing) return;
+      const cfg = silent ? getCloudCfg() : saveCloudCfgFromInputs();
+      if (!cfg.token || !cfg.gistId) {
+        if (!silent) showHubToast("Cần nhập đủ GitHub Token và Gist ID để tải về.");
+        return;
+      }
+
+      isSyncing = true;
+      const pullBtn = document.getElementById("btn-cloud-pull");
+      if (!silent && pullBtn) pullBtn.disabled = true;
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const file = json.files && json.files[GIST_FILENAME];
+        if (!file || !file.content) throw new Error("Không tìm thấy file sao lưu trong Gist.");
+        const parsed = JSON.parse(file.content);
+        applyBackupObject(parsed, silent);
+        const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+        writeJson(KEY_CLOUD, Object.assign(cfg, { lastSync: nowStr }));
+        updateCloudIndicator();
+        if (!silent) showHubToast(`Đã tải dữ liệu từ Cloud (${nowStr})!`);
+      } catch (err) {
+        if (!silent) showHubToast("Không tải được từ Cloud — kiểm tra lại Token và Gist ID.");
+      } finally {
+        isSyncing = false;
+        if (pullBtn) pullBtn.disabled = false;
+      }
+    }
+
+    function scheduleAutoSync() {
+      const cfg = getCloudCfg();
+      if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        pushToCloud(true);
+      }, 3000);
     }
 
     function exportBackupFile() {
@@ -628,31 +975,8 @@
         await navigator.clipboard.writeText(text);
         showHubToast("Đã sao chép mã sao lưu vào bộ nhớ tạm!");
       } catch (e) {
-        showHubToast("Không thể sao chép tự động — hãy dùng nút Tải file sao lưu.");
+        showHubToast("Không thể sao chép tự động — hãy dùng nút Tải file .json.");
       }
-    }
-
-    function applyBackupObject(parsed) {
-      if (!parsed || typeof parsed !== "object" || !parsed.data) {
-        throw new Error("File sao lưu không hợp lệ.");
-      }
-      if (parsed.data[KEY_A2]) {
-        localStorage.setItem(KEY_A2, JSON.stringify(parsed.data[KEY_A2]));
-      }
-      if (parsed.data[KEY_A1]) {
-        localStorage.setItem(KEY_A1, JSON.stringify(parsed.data[KEY_A1]));
-      }
-      ["frame-a2", "frame-a1"].forEach(id => {
-        const f = document.getElementById(id);
-        try {
-          if (f && f.contentWindow) {
-            f.contentWindow.postMessage({ type: "reload-state" }, "*");
-          }
-        } catch (e) {}
-      });
-      refreshStats();
-      showHubToast("Đã khôi phục dữ liệu A1 & A2 thành công!");
-      closeDataModal();
     }
 
     function importBackupFile(event) {
@@ -662,7 +986,8 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || ""));
-          applyBackupObject(parsed);
+          applyBackupObject(parsed, false);
+          closeDataModal();
         } catch (err) {
           showHubToast("File không đúng định dạng sao lưu JSON.");
         } finally {
@@ -672,10 +997,29 @@
       reader.readAsText(file);
     }
 
+    // Bind UI controls reliably on mobile & desktop
+    document.getElementById("btn-a2").addEventListener("click", () => switchCourse("a2", true));
+    document.getElementById("btn-a1").addEventListener("click", () => switchCourse("a1", true));
+    document.getElementById("btn-data-modal").addEventListener("click", openDataModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeDataModal);
+    document.getElementById("data-modal").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) closeDataModal();
+    });
+    document.getElementById("btn-cloud-push").addEventListener("click", () => pushToCloud(false));
+    document.getElementById("btn-cloud-pull").addEventListener("click", () => pullFromCloud(false));
+    document.getElementById("btn-export-file").addEventListener("click", exportBackupFile);
+    document.getElementById("btn-import-file").addEventListener("click", () => {
+      document.getElementById("import-file-input").click();
+    });
+    document.getElementById("import-file-input").addEventListener("change", importBackupFile);
+    document.getElementById("btn-copy-backup").addEventListener("click", copyBackupToClipboard);
+    document.getElementById("cloud-autosync-check").addEventListener("change", saveCloudCfgFromInputs);
+
     // Listen for live progress updates from child iframes & other tabs
     window.addEventListener("message", (ev) => {
       if (ev.data && ev.data.type === "study-state-updated") {
         refreshStats();
+        scheduleAutoSync();
       }
     });
     window.addEventListener("storage", refreshStats);
@@ -687,7 +1031,7 @@
       }
     });
 
-    // Initial course selection: URL hash -> saved preference -> time of day (night -> A1, day -> A2)
+    // Initial course selection: URL hash -> saved preference -> time of day
     (function init() {
       const hash = window.location.hash.replace("#", "").toLowerCase();
       let saved = null;
@@ -702,6 +1046,7 @@
         const hour = new Date().getHours();
         initial = (hour >= 21 || hour < 5) ? "a1" : "a2";
       }
+      updateCloudIndicator();
       switchCourse(initial, false);
     })();
   </script>
