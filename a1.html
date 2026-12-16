@@ -439,12 +439,58 @@
     // =========================================================================
     const STORE_KEY = "goethe_a1_night_state_v1";
 
+    function getAllNightsList() {
+      const list = [];
+      let num = 0;
+      NIGHT_WEEKS.forEach(weekObj => {
+        weekObj.nights.forEach((nightObj, nightIdx) => {
+          num++;
+          list.push({ weekObj, nightObj, nightIdx, nightNum: num });
+        });
+      });
+      return list;
+    }
+
+    function getNightMeta(nightId) {
+      const all = getAllNightsList();
+      return all.find(x => x.nightObj.id === nightId) || all[0];
+    }
+
+    function getDefaultActiveNightId(completedNights) {
+      const map = completedNights || {};
+      const all = getAllNightsList();
+      const next = all.find(x => !map[x.nightObj.id]);
+      return next ? next.nightObj.id : all[all.length - 1].nightObj.id;
+    }
+
+    function getActiveNightId() {
+      const all = getAllNightsList();
+      if (state.activeNightId && all.some(x => x.nightObj.id === state.activeNightId)) {
+        return state.activeNightId;
+      }
+      return getDefaultActiveNightId(state.completedNights);
+    }
+
+    function getNightSlotsState(nightId) {
+      if (!state.nightSlotProgress || typeof state.nightSlotProgress !== "object") {
+        state.nightSlotProgress = {};
+      }
+      const targetId = nightId || getActiveNightId();
+      if (!state.nightSlotProgress[targetId] || typeof state.nightSlotProgress[targetId] !== "object") {
+        state.nightSlotProgress[targetId] = {};
+      }
+      return state.nightSlotProgress[targetId];
+    }
+
     function loadState() {
       const def = {
         activeTab: "plan",
         selectedWeek: 1,
         completedNights: {},
         completedTodaySlots: {},
+        activeNightId: null,
+        nightSlotProgress: {},
+        guidedSlotsExpanded: true,
         guidedActive: false,
         guidedSlotIdx: 0,
         selectedHoeren: "ah1",
@@ -463,11 +509,28 @@
         card2Idx: 0,
         card3Idx: 0
       };
+      let merged = def;
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return Object.assign(def, JSON.parse(raw));
+        if (raw) merged = Object.assign(def, JSON.parse(raw));
       } catch (e) {}
-      return def;
+
+      if (!merged.nightSlotProgress || typeof merged.nightSlotProgress !== "object") {
+        merged.nightSlotProgress = {};
+      }
+      const hasLegacy = merged.completedTodaySlots && Object.values(merged.completedTodaySlots).some(Boolean);
+      if (hasLegacy && Object.keys(merged.nightSlotProgress).length === 0) {
+        const all = getAllNightsList();
+        const doneList = all.filter(x => merged.completedNights && merged.completedNights[x.nightObj.id]);
+        if (doneList.length > 0) {
+          const lastDone = doneList[doneList.length - 1];
+          merged.nightSlotProgress[lastDone.nightObj.id] = Object.assign({}, merged.completedTodaySlots);
+        }
+      }
+      if (!merged.activeNightId || !getAllNightsList().some(x => x.nightObj.id === merged.activeNightId)) {
+        merged.activeNightId = getDefaultActiveNightId(merged.completedNights);
+      }
+      return merged;
     }
 
     let state = loadState();
@@ -577,9 +640,13 @@
     // =========================================================================
     // 4. GUIDED NIGHT FLOW ENGINE (22:00 -> 00:00)
     // =========================================================================
-    function startNightSlot(idx) {
+    function startNightSlot(idx, nightId) {
+      const targetNightId = nightId || getActiveNightId();
+      const meta = getNightMeta(targetNightId);
       const safeIdx = Math.max(0, Math.min(idx, NIGHT_SLOTS.length - 1));
       const slot = NIGHT_SLOTS[safeIdx];
+      state.activeNightId = meta.nightObj.id;
+      state.selectedWeek = meta.weekObj.week;
       state.guidedActive = true;
       state.guidedSlotIdx = safeIdx;
       saveState();
@@ -603,11 +670,12 @@
         }
       }, 1000);
 
-      jumpSlotTab(safeIdx);
-      showToast(`Bắt đầu ${slot.time}: ${slot.title}`, "success");
+      jumpSlotTab(safeIdx, meta.nightObj.id);
+      showToast(`Bắt đầu ${meta.nightObj.label} – ${slot.time}: ${slot.title}`, "success");
     }
 
     function startNightByClock() {
+      const activeNightId = getActiveNightId();
       const now = new Date();
       const mins = now.getHours() * 60 + now.getMinutes();
       let idx = NIGHT_SLOTS.findIndex(s => mins >= s.startMin && mins < s.endMin);
@@ -615,13 +683,14 @@
         idx = 0;
         showToast("Hiện ngoài khung 22:00–00:00, tự động bắt đầu từ 22:00 (Ca 1).", "info");
       }
-      startNightSlot(idx);
+      startNightSlot(idx, activeNightId);
     }
 
-    function jumpSlotTab(idx) {
+    function jumpSlotTab(idx, nightId) {
       const slot = NIGHT_SLOTS[idx];
       if (!slot) return;
       stopDE();
+      if (nightId) state.activeNightId = nightId;
       state.activeTab = slot.tab;
       saveState();
       renderApp();
@@ -662,19 +731,24 @@
     }
 
     function nextNightSlot() {
+      const activeNightId = getActiveNightId();
+      const meta = getNightMeta(activeNightId);
+      const slotMap = getNightSlotsState(activeNightId);
       const cur = NIGHT_SLOTS[state.guidedSlotIdx];
-      if (cur) state.completedTodaySlots[cur.id] = true;
+      if (cur) slotMap[cur.id] = true;
       playNightBell();
       if (state.guidedSlotIdx + 1 < NIGHT_SLOTS.length) {
-        startNightSlot(state.guidedSlotIdx + 1);
+        startNightSlot(state.guidedSlotIdx + 1, activeNightId);
       } else {
         if (timer.intervalId) clearInterval(timer.intervalId);
         timer.intervalId = null;
         timer.running = false;
         state.guidedActive = false;
+        state.completedNights[activeNightId] = true;
+        state.activeNightId = getDefaultActiveNightId(state.completedNights);
         saveState();
         switchTab("plan");
-        showToast("Chúc mừng! Bạn đã hoàn thành trọn vẹn ca tối 22:00–00:00. Ngủ ngon nhé!", "success");
+        showToast(`Chúc mừng! Bạn đã hoàn thành trọn vẹn ${meta.nightObj.label} (22:00–00:00). Ngủ ngon nhé!`, "success");
       }
     }
 
@@ -687,6 +761,12 @@
       renderApp();
     }
 
+    function toggleNightGuidedSlotsPanel() {
+      state.guidedSlotsExpanded = state.guidedSlotsExpanded === false;
+      saveState();
+      renderGuidedBar();
+    }
+
     function renderGuidedBar() {
       const bar = document.getElementById("night-guided-bar");
       if (!bar) return;
@@ -695,12 +775,36 @@
         bar.innerHTML = "";
         return;
       }
+      const activeNightId = getActiveNightId();
+      const meta = getNightMeta(activeNightId);
+      const slotMap = getNightSlotsState(activeNightId);
       const idx = Math.max(0, Math.min(state.guidedSlotIdx, NIGHT_SLOTS.length - 1));
       const s = NIGHT_SLOTS[idx];
       const next = NIGHT_SLOTS[idx + 1];
+      const doneCount = NIGHT_SLOTS.filter(x => slotMap[x.id]).length;
+      const showSlots = state.guidedSlotsExpanded !== false;
       bar.classList.remove("hidden");
       bar.innerHTML = `
         <div class="rounded-2xl p-4 sm:p-5 border shadow-xl ${s.isBreak ? 'bg-amber-950/70 border-amber-500/40' : 'bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-amber-500/40'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                🌙 Đang học: ${meta.nightObj.label} · ${meta.nightObj.focus}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${doneCount === NIGHT_SLOTS.length ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-sky-300'}">
+                ${doneCount}/${NIGHT_SLOTS.length} khung giờ
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleNightGuidedSlotsPanel()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                ${showSlots ? 'Thu gọn khung giờ ▴' : 'Tích khung giờ ▾'}
+              </button>
+              <button type="button" onclick="switchTab('plan')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
+                Đổi đêm
+              </button>
+            </div>
+          </div>
+
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
@@ -708,24 +812,46 @@
                 <span class="text-xs font-semibold text-sky-300">${s.skill}</span>
               </div>
               <h3 class="text-base sm:text-lg font-extrabold text-white">${s.title}</h3>
-              <p class="text-xs text-slate-300 max-w-2xl">${s.detail}</p>
+              <p class="text-xs text-slate-300 max-w-2xl">${meta.nightObj.task}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div id="night-timer-disp" class="px-3.5 py-2 rounded-xl bg-black/50 border border-slate-700 font-mono text-lg font-extrabold text-amber-300">${fmtTime(timer.seconds)}</div>
               <button type="button" onclick="toggleNightTimer()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
                 ${timer.running ? "Tạm dừng" : "Chạy giờ"}
               </button>
-              <button type="button" onclick="jumpSlotTab(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition">
+              <button type="button" onclick="jumpSlotTab(${idx}, '${activeNightId}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition">
                 ${s.actionLabel}
               </button>
               <button type="button" onclick="nextNightSlot()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-                ${next ? "Xong ca → " + next.time.split(" ")[0] : "Chốt đêm 00:00 ✓"}
+                ${next ? "Xong ca → " + next.time.split(" ")[0] : "Chốt " + meta.nightObj.label + " ✓"}
               </button>
               <button type="button" onclick="closeNightGuided()" title="Đóng thanh hướng dẫn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
+
+          ${showSlots ? `
+            <div class="mt-3.5 pt-3 border-t border-white/10">
+              <div class="text-[11px] font-bold text-slate-300 mb-2">Tích vào các khung giờ học của ${meta.nightObj.label} (bấm giờ để chuyển nhanh ca):</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+                ${NIGHT_SLOTS.map((sl, sIdx) => {
+                  const sDone = !!slotMap[sl.id];
+                  const sCur = sIdx === idx;
+                  return `
+                    <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition ${sCur ? 'bg-amber-500/20 border-amber-400 text-white' : sDone ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200' : 'bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500'}">
+                      <input type="checkbox" ${sDone ? "checked" : ""} onchange="toggleNightSlotDone('${sl.id}', '${activeNightId}')"
+                        class="w-4 h-4 rounded accent-emerald-400 cursor-pointer shrink-0" title="Tích hoàn thành khung ${sl.time}" />
+                      <button type="button" onclick="startNightSlot(${sIdx}, '${activeNightId}')" class="text-left min-w-0 flex-1 truncate">
+                        <span class="font-mono font-extrabold text-[11px] ${sCur ? 'text-amber-300' : ''}">${sl.time.split(' – ')[0]}</span>
+                        <span class="block text-[10px] truncate ${sDone ? 'line-through opacity-75' : 'opacity-90'}">${sl.skill}</span>
+                      </button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
       if (typeof lucide !== "undefined") lucide.createIcons();
@@ -737,7 +863,10 @@
     function renderPlan() {
       const m = getMetrics();
       const wk = NIGHT_WEEKS.find(w => w.week === state.selectedWeek) || NIGHT_WEEKS[0];
-      const slotsDone = NIGHT_SLOTS.filter(s => state.completedTodaySlots[s.id]).length;
+      const activeNightId = getActiveNightId();
+      const activeMeta = getNightMeta(activeNightId);
+      const activeSlotMap = getNightSlotsState(activeNightId);
+      const slotsDone = NIGHT_SLOTS.filter(s => activeSlotMap[s.id]).length;
 
       return `
         <div class="space-y-6">
@@ -746,16 +875,16 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div class="space-y-2 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-                  <i data-lucide="moon-star" class="w-3.5 h-3.5"></i> Lịch ôn thi A1 chuyên biệt ca tối: 22:00 – 00:00 (2 giờ/đêm)
+                  <i data-lucide="moon-star" class="w-3.5 h-3.5"></i> Đang ở: ${activeMeta.nightObj.label} · ${activeMeta.nightObj.focus} (${slotsDone}/6 ca)
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">30 Đêm Chinh Phục Goethe-Zertifikat A1</h2>
                 <p class="text-sm text-slate-300 leading-relaxed">
-                  Mỗi tối đúng <strong>22:00</strong> bạn chỉ cần bấm 1 nút để chạy lần lượt đủ <strong>4 kỹ năng (Nghe 25' → Đọc 25' → Nghỉ mắt 10' → Viết 25' → Nói 25' → Chốt lỗi 10')</strong>. Giao diện nền tối giúp bảo vệ mắt và dễ ngủ lúc 00:00.
+                  Mỗi tối đúng <strong>22:00</strong> bạn chỉ cần tick vào Đêm cần học để chuyển thẳng sang học bài và tích lần lượt đủ <strong>6 khung giờ riêng của đêm đó (Nghe 25' → Đọc 25' → Nghỉ mắt 10' → Viết 25' → Nói 25' → Chốt lỗi 10')</strong>.
                 </p>
               </div>
               <div class="flex flex-wrap gap-2.5">
-                <button type="button" onclick="startNightSlot(0)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg transition">
-                  <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu ca tối 22:00
+                <button type="button" onclick="selectNightForStudy('${activeNightId}', true)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg transition">
+                  <i data-lucide="play" class="w-4 h-4"></i> ${slotsDone > 0 ? 'Học tiếp ' : 'Bắt đầu '}${activeMeta.nightObj.label}
                 </button>
                 <button type="button" onclick="startNightByClock()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-600 flex items-center gap-2 transition">
                   <i data-lucide="clock" class="w-4 h-4"></i> Vào đúng giờ hiện tại
@@ -787,10 +916,10 @@
               <p class="text-xs text-emerald-400/90">Chuẩn đậu A1: ≥ 60%</p>
             </div>
             <div class="card-night rounded-2xl p-5">
-              <div class="text-xs font-bold text-slate-400 mb-1.5">CA TỐI HÔM NAY</div>
+              <div class="text-xs font-bold text-slate-400 mb-1.5">KHUNG GIỜ ${activeMeta.nightObj.label.toUpperCase()}</div>
               <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">${slotsDone}<span class="text-base text-slate-500">/6</span></div>
-              <p class="text-xs text-slate-400 mt-3">Hoàn thành khung 22h–00h</p>
-              ${slotsDone > 0 ? `<button type="button" onclick="resetTodayNightSlots()" class="text-[11px] text-sky-400 hover:underline mt-0.5">Làm mới cho đêm mới</button>` : `<p class="text-xs text-slate-500">Chưa bắt đầu đêm nay</p>`}
+              <p class="text-xs text-slate-400 mt-3 truncate">${activeMeta.nightObj.focus}</p>
+              ${slotsDone > 0 ? `<button type="button" onclick="resetTodayNightSlots('${activeNightId}')" class="text-[11px] text-sky-400 hover:underline mt-0.5">Làm mới ${activeMeta.nightObj.label}</button>` : `<p class="text-xs text-slate-500">Chưa bắt đầu ${activeMeta.nightObj.label}</p>`}
             </div>
           </div>
 
@@ -798,38 +927,47 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Left: 22:00 - 00:00 Sequential Slots -->
             <div class="lg:col-span-5 space-y-5">
-              <div class="card-night rounded-2xl p-5 space-y-3">
-                <div class="flex items-center justify-between">
+              <div id="night-timetable-panel" class="card-night rounded-2xl p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
                   <div>
-                    <h3 class="text-base font-extrabold text-white">Khung giờ chuẩn 22:00 – 00:00</h3>
-                    <p class="text-xs text-slate-400">Bấm từng ca để chạy giờ & mở thẳng bài luyện</p>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Khung giờ riêng: ${activeMeta.nightObj.label}</div>
+                    <h3 class="text-base font-extrabold text-white">${activeMeta.nightObj.focus}</h3>
+                    <p class="text-xs text-slate-400">Tích từng khung giờ hoặc bấm Bắt đầu ca</p>
                   </div>
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">${slotsDone}/6 ca</span>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 shrink-0">${slotsDone}/6 ca</span>
                 </div>
                 <div class="space-y-2.5">
                   ${NIGHT_SLOTS.map((s, idx) => {
-                    const active = state.guidedActive && state.guidedSlotIdx === idx;
-                    const done = !!state.completedTodaySlots[s.id];
+                    const active = state.guidedActive && state.guidedSlotIdx === idx && getActiveNightId() === activeNightId;
+                    const done = !!activeSlotMap[s.id];
                     return `
                       <div class="p-3.5 rounded-xl border transition space-y-2 ${active ? 'bg-indigo-950/90 border-amber-400 ring-1 ring-amber-400/50' : done ? 'bg-emerald-950/30 border-emerald-700/50' : s.isBreak ? 'bg-amber-950/25 border-amber-700/40' : 'bg-slate-900/90 border-slate-800'}">
-                        <div class="flex items-center justify-between gap-2">
-                          <div class="flex items-center gap-2">
-                            <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded ${s.isBreak ? 'bg-amber-500 text-slate-950' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">${s.time}</span>
-                            <span class="text-[11px] text-slate-400">${s.durationMin} phút</span>
+                        <div class="flex items-start gap-2.5">
+                          <input type="checkbox" id="nslot-${activeNightId}-${s.id}" ${done ? "checked" : ""} onchange="toggleNightSlotDone('${s.id}', '${activeNightId}')"
+                            class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                          <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                              <div class="flex items-center gap-2">
+                                <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded ${s.isBreak ? 'bg-amber-500 text-slate-950' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">${s.time}</span>
+                                <span class="text-[11px] text-slate-400">${s.durationMin} phút</span>
+                              </div>
+                              <span class="text-xs font-bold ${done ? 'text-emerald-400' : 'text-slate-500'}">
+                                ${done ? "✓ Đã tích" : "Chưa xong"}
+                              </span>
+                            </div>
+                            <label for="nslot-${activeNightId}-${s.id}" class="block cursor-pointer mt-1">
+                              <h4 class="text-sm font-bold ${done ? 'line-through text-slate-500' : 'text-white'}">${s.title}</h4>
+                              <p class="text-xs text-slate-400 leading-relaxed mt-0.5">${s.detail}</p>
+                            </label>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                              <button type="button" onclick="startNightSlot(${idx}, '${activeNightId}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1">
+                                <i data-lucide="play" class="w-3 h-3"></i> ${active ? "Đang chạy" : "Bắt đầu ca"}
+                              </button>
+                              <button type="button" onclick="jumpSlotTab(${idx}, '${activeNightId}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                                ${s.actionLabel} →
+                              </button>
+                            </div>
                           </div>
-                          <button type="button" onclick="toggleNightSlotDone('${s.id}')" class="text-xs font-bold ${done ? 'text-emerald-400' : 'text-slate-400 hover:text-emerald-400'}">
-                            ${done ? "✓ Đã xong" : "Đánh dấu"}
-                          </button>
-                        </div>
-                        <h4 class="text-sm font-bold ${done ? 'line-through text-slate-500' : 'text-white'}">${s.title}</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">${s.detail}</p>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                          <button type="button" onclick="startNightSlot(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1">
-                            <i data-lucide="play" class="w-3 h-3"></i> ${active ? "Đang chạy" : "Bắt đầu ca"}
-                          </button>
-                          <button type="button" onclick="jumpSlotTab(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
-                            ${s.actionLabel} →
-                          </button>
                         </div>
                       </div>
                     `;
@@ -860,7 +998,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 class="text-base font-extrabold text-white">Lộ trình chi tiết 30 Đêm (4 Tuần)</h3>
-                    <p class="text-xs text-slate-400">Tích hoàn thành sau mỗi đêm học lúc 23:55</p>
+                    <p class="text-xs text-slate-400">Tick vào ô đầu dòng hoặc bấm Bắt đầu học để chuyển thẳng sang học bài và tích khung giờ riêng của đêm đó</p>
                   </div>
                   <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
                     ${NIGHT_WEEKS.map(w => {
@@ -884,17 +1022,38 @@
                 <div class="space-y-2.5">
                   ${wk.nights.map(n => {
                     const ck = !!state.completedNights[n.id];
+                    const isAct = n.id === activeNightId;
+                    const nMap = (state.nightSlotProgress && state.nightSlotProgress[n.id]) || {};
+                    const nDoneSlots = NIGHT_SLOTS.filter(sl => nMap[sl.id]).length;
+                    const isStudyingNow = isAct && (state.guidedActive || nDoneSlots > 0);
                     return `
-                      <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${ck ? 'bg-emerald-950/35 border-emerald-700/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'}">
-                        <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleNightDone('${n.id}')" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
-                        <div class="flex-1">
-                          <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${n.label}</span>
+                      <div class="flex items-start gap-3 p-3.5 rounded-xl border transition ${isAct ? 'bg-indigo-950/70 border-amber-400 ring-1 ring-amber-400/40' : ck ? 'bg-emerald-950/35 border-emerald-700/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'}">
+                        <input type="checkbox" ${(ck || isStudyingNow) ? "checked" : ""} onchange="selectNightForStudy('${n.id}', true)"
+                          title="Tick để bắt đầu học đêm này"
+                          class="mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer shrink-0" />
+                        <div class="flex-1 min-w-0">
+                          <div class="flex flex-wrap items-center gap-2 cursor-pointer" onclick="selectNightForStudy('${n.id}', true)">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded ${isAct ? 'bg-amber-400 text-slate-950' : 'bg-indigo-500/20 text-indigo-300'}">${n.label}</span>
                             <span class="text-sm font-bold ${ck ? 'line-through text-slate-500' : 'text-white'}">${n.focus}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${ck ? 'bg-emerald-500/20 text-emerald-300' : nDoneSlots > 0 ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-400'}">
+                              ${ck ? '✓ Hoàn thành' : `${nDoneSlots}/6 ca`}
+                            </span>
+                            ${isStudyingNow && !ck ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">Đang học</span>` : isAct && !ck ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200">Tiếp theo</span>` : ''}
                           </div>
-                          <p class="text-xs ${ck ? 'text-slate-500' : 'text-slate-300'} mt-1 leading-relaxed">${n.task}</p>
+                          <p class="text-xs ${ck ? 'text-slate-500' : 'text-slate-300'} mt-1 leading-relaxed cursor-pointer" onclick="selectNightForStudy('${n.id}', true)">${n.task}</p>
+                          <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="selectNightForStudy('${n.id}', true)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${isAct ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-indigo-600 hover:bg-indigo-500 text-white'}">
+                              <i data-lucide="play" class="w-3 h-3"></i> ${isAct ? (nDoneSlots > 0 ? `Tiếp tục (${nDoneSlots}/6 ca)` : 'Vào học ngay') : `Bắt đầu ${n.label}`}
+                            </button>
+                            <button type="button" onclick="selectNightForStudy('${n.id}', false)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                              ⏱ Khung giờ (${nDoneSlots}/6)
+                            </button>
+                            <button type="button" onclick="toggleNightDone('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${ck ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-emerald-300'}">
+                              ${ck ? '✓ Đã xong đêm' : 'Chốt xong đêm'}
+                            </button>
+                          </div>
                         </div>
-                      </label>
+                      </div>
                     `;
                   }).join("")}
                 </div>
@@ -1707,14 +1866,69 @@
     }
 
     function selectNightWeek(w) { state.selectedWeek = w; saveState(); renderApp(); }
+    function selectNightForStudy(nightId, startLesson = true) {
+      const meta = getNightMeta(nightId);
+      const prevNightId = state.activeNightId;
+      state.activeNightId = meta.nightObj.id;
+      state.selectedWeek = meta.weekObj.week;
+      if (prevNightId !== meta.nightObj.id) {
+        const offset = Math.max(0, meta.nightNum - 1);
+        if (A1_HOEREN.length) state.selectedHoeren = A1_HOEREN[offset % A1_HOEREN.length].id;
+        if (A1_LESEN.length) state.selectedLesen = A1_LESEN[offset % A1_LESEN.length].id;
+        if (A1_WRITING_PROMPTS.length) state.selectedWriting = A1_WRITING_PROMPTS[offset % A1_WRITING_PROMPTS.length].id;
+        const sp = ["teil1", "teil2", "teil3"];
+        state.sprechenPart = sp[offset % sp.length];
+      }
+      const slotMap = getNightSlotsState(meta.nightObj.id);
+      if (startLesson) {
+        state.guidedSlotsExpanded = true;
+        let firstUnfinished = NIGHT_SLOTS.findIndex(sl => !slotMap[sl.id]);
+        if (firstUnfinished === -1) firstUnfinished = 0;
+        startNightSlot(firstUnfinished, meta.nightObj.id);
+      } else {
+        saveState();
+        renderApp();
+        setTimeout(() => {
+          const el = document.getElementById("night-timetable-panel");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+        showToast(`Đang xem khung giờ riêng của ${meta.nightObj.label}.`, "info");
+      }
+    }
     function toggleNightDone(id) {
       state.completedNights[id] = !state.completedNights[id];
+      const meta = getNightMeta(id);
+      if (state.completedNights[id]) {
+        if (state.activeNightId === id) state.activeNightId = getDefaultActiveNightId(state.completedNights);
+        showToast(`Tuyệt vời! Đã chốt hoàn thành ${meta.nightObj.label}.`, "success");
+      } else {
+        showToast(`Đã bỏ đánh dấu hoàn thành ${meta.nightObj.label}.`, "info");
+      }
       saveState();
       renderApp();
-      if (state.completedNights[id]) showToast("Tuyệt vời! Đã hoàn thành thêm 1 đêm ôn thi A1.", "success");
     }
-    function toggleNightSlotDone(id) { state.completedTodaySlots[id] = !state.completedTodaySlots[id]; saveState(); renderApp(); }
-    function resetTodayNightSlots() { state.completedTodaySlots = {}; saveState(); renderApp(); showToast("Đã làm mới 6 ca cho đêm học mới."); }
+    function toggleNightSlotDone(slotId, nightId) {
+      const targetNightId = nightId || getActiveNightId();
+      const meta = getNightMeta(targetNightId);
+      const slotMap = getNightSlotsState(targetNightId);
+      slotMap[slotId] = !slotMap[slotId];
+      const doneCount = NIGHT_SLOTS.filter(sl => slotMap[sl.id]).length;
+      if (doneCount === NIGHT_SLOTS.length && !state.completedNights[targetNightId]) {
+        state.completedNights[targetNightId] = true;
+        showToast(`🎉 Xuất sắc! Bạn đã hoàn thành đủ 6/6 khung giờ của ${meta.nightObj.label}!`, "success");
+      }
+      saveState();
+      renderApp();
+    }
+    function resetTodayNightSlots(nightId) {
+      const targetNightId = nightId || getActiveNightId();
+      const meta = getNightMeta(targetNightId);
+      if (!state.nightSlotProgress) state.nightSlotProgress = {};
+      state.nightSlotProgress[targetNightId] = {};
+      saveState();
+      renderApp();
+      showToast(`Đã làm mới 6 khung giờ của ${meta.nightObj.label}.`);
+    }
 
     function selectHoeren(id) { stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
     function selectLesen(id) { stopDE(); state.selectedLesen = id; saveState(); renderApp(); }
