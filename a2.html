@@ -2207,6 +2207,164 @@
            }
 };
 
+    const EXTRA_A2_EXERCISES = {
+      "1": {
+        mcq: [
+          { id: "ch1-xm1", type: "Ngữ pháp · Perfekt (haben/sein)", q: "Am Wochenende ___ wir lange im Park ___. (bleiben)", options: ["haben ... geblieben", "sind ... geblieben", "sind ... gebleibt", "haben ... gebleiben"], correct: 1, explanation: "Động từ 'bleiben' (ở lại) luôn chia Perfekt với trợ động từ 'sein' -> 'sind geblieben'.", trap: "Tuy 'bleiben' không chỉ chuyển động nhưng là ngoại lệ bắt buộc dùng 'sein' (cùng với sein, werden, passieren)." },
+          { id: "ch1-xm2", type: "Từ vựng · Nhà hàng & Hẹn gặp", q: "Kellner, wir möchten bezahlen. Bringen Sie bitte die ___!", options: ["Ausbildung", "Rechnung", "Muttersprache", "Verabredung"], correct: 1, explanation: "'die Rechnung' = hóa đơn tính tiền trong nhà hàng.", trap: "Đừng nhầm 'Rechnung' (hóa đơn) với 'Bestellung' (đơn gọi món)." }
+        ],
+        errorFix: [
+          { id: "ch1-xe1", type: "Sửa lỗi · Mệnh đề weil", wrongSentence: "Ich kann heute nicht kommen, weil ich bin krank.", faultyPart: "weil ich bin krank", options: ["Ich kann heute nicht kommen, weil ich krank bin.", "Ich kann heute nicht kommen, weil bin ich krank.", "Ich kann heute nicht kommen, denn ich krank bin."], correct: 0, explanation: "Sau 'weil', động từ chia ('bin') bắt buộc nhảy xuống cuối câu -> 'weil ich krank bin'.", trap: "Khác với 'denn' (vị trí 0, giữ nguyên trật tự câu chính), 'weil' luôn đẩy động từ về cuối." }
+        ],
+        fill: [
+          { id: "ch1-xf1", type: "Điền từ · Perfekt", prompt: "Chia Perfekt của 'umziehen': Letztes Jahr ___ (bin / habe) ich nach Hamburg umgezogen.", answers: ["bin"], displayAnswer: "bin", explanation: "'umziehen' chỉ sự thay đổi nơi ở nên đi với 'sein' -> 'bin umgezogen'." }
+        ]
+      },
+      "2": {
+        mcq: [
+          { id: "ch2-xm1", type: "Ngữ pháp · Modalverben im Präteritum", q: "Als Kind ___ ich jeden Tag um 7 Uhr aufstehen. (müssen)", options: ["müsste", "musste", "habe gemusst", "muss"], correct: 1, explanation: "Präteritum của 'müssen' không có dấu Umlaut: ich/er/sie/es musste.", trap: "Đừng thêm dấu chấm trên ü ('müsste' là Konjunktiv II, không phải quá khứ Präteritum)." },
+          { id: "ch2-xm2", type: "Ngữ pháp · Giới từ thời gian + Dativ", q: "___ einem Jahr habe ich mein Praktikum gemacht.", options: ["Vor", "Seit", "Nach", "Um"], correct: 0, explanation: "'vor + Dativ' diễn tả một mốc thời gian đã xảy ra trong quá khứ (cách đây 1 năm).", trap: "Dùng 'seit' khi hành động vẫn tiếp diễn đến hiện tại (chia hiện tại), còn quá khứ đã xong dùng 'vor'." }
+        ],
+        errorFix: [
+          { id: "ch2-xe1", type: "Sửa lỗi · Possessivartikel im Dativ", wrongSentence: "Ich spreche oft mit mein Lehrerin über das Zeugnis.", faultyPart: "mit mein Lehrerin", options: ["Ich spreche oft mit meiner Lehrerin über das Zeugnis.", "Ich spreche oft mit meinem Lehrerin über das Zeugnis.", "Ich spreche oft mit meine Lehrerin über das Zeugnis."], correct: 0, explanation: "Giới từ 'mit' luôn đòi hỏi Dativ; 'die Lehrerin' (giống cái) -> 'meiner Lehrerin'.", trap: "Giống cái ở Dativ đổi đuôi thành -er ('meiner'), không phải -em hay -e." }
+        ],
+        fill: [
+          { id: "ch2-xf1", type: "Điền từ · Modalverben im Präteritum", prompt: "Điền dạng Präteritum của 'können': Früher ___ (ich) sehr gut schwimmen.", answers: ["konnte"], displayAnswer: "konnte", explanation: "Quá khứ Präteritum của 'können' cho ngôi 'ich' là 'konnte' (bỏ Umlaut)." }
+        ]
+      },
+      "3": {
+        mcq: [
+          { id: "ch3-xm1", type: "Ngữ pháp · So sánh (Komparativ)", q: "Ein Laptop ist meistens ___ als ein Smartphone. (teuer)", options: ["teuerer", "teurer", "am teuersten", "so teuer"], correct: 1, explanation: "Tính từ 'teuer' khi thêm -er bỏ chữ -e ở giữa -> 'teurer'.", trap: "Các từ kết thúc bằng -er/-el như 'teuer', 'dunkel' rụng chữ -e ở dạng Komparativ (teurer, dunkler)." },
+          { id: "ch3-xm2", type: "Ngữ pháp · Mệnh đề dass", q: "Ich finde, ___ das Internet sehr praktisch ___. ", options: ["dass ... ist", "das ... ist", "dass ... sind", "wenn ... ist"], correct: 0, explanation: "Liên từ 'dass' (2 chữ s) nối mệnh đề phụ, đẩy động từ chia ('ist') xuống cuối câu.", trap: "Phân biệt liên từ 'dass' (rằng) với mạo từ/đại từ 'das'." }
+        ],
+        errorFix: [
+          { id: "ch3-xe1", type: "Sửa lỗi · So sánh bất quy tắc", wrongSentence: "Ich trinke Kaffee mehr gern als Tee.", faultyPart: "mehr gern", options: ["Ich trinke Kaffee lieber als Tee.", "Ich trinke Kaffee gerner als Tee.", "Ich trinke Kaffee am liebsten als Tee."], correct: 0, explanation: "So sánh hơn của 'gern' là dạng bất quy tắc 'lieber' (so sánh nhất: am liebsten).", trap: "Không bao giờ viết 'mehr gern' hay 'gerner'." }
+        ],
+        fill: [
+          { id: "ch3-xf1", type: "Điền từ · So sánh hơn/bằng", prompt: "Điền 'als' hoặc 'wie': Mein neues Handy ist genauso schnell ___ dein Handy.", answers: ["wie"], displayAnswer: "wie", explanation: "So sánh bằng luôn đi với cấu trúc '(genau)so + Adj + wie'; chỉ so sánh hơn mới dùng 'als'." }
+        ]
+      },
+      "4": {
+        mcq: [
+          { id: "ch4-xm1", type: "Ngữ pháp · Động từ phản thân", q: "Wir freuen ___ sehr auf deine Geburtstagsparty!", options: ["euch", "uns", "sich", "mich"], correct: 1, explanation: "Đại từ phản thân tương ứng với ngôi 'wir' là 'uns'.", trap: "Nhớ khớp ngôi chủ ngữ với đại từ phản thân: ich–mich, du–dich, er/sie/es/Sie–sich, wir–uns, ihr–euch." },
+          { id: "ch4-xm2", type: "Ngữ pháp · Động từ + Dativ", q: "Kannst du ___ bitte bei den Hausaufgaben helfen?", options: ["mich", "mir", "mein", "ich"], correct: 1, explanation: "Động từ 'helfen' (giúp đỡ) luôn đi với tân ngữ Dativ -> 'mir'.", trap: "Nhóm động từ Dativ cốt lõi A2: helfen, danken, gefallen, passen, schmecken, gehören, gratulieren." }
+        ],
+        errorFix: [
+          { id: "ch4-xe1", type: "Sửa lỗi · Động từ đi với Dativ", wrongSentence: "Das rote Kleid gefällt mich sehr gut.", faultyPart: "gefällt mich", options: ["Das rote Kleid gefällt mir sehr gut.", "Das rote Kleid gefalle mir sehr gut.", "Das rote Kleid gefällt ich sehr gut."], correct: 0, explanation: "'gefallen' (làm ai đó thích) luôn đi với Dativ -> 'mir'.", trap: "Chủ ngữ là vật ('Das rote Kleid'), người cảm nhận ở Dativ ('mir')." }
+        ],
+        fill: [
+          { id: "ch4-xf1", type: "Điền từ · Phản thân", prompt: "Điền đại từ phản thân đúng: Du ärgerst ___ oft über den Stau.", answers: ["dich"], displayAnswer: "dich", explanation: "'sich ärgern über' với ngôi 'du' dùng 'dich'." }
+        ]
+      },
+      "5": {
+        mcq: [
+          { id: "ch5-xm1", type: "Ngữ pháp · Đuôi tính từ sau der/die/das", q: "Ich brauche den ___ Reisepass für das Bürgeramt. (neu)", options: ["neuer", "neue", "neuen", "neues"], correct: 2, explanation: "'brauchen' + Akkusativ; 'der Reisepass' (giống đực Akkusativ) -> 'den neuen Reisepass' (đuôi -en).", trap: "Sau 'den' (giống đực Akkusativ) tính từ LUÔN thêm đuôi -en." },
+          { id: "ch5-xm2", type: "Ngữ pháp · Konjunktiv II lịch sự", q: "___ Sie mir bitte das Formular erklären?", options: ["Könnten", "Konnten", "Könnt", "Kännten"], correct: 0, explanation: "Câu yêu cầu lịch sự ở cơ quan dùng Konjunktiv II 'Könnten Sie ...?' (có Umlaut).", trap: "'Konnten' không có Umlaut là quá khứ thường, không phải lời nhờ lịch sự." }
+        ],
+        errorFix: [
+          { id: "ch5-xe1", type: "Sửa lỗi · Giới từ ohne + Akkusativ", wrongSentence: "Ohne einem Termin kann man heute nicht zum Amt gehen.", faultyPart: "Ohne einem Termin", options: ["Ohne einen Termin kann man heute nicht zum Amt gehen.", "Ohne ein Termin kann man heute nicht zum Amt gehen.", "Ohne eines Termins kann man heute nicht zum Amt gehen."], correct: 0, explanation: "Giới từ 'ohne' luôn đi với Akkusativ; 'der Termin' -> 'einen Termin'.", trap: "Đừng nhầm với 'mit' (+ Dativ); 'ohne' luôn là Akkusativ." }
+        ],
+        fill: [
+          { id: "ch5-xf1", type: "Điền từ · Chia đuôi tính từ", prompt: "Điền đuôi tính từ (e / en / er): Die groß___ Bank liegt im Zentrum.", answers: ["e", "große"], displayAnswer: "e (große)", explanation: "Sau mạo từ xác định 'die' ở Nominativ số ít -> tính từ thêm đuôi '-e' ('Die große Bank')." }
+        ]
+      },
+      "6": {
+        mcq: [
+          { id: "ch6-xm1", type: "Ngữ pháp · Đuôi tính từ sau ein/kein", q: "Sie hat eine ___ Stelle in München gefunden. (interessant)", options: ["interessanter", "interessante", "interessanten", "interessantes"], correct: 1, explanation: "'die Stelle' (giống cái) ở Akkusativ sau 'eine' -> đuôi '-e' ('eine interessante Stelle').", trap: "Sau 'ein/eine' tính từ cần mang dấu hiệu giống nếu mạo từ chưa thể hiện rõ, còn 'eine' giống cái dùng '-e'." },
+          { id: "ch6-xm2", type: "Ngữ pháp · Khuyên bảo với sollte", q: "Du bist sehr müde. Du ___ heute früher schlafen gehen.", options: ["solltest", "sollst", "sollte", "sollten"], correct: 0, explanation: "Đưa lời khuyên nhẹ nhàng dùng Konjunktiv II 'sollten' chia ngôi 'du' -> 'solltest'.", trap: "Chú ý đuôi -st cho ngôi 'du': du solltest." }
+        ],
+        errorFix: [
+          { id: "ch6-xe1", type: "Sửa lỗi · Chia đuôi tính từ sau ein (trung tính)", wrongSentence: "Er arbeitet in ein großes Büro.", faultyPart: "in ein großes Büro", options: ["Er arbeitet in einem großen Büro.", "Er arbeitet in einem großes Büro.", "Er arbeitet in ein großem Büro."], correct: 0, explanation: "'Wo arbeitet er?' -> Dativ! 'das Büro' -> 'in einem großen Büro' (mọi tính từ sau mạo từ ở Dativ đều đuôi -en).", trap: "Quy tắc vàng Dativ: sau der/die/das/einem/einer, tính từ LUÔN có đuôi -en!" }
+        ],
+        fill: [
+          { id: "ch6-xf1", type: "Điền từ · Động từ werden", prompt: "Chia động từ 'werden' cho ngôi 'er': Nach dem Studium ___ er Arzt.", answers: ["wird"], displayAnswer: "wird", explanation: "'werden' chia bất quy tắc: ich werde, du wirst, er/sie/es wird." }
+        ]
+      },
+      "7": {
+        mcq: [
+          { id: "ch7-xm1", type: "Ngữ pháp · Câu hỏi gián tiếp với ob", q: "Können Sie mir sagen, ___ der Zug nach Köln pünktlich abfährt?", options: ["dass", "ob", "wann", "wenn"], correct: 1, explanation: "Câu hỏi Có/Không (Ja/Nein-Frage) chuyển sang gián tiếp bắt buộc dùng 'ob' (liệu rằng), động từ chia xuống cuối.", trap: "Không dùng 'wenn' hay 'dass' để tường thuật câu hỏi Có/Không." },
+          { id: "ch7-xm2", type: "Ngữ pháp · Giới từ chỉ đường", q: "Gehen Sie zuerst ___ den Park und dann über die Brücke.", options: ["durch", "mit", "bei", "seit"], correct: 0, explanation: "'durch + Akkusativ' = đi xuyên qua (công viên, con phố).", trap: "'durch' luôn đi với Akkusativ ('durch den Park')." }
+        ],
+        errorFix: [
+          { id: "ch7-xe1", type: "Sửa lỗi · Câu hỏi gián tiếp W-Frage", wrongSentence: "Ich weiß nicht, wann fährt die nächste S-Bahn ab.", faultyPart: "wann fährt ... ab", options: ["Ich weiß nicht, wann die nächste S-Bahn abfährt.", "Ich weiß nicht, wann abfährt die nächste S-Bahn.", "Ich weiß nicht, ob die nächste S-Bahn abfährt."], correct: 0, explanation: "Trong câu hỏi gián tiếp, động từ tách gộp lại và đứng ở cuối câu -> 'wann die nächste S-Bahn abfährt'.", trap: "Động từ tách ('abfahren') KHÔNG tách rời khi đứng ở cuối mệnh đề phụ." }
+        ],
+        fill: [
+          { id: "ch7-xf1", type: "Điền từ · Câu hỏi gián tiếp", prompt: "Điền từ nối ('ob' hoặc 'wo'): Weißt du, ___ ich hier eine Fahrkarte kaufen kann?", answers: ["wo"], displayAnswer: "wo", explanation: "Hỏi địa điểm 'ở đâu' dùng W-Frage 'wo' (động từ 'kann' cuối câu)." }
+        ]
+      },
+      "8": {
+        mcq: [
+          { id: "ch8-xm1", type: "Ngữ pháp · Trật tự tân ngữ (2 danh từ)", q: "Der Lehrer erklärt ___ ___.", options: ["den Schülern die Grammatik", "die Grammatik den Schülern", "die Schüler der Grammatik", "dem Schüler der Grammatik"], correct: 0, explanation: "Khi cả hai tân ngữ đều là danh từ: Dativ (người) đứng trước, Akkusativ (vật) đứng sau.", trap: "Ghi nhớ: 2 danh từ -> Dativ trước, Akkusativ sau; nhưng nếu Akkusativ là đại từ ('sie/es') thì đại từ đứng trước!" },
+          { id: "ch8-xm2", type: "Ngữ pháp · Đại từ nhân xưng Dativ & Akkusativ", q: "Hast du Anna das Wörterbuch gegeben? – Ja, ich habe ___ ___ gegeben.", options: ["ihr es", "es ihr", "es sie", "ihm es"], correct: 1, explanation: "Khi cả hai là đại từ (es = Akk, ihr = Dat), Akkusativ luôn đứng TRƯỚC Dativ -> 'ich habe es ihr gegeben'.", trap: "Rất dễ ngược thứ tự thành 'ihr es' theo thói quen câu danh từ." }
+        ],
+        errorFix: [
+          { id: "ch8-xe1", type: "Sửa lỗi · Đại từ nhân xưng", wrongSentence: "Mein Freund braucht den Stift. Ich leihe ihm ihn.", faultyPart: "ihm ihn", options: ["Mein Freund braucht den Stift. Ich leihe ihn ihm.", "Mein Freund braucht den Stift. Ich leihe er ihm.", "Mein Freund braucht den Stift. Ich leihe ihm er."], correct: 0, explanation: "Hai đại từ đứng cạnh nhau: Akkusativ ('ihn') luôn đứng trước Dativ ('ihm').", trap: "'der Stift' ở Akkusativ là 'ihn', và đứng trước 'ihm'." }
+        ],
+        fill: [
+          { id: "ch8-xf1", type: "Điền từ · Đại từ Dativ", prompt: "Điền đại từ Dativ thay cho 'meiner Mutter': Ich kaufe ___ (sie -> Dativ) Blumen.", answers: ["ihr"], displayAnswer: "ihr", explanation: "Đại từ 'sie' (cô ấy/mẹ) ở cách Dativ là 'ihr'." }
+        ]
+      },
+      "9": {
+        mcq: [
+          { id: "ch9-xm1", type: "Ngữ pháp · deshalb vs. trotzdem", q: "Es regnet stark. ___ gehen wir heute joggen.", options: ["Deshalb", "Trotzdem", "Weil", "Denn"], correct: 1, explanation: "'Trotzdem' (tuy nhiên / mặc dù vậy) diễn tả ý tương phản và đứng vị trí 1 làm đảo động từ lên vị trí 2.", trap: "'Deshalb' mang nghĩa kết quả ('vì vậy'), còn 'Trotzdem' mang nghĩa đối lập ('dù vậy')." },
+          { id: "ch9-xm2", type: "Ngữ pháp · Động từ đi với giới từ", q: "Ich interessiere mich sehr ___ Fußball und Tennis.", options: ["auf", "für", "über", "mit"], correct: 1, explanation: "Cụm cố định: 'sich interessieren für + Akkusativ' (quan tâm/hứng thú với cái gì).", trap: "Mỗi động từ có giới từ cố định: warten auf, sich freuen auf/über, träumen von, sich interessieren für." }
+        ],
+        errorFix: [
+          { id: "ch9-xe1", type: "Sửa lỗi · Đảo ngữ với deshalb", wrongSentence: "Ich habe morgen eine Prüfung, deshalb ich muss heute lernen.", faultyPart: "deshalb ich muss", options: ["Ich habe morgen eine Prüfung, deshalb muss ich heute lernen.", "Ich habe morgen eine Prüfung, deshalb ich heute lernen muss.", "Ich habe morgen eine Prüfung, weil muss ich heute lernen."], correct: 0, explanation: "'deshalb' chiếm vị trí 1 trong câu nên động từ chia ('muss') bắt buộc đứng ngay vị trí 2 -> 'deshalb muss ich'.", trap: "Đừng nhầm trật tự 'deshalb/trotzdem' với 'weil' (cuối câu) hay 'und/aber/denn' (vị trí 0)." }
+        ],
+        fill: [
+          { id: "ch9-xf1", type: "Điền từ · Câu hỏi với giới từ (Wo-)", prompt: "Đặt câu hỏi cho vật với 'warten auf': ___ wartest du? – Auf den Bus.", answers: ["Worauf", "worauf"], displayAnswer: "Worauf", explanation: "Hỏi về sự vật với giới từ bắt đầu bằng nguyên âm (auf, über, an): thêm 'r' ở giữa -> 'Wo + r + auf = Worauf'." }
+        ]
+      },
+      "10": {
+        mcq: [
+          { id: "ch10-xm1", type: "Ngữ pháp · Wechselpräpositionen (Wo? vs Wohin?)", q: "Wohin stellst du die Lampe? – Ich stelle sie neben ___ Schreibtisch.", options: ["dem", "den", "der", "des"], correct: 1, explanation: "Câu hỏi 'Wohin?' (chuyển động đặt vào đâu) dùng Akkusativ; 'der Schreibtisch' -> 'den Schreibtisch'.", trap: "Phân biệt rõ: 'Wo?' (tĩnh) + Dativ vs. 'Wohin?' (động) + Akkusativ." },
+          { id: "ch10-xm2", type: "Ngữ pháp · Cặp động từ vị trí", q: "Die Bücher ___ schon seit gestern auf dem Tisch.", options: ["legen", "liegen", "stellen", "setzen"], correct: 1, explanation: "'liegen' là trạng thái nằm yên (Wo? + Dativ: auf dem Tisch), còn 'legen' là hành động đặt nằm xuống (Wohin? + Akk).", trap: "Nhớ cặp tĩnh (Dativ) / động (Akk): liegen–legen, stehen–stellen, sitzen–setzen." }
+        ],
+        errorFix: [
+          { id: "ch10-xe1", type: "Sửa lỗi · Wo? + Dativ", wrongSentence: "Das Sofa steht zwischen das Fenster und die Tür.", faultyPart: "das Fenster und die Tür", options: ["Das Sofa steht zwischen dem Fenster und der Tür.", "Das Sofa steht zwischen den Fenster und die Tür.", "Das Sofa stellt zwischen dem Fenster und der Tür."], correct: 0, explanation: "'stehen' chỉ trạng thái tĩnh (Wo?) -> dùng Dativ: 'dem Fenster' và 'der Tür'.", trap: "Với giới từ 'zwischen' khi chỉ vị trí cố định, cả 2 danh từ đều phải chia Dativ." }
+        ],
+        fill: [
+          { id: "ch10-xf1", type: "Điền từ · Cặp động từ vị trí", prompt: "Điền 'stelle' hoặc 'stehe': Ich ___ die Vase auf den Tisch.", answers: ["stelle"], displayAnswer: "stelle", explanation: "Có tân ngữ ('die Vase') và đích đến ('auf den Tisch' - Akkusativ) -> dùng động từ tác động 'stelle'." }
+        ]
+      },
+      "11": {
+        mcq: [
+          { id: "ch11-xm1", type: "Ngữ pháp · als vs. wenn", q: "___ ich 10 Jahre alt war, sind wir nach Berlin gezogen.", options: ["Wenn", "Als", "Wann", "Ob"], correct: 1, explanation: "'Als' dùng cho một giai đoạn hoặc sự kiện xảy ra ĐÚNG 1 LẦN trong quá khứ (khi tôi 10 tuổi).", trap: "Chỉ dùng 'wenn' trong quá khứ nếu sự việc lặp đi lặp lại nhiều lần (immer wenn)." },
+          { id: "ch11-xm2", type: "Ngữ pháp · Konjunktiv II ước muốn", q: "Ich ___ gern mehr Freizeit für meine Hobbys!", options: ["habe", "hätte", "hatte", "würde"], correct: 1, explanation: "Diễn tả ước muốn không có thật ở hiện tại dùng Konjunktiv II của 'haben' -> 'hätte gern'.", trap: "Đừng nhầm 'hätte' (ước muốn, có Umlaut) với 'hatte' (quá khứ đã có)." }
+        ],
+        errorFix: [
+          { id: "ch11-xe1", type: "Sửa lỗi · als vs. wenn (hiện tại/lặp lại)", wrongSentence: "Immer als ich Zeit habe, höre ich deutsche Podcasts.", faultyPart: "Immer als", options: ["Immer wenn ich Zeit habe, höre ich deutsche Podcasts.", "Immer wann ich Zeit habe, höre ich deutsche Podcasts.", "Immer ob ich Zeit habe, höre ich deutsche Podcasts."], correct: 0, explanation: "Ở hiện tại hoặc hành động lặp đi lặp lại ('immer') luôn dùng 'wenn', tuyệt đối không dùng 'als'.", trap: "'Als' chỉ dùng cho quá khứ 1 lần duy nhất." }
+        ],
+        fill: [
+          { id: "ch11-xf1", type: "Điền từ · Konjunktiv II (sein)", prompt: "Điền Konjunktiv II của 'sein': Ich ___ (sein) jetzt gern am Meer!", answers: ["wäre"], displayAnswer: "wäre", explanation: "Konjunktiv II của 'sein' ngôi 'ich' là 'wäre' (tôi ước gì bây giờ đang ở biển)." }
+        ]
+      },
+      "12": {
+        mcq: [
+          { id: "ch12-xm1", type: "Ngữ pháp · Mệnh đề quan hệ (Relativsatz)", q: "Das ist der Film, ___ ich gestern im Kino gesehen habe.", options: ["der", "den", "dem", "das"], correct: 1, explanation: "'der Film' (giống đực); trong mệnh đề quan hệ 'ich habe DEN Film gesehen' là tân ngữ Akkusativ -> đại từ quan hệ 'den'.", trap: "Giống của đại từ quan hệ theo danh từ đứng trước, nhưng CÁCH (Nom/Akk) phụ thuộc vào động từ trong mệnh đề quan hệ." },
+          { id: "ch12-xm2", type: "Ngữ pháp · Đại từ bất định", q: "War ___ auf dem Konzert? – Nein, ___ hatte Zeit.", options: ["jemand ... niemand", "etwas ... nichts", "niemand ... jemand", "alles ... nichts"], correct: 0, explanation: "Chỉ người dùng cặp 'jemand' (ai đó) / 'niemand' (không ai cả); chỉ vật dùng 'etwas' / 'nichts'.", trap: "Phân biệt rõ người (jemand/niemand) và vật (etwas/nichts)." }
+        ],
+        errorFix: [
+          { id: "ch12-xe1", type: "Sửa lỗi · Relativsatz (vị trí động từ)", wrongSentence: "Das ist die Band, die spielt heute Abend live.", faultyPart: "die spielt heute Abend live", options: ["Das ist die Band, die heute Abend live spielt.", "Das ist die Band, der heute Abend live spielt.", "Das ist die Band, das heute Abend live spielt."], correct: 0, explanation: "Mệnh đề quan hệ là mệnh đề phụ nên động từ chia ('spielt') phải đứng ở cuối câu -> 'die heute Abend live spielt'.", trap: "Nhớ dấu phẩy trước đại từ quan hệ và đẩy động từ xuống cuối mệnh đề." }
+        ],
+        fill: [
+          { id: "ch12-xf1", type: "Điền từ · Relativpronomen", prompt: "Điền đại từ quan hệ (der / die / das): Das ist das Buch, ___ mir sehr gut gefällt.", answers: ["das"], displayAnswer: "das", explanation: "'das Buch' (giống trung) làm chủ ngữ (Nominativ) trong mệnh đề quan hệ -> 'das'." }
+        ]
+      }
+    };
+
+    function getChapterExercisePack(chId) {
+      const base = CHAPTER_EXERCISES[chId];
+      const extra = EXTRA_A2_EXERCISES[chId];
+      if (!base && !extra) return null;
+      return {
+        mcq: [...(base ? base.mcq : []), ...(extra ? extra.mcq : [])],
+        errorFix: [...(base ? base.errorFix : []), ...(extra ? extra.errorFix : [])],
+        fill: [...(base ? base.fill : []), ...(extra ? extra.fill : [])]
+      };
+    }
+
     const WEEKS = [
       {
         week: 1, title: "Tuần 1: Khởi động A2 – Quá khứ & Thời đi học", chapters: "Kapitel 1 & Kapitel 2",
@@ -2637,6 +2795,69 @@
     // =========================================================================
     const STORAGE_KEY = "netzwerk_neu_a2_state_v1";
 
+    const DAY_CURRICULUM_MAP = {
+      "w1-d1": { chapterId: 1, reviewChapters: [] },
+      "w1-d2": { chapterId: 1, reviewChapters: [1] },
+      "w1-d3": { chapterId: 2, reviewChapters: [1] },
+      "w1-d4": { chapterId: 2, reviewChapters: [1, 2] },
+      "w1-d5": { chapterId: 2, reviewChapters: [1, 2] },
+      "w1-d6": { chapterId: 2, reviewChapters: [1, 2] },
+      "w1-d7": { chapterId: 2, reviewChapters: [1, 2] },
+      "w2-d1": { chapterId: 3, reviewChapters: [1, 2] },
+      "w2-d2": { chapterId: 3, reviewChapters: [1, 2, 3] },
+      "w2-d3": { chapterId: 4, reviewChapters: [1, 2, 3] },
+      "w2-d4": { chapterId: 4, reviewChapters: [1, 2, 3, 4] },
+      "w2-d5": { chapterId: 4, reviewChapters: [1, 2, 3, 4] },
+      "w2-d6": { chapterId: 4, reviewChapters: [1, 2, 3, 4] },
+      "w2-d7": { chapterId: 4, reviewChapters: [1, 2, 3, 4] },
+      "w3-d1": { chapterId: 5, reviewChapters: [1, 2, 3, 4] },
+      "w3-d2": { chapterId: 5, reviewChapters: [1, 2, 3, 4, 5] },
+      "w3-d3": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5] },
+      "w3-d4": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w3-d5": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w3-d6": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w3-d7": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w4-d1": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w4-d2": { chapterId: 6, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w4-d3": { chapterId: 7, reviewChapters: [1, 2, 3, 4, 5, 6] },
+      "w4-d4": { chapterId: 7, reviewChapters: [1, 2, 3, 4, 5, 6, 7] },
+      "w4-d5": { chapterId: 7, reviewChapters: [1, 2, 3, 4, 5, 6, 7] },
+      "w4-d6": { chapterId: 7, reviewChapters: [1, 2, 3, 4, 5, 6, 7] },
+      "w4-d7": { chapterId: 7, reviewChapters: [1, 2, 3, 4, 5, 6, 7] },
+      "w5-d1": { chapterId: 8, reviewChapters: [1, 2, 3, 4, 5, 6, 7] },
+      "w5-d2": { chapterId: 8, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8] },
+      "w5-d3": { chapterId: 9, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8] },
+      "w5-d4": { chapterId: 9, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "w5-d5": { chapterId: 9, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "w5-d6": { chapterId: 9, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "w5-d7": { chapterId: 9, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "w6-d1": { chapterId: 10, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "w6-d2": { chapterId: 10, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      "w6-d3": { chapterId: 11, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      "w6-d4": { chapterId: 11, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+      "w6-d5": { chapterId: 11, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+      "w6-d6": { chapterId: 11, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+      "w6-d7": { chapterId: 11, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+      "w7-d1": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+      "w7-d2": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w7-d3": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w7-d4": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w7-d5": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w7-d6": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w7-d7": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d1": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d2": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d3": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d4": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d5": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d6": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w8-d7": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w9-d1": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w9-d2": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w9-d3": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+      "w9-d4": { chapterId: 12, reviewChapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    };
+
     function getAllDaysList() {
       const list = [];
       let dayNum = 0;
@@ -2649,25 +2870,23 @@
       return list;
     }
 
-    function inferChapterForDay(weekObj, dayObj, dayIdx) {
-      const text = `${dayObj.focus || ""} ${dayObj.task || ""}`;
-      const m = text.match(/Kapitel\s*(\d+)/i) || text.match(/Kap\.\s*(\d+)/i);
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (n >= 1 && n <= 12) return n;
-      }
-      const weekFallback = { 1: 2, 2: 4, 3: 6, 4: 7, 5: 9, 6: 11, 7: 12, 8: 12, 9: 12 };
-      return weekFallback[weekObj.week] || 1;
-    }
-
     function getDayMeta(dayId) {
       const all = getAllDaysList();
       const found = all.find(x => x.dayObj.id === dayId) || all[0];
       const isSaturday = found.weekObj.week <= 8 && found.dayIdx === 5;
       const isSunday = found.weekObj.week <= 8 && found.dayIdx === 6;
       const slots = isSaturday ? SATURDAY_BLOCKS : isSunday ? SUNDAY_BLOCKS : WEEKDAY_BLOCKS;
-      const chapterId = inferChapterForDay(found.weekObj, found.dayObj, found.dayIdx);
-      return Object.assign({}, found, { isSaturday, isSunday, slots, chapterId });
+      const mapped = DAY_CURRICULUM_MAP[found.dayObj.id] || { chapterId: 1, reviewChapters: [] };
+      const nextFound = all[found.dayNum] || null;
+      return Object.assign({}, found, {
+        isSaturday,
+        isSunday,
+        slots,
+        chapterId: mapped.chapterId,
+        reviewChapters: mapped.reviewChapters,
+        nextDayId: nextFound ? nextFound.dayObj.id : null,
+        nextDayLabel: nextFound ? `${nextFound.dayObj.day} · ${nextFound.dayObj.focus}` : null
+      });
     }
 
     function getDefaultActiveDayId(completedDays) {
@@ -2677,9 +2896,64 @@
       return next ? next.dayObj.id : all[all.length - 1].dayObj.id;
     }
 
+    function getFirstUnfinishedDayMeta() {
+      const all = getAllDaysList();
+      const found = all.find(x => !(state.completedDays && state.completedDays[x.dayObj.id]));
+      return found ? getDayMeta(found.dayObj.id) : null;
+    }
+
+    function isDayUnlocked(dayId) {
+      if (state.completedDays && state.completedDays[dayId]) return true;
+      const all = getAllDaysList();
+      const targetIdx = all.findIndex(x => x.dayObj.id === dayId);
+      if (targetIdx <= 0) return true;
+      const firstUnfinishedIdx = all.findIndex(x => !(state.completedDays && state.completedDays[x.dayObj.id]));
+      if (firstUnfinishedIdx === -1) return true;
+      return targetIdx <= firstUnfinishedIdx;
+    }
+
+    function getBlockingDayFor(dayId) {
+      if (isDayUnlocked(dayId)) return null;
+      return getFirstUnfinishedDayMeta();
+    }
+
+    function inferChapterForDay(weekObj, dayObj, dayIdx) {
+      if (dayObj && DAY_CURRICULUM_MAP[dayObj.id]) {
+        return DAY_CURRICULUM_MAP[dayObj.id].chapterId;
+      }
+      const weekFallback = { 1: 2, 2: 4, 3: 6, 4: 7, 5: 9, 6: 11, 7: 12, 8: 12, 9: 12 };
+      return (weekObj && weekFallback[weekObj.week]) || 1;
+    }
+
+    function getMaxUnlockedChapter() {
+      const all = getAllDaysList();
+      const firstUnfinishedIdx = all.findIndex(x => !(state.completedDays && state.completedDays[x.dayObj.id]));
+      const limitIdx = firstUnfinishedIdx === -1 ? all.length - 1 : firstUnfinishedIdx;
+      let maxCh = 1;
+      for (let i = 0; i <= limitIdx; i++) {
+        const chId = inferChapterForDay(all[i].weekObj, all[i].dayObj, all[i].dayIdx);
+        if (chId > maxCh) maxCh = chId;
+      }
+      Object.keys(state.completedChapters || {}).forEach(k => {
+        if (state.completedChapters[k]) {
+          const num = parseInt(k, 10);
+          if (num >= 1 && num <= 12) {
+            maxCh = Math.max(maxCh, Math.min(12, num + 1));
+          }
+        }
+      });
+      return maxCh;
+    }
+
+    function isChapterUnlocked(chId) {
+      if (chId <= 1) return true;
+      if (state.completedChapters && state.completedChapters[chId]) return true;
+      return chId <= getMaxUnlockedChapter();
+    }
+
     function getActiveDayId() {
       const all = getAllDaysList();
-      if (state.activeDayId && all.some(x => x.dayObj.id === state.activeDayId)) {
+      if (state.activeDayId && all.some(x => x.dayObj.id === state.activeDayId) && isDayUnlocked(state.activeDayId)) {
         return state.activeDayId;
       }
       return getDefaultActiveDayId(state.completedDays);
@@ -2723,7 +2997,7 @@
         mistakeLog: {},
         reviewSeed: 1,
         reviewScope: "prev",
-        reviewCount: 15,
+        reviewCount: "auto",
         interleavedFillAnswers: {},
         interleavedFillChecked: {},
         writingDrafts: {},
@@ -3367,13 +3641,39 @@
 
       const dayCards = currentWeek.days.map((d, idx) => {
         const checked = !!state.completedDays[d.id];
-        const isActive = d.id === activeDayId;
+        const unlocked = isDayUnlocked(d.id);
+        const blocker = unlocked ? null : getBlockingDayFor(d.id);
+        const isActive = d.id === activeDayId && unlocked;
         const isWeekend = currentWeek.week <= 8 && idx >= 5;
         const meta = getDayMeta(d.id);
         const daySlotsMap = (state.daySlotProgress && state.daySlotProgress[d.id]) || {};
         const dayDoneSlots = meta.slots.filter(s => daySlotsMap[s.id]).length;
         const totalDaySlots = meta.slots.length;
         const isStudyingNow = isActive && (state.guidedActive || dayDoneSlots > 0);
+        if (!unlocked) {
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-100/80 opacity-80 flex items-start gap-3.5">
+              <div class="mt-1 w-5 h-5 rounded border border-slate-300 bg-slate-200 text-slate-500 flex items-center justify-center shrink-0" title="Hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} để mở khóa">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">${d.day}</span>
+                  <span class="text-sm font-bold text-slate-500">${d.focus}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 flex items-center gap-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Đang khóa
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${d.task}</p>
+                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="selectDayForStudy('${d.id}', true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-600 border border-slate-300 flex items-center gap-1.5 cursor-not-allowed">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} để mở khóa
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
         return `
           <div class="p-4 rounded-xl border transition flex items-start gap-3.5 ${isActive ? 'bg-blue-50/90 border-blue-500 ring-2 ring-blue-200 shadow-xs' : checked ? 'bg-emerald-50/70 border-emerald-200' : isWeekend ? 'bg-amber-50/50 border-amber-200' : 'bg-white border-slate-200 hover:border-blue-300'}">
             <input type="checkbox" id="chk-${d.id}" ${(checked || isStudyingNow) ? "checked" : ""} onchange="handleDayCheckbox('${d.id}')"
@@ -3399,9 +3699,9 @@
                 <button type="button" onclick="toggleDay('${d.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${checked ? 'bg-emerald-100 border-emerald-300 text-emerald-800 hover:bg-emerald-200' : 'bg-white border-slate-200 text-slate-500 hover:text-emerald-700 hover:border-emerald-300'}">
                   ${checked ? '✓ Đã xong ngày' : 'Chốt xong ngày'}
                 </button>
-                ${(currentWeek.week > 1 || idx >= 1) ? `
-                  <button type="button" onclick="openInterleavedForWeek(${currentWeek.week}, ${idx}, '${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold transition">
-                    ↺ Ôn xen kẽ Kap. ${meta.chapterId} →
+                ${meta.reviewChapters.length > 0 ? `
+                  <button type="button" onclick="openInterleavedForDay('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold transition">
+                    ↺ Ôn bài trước (Kap. 1${meta.reviewChapters.length > 1 ? '–' + meta.reviewChapters[meta.reviewChapters.length - 1] : ''}) →
                   </button>
                 ` : ''}
               </div>
@@ -3486,7 +3786,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h2 class="text-lg font-extrabold text-slate-900">Lộ trình 2 Tháng (Ngày 1 – Ngày 60) – Netzwerk neu A2</h2>
-                <p class="text-xs text-slate-500">Tick vào ô đầu dòng hoặc bấm <strong>Bắt đầu học</strong> ở bất kỳ ngày nào để chuyển thẳng sang học bài và tích khung giờ riêng của ngày đó</p>
+                <p class="text-xs text-slate-500">🔒 <strong>Học tuần tự:</strong> Bạn cần hoàn thành ngày trước (tích đủ ca hoặc bấm <strong>Chốt xong ngày</strong>) thì mới mở khóa được bài học của ngày tiếp theo.</p>
               </div>
               <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
                 Tuần ${currentWeek.week}: Hoàn thành ${weekDoneCount}/${currentWeek.days.length} ngày
@@ -3588,20 +3888,27 @@
     }
 
     function renderCurriculum() {
-      const ch = CHAPTERS.find(c => c.id === state.selectedChapter) || CHAPTERS[0];
+      const safeChId = isChapterUnlocked(state.selectedChapter) ? state.selectedChapter : getMaxUnlockedChapter();
+      if (state.selectedChapter !== safeChId) state.selectedChapter = safeChId;
+      const ch = CHAPTERS.find(c => c.id === safeChId) || CHAPTERS[0];
       const isDone = !!state.completedChapters[ch.id];
 
       const chList = CHAPTERS.map(c => {
-        const active = c.id === ch.id;
+        const unlocked = isChapterUnlocked(c.id);
+        const active = c.id === ch.id && unlocked;
         const done = !!state.completedChapters[c.id];
         return `
           <button type="button" onclick="selectChapter(${c.id})"
-            class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${active ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'}">
+            class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${!unlocked ? 'bg-slate-100/80 text-slate-400 border-slate-200 cursor-not-allowed opacity-75' : active ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'}">
             <div class="min-w-0">
-              <div class="text-xs font-extrabold ${active ? 'text-amber-300' : 'text-blue-700'}">Kapitel ${c.id} · Tuần ${c.week}</div>
+              <div class="text-xs font-extrabold ${!unlocked ? 'text-slate-400' : active ? 'text-amber-300' : 'text-blue-700'}">Kapitel ${c.id} · Tuần ${c.week}</div>
               <div class="text-xs sm:text-sm font-bold truncate">${c.title}</div>
             </div>
-            ${done ? `<span class="shrink-0 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>` : ''}
+            ${!unlocked
+              ? `<span class="shrink-0 w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center" title="Hoàn thành ngày/chương trước để mở khóa"><i data-lucide="lock" class="w-3 h-3"></i></span>`
+              : done
+                ? `<span class="shrink-0 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>`
+                : ''}
           </button>
         `;
       }).join("");
@@ -3718,17 +4025,27 @@
               </div>
 
               ${state.chapterSubMode === "flashcards" ? flashcardSection : state.chapterSubMode === "exercises" ? renderChapterExercises(ch) : state.chapterSubMode === "interleaved" ? renderInterleavedAndMistakes(ch) : `
-                ${ch.id > 1 ? `
-                  <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-indigo-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="text-xs sm:text-sm text-slate-800">
-                      <span class="font-extrabold text-amber-800">↺ Khởi động buổi học mới (Kap. ${ch.id}):</span>
-                      Làm nhanh bài kiểm tra xen kẽ từ mới & ngữ pháp đã học từ <strong>Kap. 1 – Kap. ${ch.id - 1}</strong> trước khi vào bài mới!
+                ${(() => {
+                  const curDayMeta = getDayMeta(getActiveDayId());
+                  const hasPrevReview = curDayMeta.reviewChapters.length > 0 || ch.id > 1;
+                  if (!hasPrevReview) return "";
+                  const revPreview = buildInterleavedSet(ch.id, curDayMeta.dayObj.id);
+                  const totalRev = revPreview.vocabQuiz.length + revPreview.grammarQuiz.length + revPreview.fillQuiz.length;
+                  const revRange = revPreview.targetIds.length > 1
+                    ? `Kap. ${revPreview.targetIds[0]} – Kap. ${revPreview.targetIds[revPreview.targetIds.length - 1]}`
+                    : `Kap. ${revPreview.targetIds[0] || 1}`;
+                  return `
+                    <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-indigo-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="text-xs sm:text-sm text-slate-800">
+                        <span class="font-extrabold text-amber-800">↺ Ôn từ mới & Ngữ pháp các bài trước (${curDayMeta.dayObj.day}):</span>
+                        Sẵn sàng <strong>${totalRev} câu bài tập</strong> (${revPreview.vocabQuiz.length} từ mới · ${revPreview.grammarQuiz.length} ngữ pháp/sửa lỗi · ${revPreview.fillQuiz.length} tự điền) từ <strong>${revRange}</strong>!
+                      </div>
+                      <button type="button" onclick="setChapterSubMode('interleaved')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 transition">
+                        Làm ${totalRev} câu ôn bài trước →
+                      </button>
                     </div>
-                    <button type="button" onclick="setChapterSubMode('interleaved')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 transition">
-                      Làm bài ôn xen kẽ →
-                    </button>
-                  </div>
-                ` : ''}
+                  `;
+                })()}
                 <div class="space-y-6 pt-5">
                   <!-- Communication Goals -->
                   <div>
@@ -3798,7 +4115,7 @@
                   <div class="p-4 rounded-2xl bg-indigo-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div class="text-xs font-bold text-amber-300">THỰC HÀNH NGAY SAU KHI HỌC LÝ THUYẾT</div>
-                      <div class="text-sm font-extrabold mt-0.5">10 bài tập Ngữ pháp, Từ vựng, Sửa lỗi sai (Fehlerkorrektur) & Tự điền của Kap. ${ch.id}</div>
+                      <div class="text-sm font-extrabold mt-0.5">14 bài tập Ngữ pháp, Từ vựng, Sửa lỗi sai (Fehlerkorrektur) & Tự điền của Kap. ${ch.id}</div>
                     </div>
                     <button type="button" onclick="setChapterSubMode('exercises')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shrink-0 transition">
                       Vào Bài tập & Sửa lỗi →
@@ -3813,7 +4130,7 @@
     }
 
     function renderChapterExercises(ch) {
-      const pack = CHAPTER_EXERCISES[ch.id];
+      const pack = getChapterExercisePack(ch.id);
       if (!pack) return `<div class="pt-5 text-sm text-slate-500">Chưa có bài tập cho chương này.</div>`;
 
       const allMcq = [...pack.mcq, ...pack.errorFix];
@@ -3957,36 +4274,43 @@
       `;
     }
 
-    function buildInterleavedSet(chId) {
+    function buildInterleavedSet(chId, dayId) {
+      const activeId = dayId || getActiveDayId();
+      const dayMeta = getDayMeta(activeId);
+      const dayNum = dayMeta ? dayMeta.dayNum : Math.max(1, chId * 2);
       const rawScope = state.reviewScope || "prev";
       let targetIds = [];
       let effectiveScope = rawScope;
 
-      if (chId === 1) {
-        targetIds = [1];
-        effectiveScope = "upto";
-      } else if (rawScope === "upto") {
-        for (let i = 1; i <= chId; i++) targetIds.push(i);
-      } else if (rawScope.startsWith("ch-")) {
+      if (rawScope.startsWith("ch-")) {
         const pickedCh = parseInt(rawScope.slice(3), 10);
-        if (pickedCh >= 1 && pickedCh <= chId) {
+        if (pickedCh >= 1 && pickedCh <= Math.max(chId, 12)) {
           targetIds = [pickedCh];
         } else {
-          for (let i = 1; i < chId; i++) targetIds.push(i);
+          targetIds = dayMeta && dayMeta.reviewChapters.length ? dayMeta.reviewChapters.slice() : [1];
           effectiveScope = "prev";
         }
+      } else if (rawScope === "upto") {
+        for (let i = 1; i <= chId; i++) targetIds.push(i);
+      } else if (dayMeta && dayMeta.chapterId === chId && dayMeta.reviewChapters && dayMeta.reviewChapters.length > 0) {
+        targetIds = dayMeta.reviewChapters.slice();
+        effectiveScope = "prev";
+      } else if (chId === 1) {
+        targetIds = [1];
+        effectiveScope = "upto";
       } else {
         for (let i = 1; i < chId; i++) targetIds.push(i);
         effectiveScope = "prev";
       }
 
-      const seed = state.reviewSeed || 1;
-      const desiredTotal = [8, 15, 24].includes(state.reviewCount) ? state.reviewCount : 15;
-      const quota = desiredTotal === 8
-        ? { vocab: 4, gram: 3, fill: 1 }
-        : desiredTotal === 24
-          ? { vocab: 11, gram: 8, fill: 5 }
-          : { vocab: 7, gram: 5, fill: 3 };
+      const seed = (state.reviewSeed || 1) + dayNum * 17;
+      const autoCount = dayNum <= 2 ? 12 : dayNum <= 3 ? 16 : dayNum <= 7 ? 20 : dayNum <= 21 ? 26 : 34;
+      const isAuto = !([15, 24, 36].includes(state.reviewCount));
+      const desiredTotal = isAuto ? autoCount : state.reviewCount;
+      const vocabQuota = Math.round(desiredTotal * 0.48);
+      const gramQuota = Math.round(desiredTotal * 0.34);
+      const fillQuota = Math.max(2, desiredTotal - vocabQuota - gramQuota);
+      const quota = { vocab: vocabQuota, gram: gramQuota, fill: fillQuota };
 
       const vocabPool = [];
       targetIds.forEach(pid => {
@@ -4213,7 +4537,7 @@
       const gramPool = [];
       const fillPool = [];
       targetIds.forEach(pid => {
-        const p = CHAPTER_EXERCISES[pid];
+        const p = getChapterExercisePack(pid);
         if (!p) return;
         p.mcq.forEach(q => gramPool.push({ ...q, fromCh: pid, isErrorFix: false }));
         p.errorFix.forEach(q => gramPool.push({ ...q, fromCh: pid, isErrorFix: true }));
@@ -4242,6 +4566,8 @@
         targetIds,
         effectiveScope,
         desiredTotal,
+        isAuto,
+        dayMeta,
         vocabQuiz: pickedVocab,
         grammarQuiz: pickedGram,
         fillQuiz: pickedFill,
@@ -4254,8 +4580,8 @@
     }
 
     function renderInterleavedAndMistakes(ch) {
-      const set = buildInterleavedSet(ch.id);
-      const { vocabQuiz, grammarQuiz, fillQuiz, targetIds, effectiveScope, desiredTotal, totalPoolInfo } = set;
+      const set = buildInterleavedSet(ch.id, getActiveDayId());
+      const { vocabQuiz, grammarQuiz, fillQuiz, targetIds, effectiveScope, desiredTotal, isAuto, dayMeta, totalPoolInfo } = set;
       const mistakes = Object.values(state.mistakeLog || {});
 
       // Live scoreboard for current interleaved session
@@ -4370,12 +4696,12 @@
           <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 text-white space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div class="text-xs font-bold text-amber-100">ÔN TẬP XEN KẼ ĐA DẠNG (SPACED REPETITION) · KAPITEL ${ch.id}</div>
+                <div class="text-xs font-bold text-amber-100">ÔN TẬP XEN KẼ TĂNG DẦN THEO BUỔI HỌC · ${dayMeta ? dayMeta.dayObj.day.toUpperCase() : 'KAPITEL ' + ch.id} (KAP. ${ch.id})</div>
                 <div class="text-base sm:text-lg font-extrabold mt-0.5">
-                  Đang ôn Từ mới & Ngữ pháp phạm vi: ${scopeLabel}
+                  Đang ôn ${totalNow} câu Từ mới & Ngữ pháp phạm vi: ${scopeLabel}
                 </div>
                 <div class="text-xs text-amber-100 mt-0.5">
-                  Kho câu hỏi phạm vi này: ${totalPoolInfo.vocabCount} từ vựng (5 dạng hỏi) · ${totalPoolInfo.gramCount} trắc nghiệm/sửa lỗi · ${totalPoolInfo.fillCount} câu tự điền
+                  Kho câu hỏi phạm vi này: ${totalPoolInfo.vocabCount} từ vựng (5 dạng hỏi) · ${totalPoolInfo.gramCount} trắc nghiệm/sửa lỗi · ${totalPoolInfo.fillCount} câu tự điền · Càng về ngày sau càng nhiều bài ôn!
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -4411,10 +4737,13 @@
                   <span class="px-2.5 py-1 rounded-lg bg-white text-amber-900 font-bold">Ôn tập Kap. 1 (Chuyển sang Kap. 2+ để trộn nhiều chương)</span>
                 `}
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-bold text-amber-100">Số câu:</span>
-                ${[8, 15, 24].map(cnt => `
-                  <button type="button" onclick="setReviewCount(${cnt})" class="px-2.5 py-1 rounded-lg font-extrabold transition ${desiredTotal === cnt ? 'bg-slate-950 text-amber-300' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                <button type="button" onclick="setReviewCount('auto')" class="px-2.5 py-1 rounded-lg font-extrabold transition ${isAuto ? 'bg-slate-950 text-amber-300' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                  Tự tăng (${desiredTotal})
+                </button>
+                ${[15, 24, 36].map(cnt => `
+                  <button type="button" onclick="setReviewCount(${cnt})" class="px-2.5 py-1 rounded-lg font-extrabold transition ${!isAuto && desiredTotal === cnt ? 'bg-slate-950 text-amber-300' : 'bg-white/15 hover:bg-white/25 text-white'}">
                     ${cnt} câu
                   </button>
                 `).join("")}
@@ -5387,7 +5716,17 @@
                 ${doneCount}/${slots.length} khung giờ
               </span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${meta.reviewChapters.length > 0 ? `
+                <button type="button" onclick="openInterleavedForDay('${activeDayId}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition">
+                  ↺ Ôn bài trước
+                </button>
+              ` : ''}
+              ${doneCount === slots.length && meta.nextDayId ? `
+                <button type="button" onclick="selectDayForStudy('${meta.nextDayId}', true)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition">
+                  Sang ${meta.nextDayLabel.split(' · ')[0]} →
+                </button>
+              ` : ''}
               <button type="button" onclick="toggleGuidedSlotsPanel()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition">
                 ${showSlots ? 'Thu gọn khung giờ ▴' : 'Tích khung giờ ▾'}
               </button>
@@ -5503,14 +5842,21 @@
     function setScheduleMode(mode) { state.scheduleMode = mode; saveState(); renderApp(); }
 
     function toggleDay(dayId) {
-      state.completedDays[dayId] = !state.completedDays[dayId];
       const meta = getDayMeta(dayId);
+      if (!state.completedDays[dayId] && !isDayUnlocked(dayId)) {
+        const blocker = getBlockingDayFor(dayId);
+        showToast(`🔒 Bạn chưa hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'}! Hãy hoàn thành ngày trước rồi mới chốt ${meta.dayObj.day}.`, "warn");
+        return;
+      }
+      state.completedDays[dayId] = !state.completedDays[dayId];
       if (state.completedDays[dayId]) {
         const nextDefault = getDefaultActiveDayId(state.completedDays);
         if (state.activeDayId === dayId) state.activeDayId = nextDefault;
-        showToast(`Tuyệt vời! Đã chốt hoàn thành ${meta.dayObj.day}.`, "success");
+        const nextMeta = getDayMeta(nextDefault);
+        showToast(`Tuyệt vời! Đã hoàn thành ${meta.dayObj.day} và mở khóa ${nextMeta.dayObj.day}!`, "success");
       } else {
-        showToast(`Đã bỏ đánh dấu hoàn thành ${meta.dayObj.day}.`, "info");
+        state.activeDayId = getDefaultActiveDayId(state.completedDays);
+        showToast(`Đã bỏ đánh dấu hoàn thành ${meta.dayObj.day}. Các ngày sau đã khóa lại cho tới khi hoàn thành.`, "info");
       }
       saveState();
       renderApp();
@@ -5522,6 +5868,11 @@
 
     function selectDayForStudy(dayId, startLesson = true) {
       const meta = getDayMeta(dayId);
+      if (!isDayUnlocked(meta.dayObj.id)) {
+        const blocker = getBlockingDayFor(meta.dayObj.id);
+        showToast(`🔒 Chưa mở khóa ${meta.dayObj.day}! Bạn cần hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} trước.`, "warn");
+        return;
+      }
       const prevDayId = state.activeDayId;
       state.activeDayId = meta.dayObj.id;
       state.selectedWeek = meta.weekObj.week;
@@ -5533,7 +5884,7 @@
         const idxOffset = Math.max(0, meta.dayNum - 1);
         if (HOEREN_TASKS.length) state.selectedHoeren = HOEREN_TASKS[idxOffset % HOEREN_TASKS.length].id;
         if (LESEN_TASKS.length) state.selectedLesen = LESEN_TASKS[idxOffset % LESEN_TASKS.length].id;
-        if (SCHREIBEN_TASKS.length) state.selectedWriting = SCHREIBEN_TASKS[idxOffset % SCHREIBEN_TASKS.length].id;
+        if (WRITING_PROMPTS.length) state.selectedWriting = WRITING_PROMPTS[idxOffset % WRITING_PROMPTS.length].id;
         const spParts = ["teil1", "teil2", "teil3"];
         state.selectedSprechenPart = spParts[idxOffset % spParts.length];
       }
@@ -5561,6 +5912,11 @@
     }
 
     function selectChapter(id) {
+      if (!isChapterUnlocked(id)) {
+        const blocker = getFirstUnfinishedDayMeta();
+        showToast(`🔒 Kapitel ${id} chưa mở khóa! Hãy hoàn thành ${blocker ? blocker.dayObj.day : 'các ngày học trước'} (hoặc hoàn thành Kapitel ${id - 1}) trước nhé.`, "warn");
+        return;
+      }
       state.selectedChapter = id;
       state.flashcardIndex = 0;
       state.flashcardFlipped = false;
@@ -5569,6 +5925,10 @@
     }
 
     function toggleChapterDone(id) {
+      if (!state.completedChapters[id] && !isChapterUnlocked(id)) {
+        showToast(`🔒 Hãy hoàn thành Kapitel ${id - 1} trước khi đánh dấu Kapitel ${id}!`, "warn");
+        return;
+      }
       state.completedChapters[id] = !state.completedChapters[id];
       saveState();
       renderApp();
@@ -5582,22 +5942,35 @@
       renderApp();
     }
 
-    function openInterleavedForWeek(weekNum, dayIdx, dayId) {
-      const targetCh = dayId
-        ? getDayMeta(dayId).chapterId
-        : Math.min(12, Math.max(2, Math.round(weekNum * 1.5) + (dayIdx >= 3 ? 1 : 0)));
+    function openInterleavedForDay(dayId) {
+      const targetId = dayId || getActiveDayId();
+      if (!isDayUnlocked(targetId)) {
+        const blocker = getBlockingDayFor(targetId);
+        showToast(`🔒 Chưa mở khóa! Hãy hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} trước.`, "warn");
+        return;
+      }
+      const meta = getDayMeta(targetId);
+      state.activeDayId = meta.dayObj.id;
+      state.selectedWeek = meta.weekObj.week;
+      state.selectedChapter = meta.chapterId;
       state.activeTab = "curriculum";
-      state.selectedChapter = targetCh;
       state.chapterSubMode = "interleaved";
       saveState();
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast(`Đã mở bài ôn xen kẽ cho Kapitel ${targetCh}!`);
+      showToast(`Đã mở bài ôn từ mới & ngữ pháp bài trước cho ${meta.dayObj.day}!`);
+    }
+
+    function openInterleavedForWeek(weekNum, dayIdx, dayId) {
+      if (dayId) { openInterleavedForDay(dayId); return; }
+      const wk = WEEKS.find(w => w.week === weekNum);
+      const d = wk && wk.days[dayIdx];
+      openInterleavedForDay(d ? d.id : getActiveDayId());
     }
 
     function answerChapterEx(qId, optIdx, chId) {
       state.chapterExAnswers[qId] = optIdx;
-      const pack = CHAPTER_EXERCISES[chId];
+      const pack = getChapterExercisePack(chId);
       if (pack) {
         const q = [...pack.mcq, ...pack.errorFix].find(x => x.id === qId);
         if (q) {
@@ -5620,7 +5993,7 @@
 
     function answerInterleavedEx(keyId, optIdx, fromCh) {
       state.chapterExAnswers[keyId] = optIdx;
-      const set = buildInterleavedSet(state.selectedChapter);
+      const set = buildInterleavedSet(state.selectedChapter, getActiveDayId());
       const found = [...set.vocabQuiz.map(v => ({ ...v, _k: v.id })), ...set.grammarQuiz.map(g => ({ ...g, _k: g.revId }))].find(x => x._k === keyId);
       if (found) {
         if (optIdx !== found.correct) {
@@ -5648,7 +6021,7 @@
       const inp = document.getElementById(`fill-input-${fId}`);
       if (inp) state.chapterFillAnswers[fId] = inp.value;
       state.chapterFillChecked[fId] = true;
-      const pack = CHAPTER_EXERCISES[chId];
+      const pack = getChapterExercisePack(chId);
       if (pack) {
         const f = pack.fill.find(x => x.id === fId);
         if (f) {
@@ -5672,7 +6045,7 @@
     }
 
     function resetChapterExercises(chId) {
-      const pack = CHAPTER_EXERCISES[chId];
+      const pack = getChapterExercisePack(chId);
       if (!pack) return;
       [...pack.mcq, ...pack.errorFix].forEach(q => { delete state.chapterExAnswers[q.id]; });
       pack.fill.forEach(f => {
@@ -5701,11 +6074,11 @@
       state.reviewCount = count;
       saveState();
       renderApp();
-      showToast(`Đã đổi số lượng câu ôn tập sang ${count} câu!`);
+      showToast(count === "auto" ? "Đã bật chế độ Tự động tăng số câu theo từng ngày học!" : `Đã đổi số lượng câu ôn tập sang ${count} câu!`);
     }
 
     function resetCurrentInterleavedSet() {
-      const set = buildInterleavedSet(state.selectedChapter);
+      const set = buildInterleavedSet(state.selectedChapter, getActiveDayId());
       set.vocabQuiz.forEach(q => { delete state.chapterExAnswers[q.id]; });
       set.grammarQuiz.forEach(q => { delete state.chapterExAnswers[q.revId]; });
       set.fillQuiz.forEach(f => {
@@ -5730,7 +6103,7 @@
       if (inp) state.interleavedFillAnswers[revFillId] = inp.value;
       state.interleavedFillChecked[revFillId] = true;
 
-      const set = buildInterleavedSet(state.selectedChapter);
+      const set = buildInterleavedSet(state.selectedChapter, getActiveDayId());
       const found = set.fillQuiz.find(x => x.revFillId === revFillId);
       if (found) {
         const val = (state.interleavedFillAnswers[revFillId] || "").trim().toLowerCase();
@@ -5916,6 +6289,11 @@
 
     function startGuidedFrom(idx, dayId) {
       const targetDayId = dayId || getActiveDayId();
+      if (!isDayUnlocked(targetDayId)) {
+        const blocker = getBlockingDayFor(targetDayId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} trước khi học ngày tiếp theo!`, "warn");
+        return;
+      }
       const meta = getDayMeta(targetDayId);
       const slots = meta.slots;
       const safeIdx = Math.max(0, Math.min(idx, slots.length - 1));
@@ -5967,6 +6345,11 @@
 
     function openSlotAction(idx, dayId) {
       const targetDayId = dayId || getActiveDayId();
+      if (!isDayUnlocked(targetDayId)) {
+        const blocker = getBlockingDayFor(targetDayId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} trước khi mở bài ngày này!`, "warn");
+        return;
+      }
       const meta = getDayMeta(targetDayId);
       const slot = meta.slots[idx];
       if (!slot) return;
@@ -6019,10 +6402,13 @@
         state.guidedActive = false;
         state.completedDays[activeDayId] = true;
         const nextDayId = getDefaultActiveDayId(state.completedDays);
-        state.activeDayId = nextDayId;
+        const nextMeta = getDayMeta(nextDayId);
+        state.activeDayId = nextMeta.dayObj.id;
+        state.selectedWeek = nextMeta.weekObj.week;
+        state.selectedChapter = nextMeta.chapterId;
         saveState();
         switchTab("schedule");
-        showToast(`Xuất sắc! Bạn đã hoàn thành trọn vẹn ${meta.dayObj.day}!`, "success");
+        showToast(`Xuất sắc! Đã xong ${meta.dayObj.day} — Sẵn sàng sang ${nextMeta.dayObj.day} (Kap. ${nextMeta.chapterId})!`, "success");
       }
     }
 
@@ -6037,6 +6423,11 @@
 
     function toggleSlotDone(slotId, dayId) {
       const targetDayId = dayId || getActiveDayId();
+      if (!isDayUnlocked(targetDayId)) {
+        const blocker = getBlockingDayFor(targetDayId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.dayObj.day : 'ngày trước'} trước!`, "warn");
+        return;
+      }
       const meta = getDayMeta(targetDayId);
       const slotMap = getDaySlotsState(targetDayId);
       slotMap[slotId] = !slotMap[slotId];

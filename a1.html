@@ -68,6 +68,9 @@
           <button type="button" data-tab="sprechen" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
             <i data-lucide="mic" class="w-4 h-4"></i> Nói (15')
           </button>
+          <button type="button" data-tab="review" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="repeat" class="w-4 h-4"></i> Ôn Từ &amp; NP
+          </button>
         </nav>
 
         <!-- Progress Pill + Mobile Menu -->
@@ -99,6 +102,9 @@
           </button>
           <button type="button" data-tab="sprechen" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
             <i data-lucide="mic" class="w-4 h-4"></i> Nói (15')
+          </button>
+          <button type="button" data-tab="review" class="nav-btn px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="repeat" class="w-4 h-4"></i> Ôn Từ &amp; NP
           </button>
         </div>
       </div>
@@ -146,7 +152,7 @@
       { id: "ns-2", time: "22:50 – 23:00", startMin: 1370, endMin: 1380, durationMin: 10, isBreak: true, title: "Nghỉ giải lao mắt & Nghe nhẹ", skill: "Pause 10'", actionLabel: "Mở web nghe thư giãn", tab: "plan", sub: "break", detail: "Rời màn hình 10 phút, uống ngụm nước ấm, nghe nhẹ Slow German hoặc Deutschlandfunk Nova để giữ tỉnh táo." },
       { id: "ns-3", time: "23:00 – 23:25", startMin: 1380, endMin: 1405, durationMin: 25, isBreak: false, title: "Ca 3: Luyện Viết A1 (Formular & Thư 30 từ)", skill: "Schreiben", actionLabel: "Vào phòng Viết A1", tab: "schreiben", detail: "10 phút điền chuẩn 5 ô Formular (Teil 1) + 15 phút viết 1 bức thư/tin nhắn ~30 từ đủ 3 ý bắt buộc (Teil 2)." },
       { id: "ns-4", time: "23:25 – 23:50", startMin: 1405, endMin: 1430, durationMin: 25, isBreak: false, title: "Ca 4: Luyện Nói A1 (Sprechen Teil 1–2–3)", skill: "Sprechen", actionLabel: "Vào phòng Nói A1", tab: "sprechen", detail: "Tập tự giới thiệu + đánh vần tên + đọc số điện thoại (Teil 1), đặt câu hỏi thẻ chủ đề (Teil 2) và câu nhờ vả lịch sự (Teil 3)." },
-      { id: "ns-5", time: "23:50 – 00:00", startMin: 1430, endMin: 1440, durationMin: 10, isBreak: false, title: "Tổng kết 5 lỗi sai & Chốt đêm đi ngủ", skill: "Review", actionLabel: "Đánh dấu hoàn thành đêm nay", tab: "plan", sub: "checklist", detail: "Ghi nhanh 3–5 từ hay nhầm vào sổ tay, tích hoàn thành Đêm hôm nay rồi tắt màn hình đi ngủ đúng 00:00." }
+      { id: "ns-5", time: "23:50 – 00:00", startMin: 1430, endMin: 1440, durationMin: 10, isBreak: false, title: "Ôn Từ mới & Ngữ pháp bài trước · Chốt đêm", skill: "Review", actionLabel: "Mở Ôn Từ & Ngữ pháp A1", tab: "review", detail: "Làm nhanh bộ bài tập ôn từ mới & ngữ pháp các đêm trước rồi tích hoàn thành đêm nay đi ngủ đúng 00:00." }
     ];
 
     const BREAK_SITES = [
@@ -435,6 +441,152 @@
     };
 
     // =========================================================================
+    // 2B. CUMULATIVE A1 VOCABULARY & GRAMMAR REVIEW BANK (NIGHT 1 -> 30)
+    // =========================================================================
+    const A1_REVIEW_MODULES = [
+      {
+        unlockNight: 1, title: "Đêm 1 · Giới thiệu, Số đếm & Giờ giấc",
+        vocab: [
+          { art: "der", word: "Name", pl: "die Namen", vi: "tên / họ tên", ex: "Mein Name ist Minh." },
+          { art: "die", word: "Telefonnummer", pl: "die Telefonnummern", vi: "số điện thoại", ex: "Wie ist Ihre Telefonnummer?" },
+          { art: "das", word: "Land", pl: "die Länder", vi: "đất nước", ex: "Ich komme aus Vietnam." },
+          { art: "die", word: "Sprache", pl: "die Sprachen", vi: "ngôn ngữ", ex: "Ich spreche Deutsch und Englisch." },
+          { art: "verb", word: "buchstabieren", pl: "hat buchstabiert", vi: "đánh vần", ex: "Können Sie Ihren Namen buchstabieren?" }
+        ],
+        grammar: [
+          { id: "a1g-1", type: "Ngữ pháp · Chia động từ sein", q: "Woher ___ du? – Ich ___ aus Vietnam.", options: ["bist ... bin", "seid ... ist", "kommst ... bin", "bist ... ist"], correct: 0, explanation: "Động từ 'sein': ich bin, du bist, er/sie/es ist." },
+          { id: "a1g-2", type: "Ngữ pháp · W-Fragen", q: "___ wohnen Sie? – In München.", options: ["Woher", "Wo", "Wohin", "Wann"], correct: 1, explanation: "Hỏi địa điểm tĩnh 'ở đâu' dùng 'Wo'; hỏi quê quán dùng 'Woher'." },
+          { id: "a1g-3", type: "Ngữ pháp · Chia động từ sprechen", q: "Anna ___ sehr gut Deutsch.", options: ["spreche", "sprecht", "spricht", "sprechen"], correct: 2, explanation: "'sprechen' biến âm e -> i ở ngôi du/er/sie/es: du sprichst, er/sie spricht." }
+        ],
+        fill: [
+          { id: "a1f-1", type: "Tự điền · Động từ kommen", prompt: "Chia động từ 'kommen' cho ngôi 'wir': Wir ___ aus Hanoi.", answers: ["kommen"], displayAnswer: "kommen", explanation: "Ngôi 'wir' luôn giữ nguyên thể động từ: 'wir kommen'." }
+        ]
+      },
+      {
+        unlockNight: 2, title: "Đêm 2 · Gia đình & Đời sống hằng ngày",
+        vocab: [
+          { art: "die", word: "Familie", pl: "die Familien", vi: "gia đình", ex: "Meine Familie ist sehr groß." },
+          { art: "der", word: "Bruder", pl: "die Brüder", vi: "anh/em trai", ex: "Mein Bruder arbeitet in Berlin." },
+          { art: "die", word: "Schwester", pl: "die Schwestern", vi: "chị/em gái", ex: "Meine Schwester studiert Medizin." },
+          { art: "das", word: "Kind", pl: "die Kinder", vi: "đứa trẻ / con cái", ex: "Haben Sie Kinder?" },
+          { art: "verb", word: "arbeiten", pl: "hat gearbeitet", vi: "làm việc", ex: "Er arbeitet von Montag bis Freitag." }
+        ],
+        grammar: [
+          { id: "a1g-4", type: "Ngữ pháp · Động từ haben", q: "___ du Geschwister? – Ja, ich ___ eine Schwester.", options: ["Hast ... habe", "Habt ... hat", "Haben ... habe", "Hat ... hast"], correct: 0, explanation: "'haben' chia: ich habe, du hast, er/sie/es hat." },
+          { id: "a1g-5", type: "Ngữ pháp · Phủ định kein/keine", q: "Ich habe ___ Bruder, aber zwei Schwestern.", options: ["nicht", "kein", "keinen", "keine"], correct: 2, explanation: "'haben' + Akkusativ; 'der Bruder' (giống đực Akkusativ) -> 'keinen Bruder'." },
+          { id: "a1g-6", type: "Ngữ pháp · Sở hữu mein/meine", q: "Das ist ___ Mutter und das ist ___ Vater.", options: ["mein ... meine", "meine ... mein", "meinen ... mein", "meiner ... meine"], correct: 1, explanation: "Nominativ: giống cái 'die Mutter' -> 'meine'; giống đực 'der Vater' -> 'mein'." }
+        ],
+        fill: [
+          { id: "a1f-2", type: "Tự điền · Phủ định kein", prompt: "Điền 'kein' hoặc 'keine': Ich habe ___ Zeit.", answers: ["keine"], displayAnswer: "keine", explanation: "'die Zeit' là giống cái -> 'keine Zeit'." }
+        ]
+      },
+      {
+        unlockNight: 3, title: "Đêm 3 · Mua sắm & Giá tiền",
+        vocab: [
+          { art: "der", word: "Preis", pl: "die Preise", vi: "giá tiền", ex: "Der Preis ist sehr günstig." },
+          { art: "das", word: "Angebot", pl: "die Angebote", vi: "khuyến mãi / ưu đãi", ex: "Heute gibt es ein gutes Angebot." },
+          { art: "die", word: "Kasse", pl: "die Kassen", vi: "quầy thanh toán", ex: "Bitte bezahlen Sie an der Kasse." },
+          { art: "der", word: "Supermarkt", pl: "die Supermärkte", vi: "siêu thị", ex: "Der Supermarkt öffnet um 8 Uhr." },
+          { art: "verb", word: "einkaufen", pl: "hat eingekauft", vi: "đi mua sắm", ex: "Ich kaufe am Samstag im Supermarkt ein." }
+        ],
+        grammar: [
+          { id: "a1g-7", type: "Ngữ pháp · Akkusativ (mạo từ không xác định)", q: "Ich möchte ___ Mantel und ___ Tasche kaufen.", options: ["ein ... eine", "einen ... eine", "einem ... einer", "einen ... ein"], correct: 1, explanation: "'kaufen' + Akkusativ: 'der Mantel' -> 'einen Mantel'; 'die Tasche' -> 'eine Tasche'." },
+          { id: "a1g-8", type: "Ngữ pháp · Động từ tách einkaufen", q: "Am Samstag ___ ich auf dem Markt ___.", options: ["einkaufe ... —", "kaufe ... ein", "kauft ... ein", "kaufen ... ein"], correct: 1, explanation: "Động từ tách 'einkaufen': phần gốc 'kaufe' đứng vị trí 2, tiền tố 'ein' nhảy xuống cuối câu." },
+          { id: "a1g-9", type: "Ngữ pháp · Hỏi giá tiền", q: "___ kostet ein Kilo Äpfel?", options: ["Wie viele", "Wie viel", "Wer", "Wo"], correct: 1, explanation: "Hỏi giá tiền dùng 'Wie viel kostet ...?' (hoặc 'Was kostet ...?')." }
+        ],
+        fill: [
+          { id: "a1f-3", type: "Tự điền · Akkusativ giống đực", prompt: "Điền 'ein', 'eine' hoặc 'einen': Ich brauche ___ neuen Pullover (der Pullover).", answers: ["einen"], displayAnswer: "einen", explanation: "'brauchen' + Akkusativ; 'der Pullover' giống đực -> 'einen'." }
+        ]
+      },
+      {
+        unlockNight: 4, title: "Đêm 4 · Ăn uống & Nhà hàng",
+        vocab: [
+          { art: "das", word: "Frühstück", pl: "die Frühstücke", vi: "bữa sáng", ex: "Zum Frühstück trinke ich Kaffee." },
+          { art: "die", word: "Speisekarte", pl: "die Speisekarten", vi: "thực đơn", ex: "Kann ich bitte die Speisekarte haben?" },
+          { art: "das", word: "Getränk", pl: "die Getränke", vi: "đồ uống", ex: "Welches Getränk möchten Sie?" },
+          { art: "die", word: "Rechnung", pl: "die Rechnungen", vi: "hóa đơn", ex: "Die Rechnung, bitte!" },
+          { art: "verb", word: "bestellen", pl: "hat bestellt", vi: "gọi món / đặt hàng", ex: "Wir bestellen eine Pizza und zwei Wasser." }
+        ],
+        grammar: [
+          { id: "a1g-10", type: "Ngữ pháp · Động từ essen & nehmen", q: "Was ___ du gern? – Ich ___ einen Salat.", options: ["isst ... nehme", "esst ... nimmst", "isst ... nimmst", "esse ... nehme"], correct: 0, explanation: "'essen' ngôi du -> 'isst'; 'nehmen' ngôi ich -> 'nehme' (du nimmst, er nimmt)." },
+          { id: "a1g-11", type: "Ngữ pháp · möchten (lịch sự)", q: "Mein Freund ___ gern einen Orangensaft trinken.", options: ["möchtest", "möchte", "möchten", "mochte"], correct: 1, explanation: "'möchten' ở ngôi er/sie/es không thêm -t -> 'er möchte'." }
+        ],
+        fill: [
+          { id: "a1f-4", type: "Tự điền · Động từ essen", prompt: "Chia 'essen' cho ngôi 'er': Er ___ (essen) gern Fisch.", answers: ["isst"], displayAnswer: "isst", explanation: "'essen' biến âm e -> i ở ngôi du/er/sie/es: 'er isst'." }
+        ]
+      },
+      {
+        unlockNight: 5, title: "Đêm 5 · Thời gian, Lịch hẹn & Giới từ",
+        vocab: [
+          { art: "der", word: "Termin", pl: "die Termine", vi: "cuộc hẹn / lịch hẹn", ex: "Ich habe am Montag einen Termin beim Arzt." },
+          { art: "die", word: "Uhrzeit", pl: "die Uhrzeiten", vi: "giờ giấc", ex: "Welche Uhrzeit passt dir?" },
+          { art: "das", word: "Wochenende", pl: "die Wochenenden", vi: "cuối tuần", ex: "Am Wochenende besuche ich meine Eltern." },
+          { art: "der", word: "Tag", pl: "die Tage", vi: "ngày", ex: "Guten Tag! Wie geht es Ihnen?" },
+          { art: "verb", word: "verschieben", pl: "hat verschoben", vi: "dời lịch", ex: "Können wir den Termin verschieben?" }
+        ],
+        grammar: [
+          { id: "a1g-12", type: "Ngữ pháp · Giới từ thời gian (am / um / im)", q: "Der Kurs beginnt ___ Montag ___ 18:00 Uhr.", options: ["um ... am", "am ... um", "im ... um", "am ... im"], correct: 1, explanation: "Ngày trong tuần/buổi dùng 'am' (am Montag); giờ chính xác dùng 'um' (um 18:00 Uhr); tháng/mùa dùng 'im'." },
+          { id: "a1g-13", type: "Ngữ pháp · Đảo ngữ khi thời gian đứng đầu", q: "Am Freitag ___ ich leider keine Zeit.", options: ["ich habe", "habe", "hat", "haben"], correct: 1, explanation: "Động từ chia LUÔN đứng ở vị trí 2 -> 'Am Freitag habe ich...'." }
+        ],
+        fill: [
+          { id: "a1f-5", type: "Tự điền · Giới từ thời gian", prompt: "Điền 'am', 'um' hoặc 'im': Mein Geburtstag ist ___ August.", answers: ["im"], displayAnswer: "im", explanation: "Tháng trong năm luôn đi với giới từ 'im' (im August)." }
+        ]
+      },
+      {
+        unlockNight: 8, title: "Đêm 8–9 · Giao thông, Nhà ga & Du lịch",
+        vocab: [
+          { art: "die", word: "Fahrkarte", pl: "die Fahrkarten", vi: "vé tàu / vé xe", ex: "Ich kaufe eine Fahrkarte nach Hamburg." },
+          { art: "das", word: "Gleis", pl: "die Gleise", vi: "sân ga / đường ray số", ex: "Der Zug fährt von Gleis 4 ab." },
+          { art: "der", word: "Bahnhof", pl: "die Bahnhöfe", vi: "nhà ga", ex: "Der Bahnhof ist in der Nähe." },
+          { art: "das", word: "Hotelzimmer", pl: "die Hotelzimmer", vi: "phòng khách sạn", ex: "Ich möchte ein Hotelzimmer reservieren." },
+          { art: "verb", word: "umsteigen", pl: "ist umgestiegen", vi: "chuyển tàu / đổi tuyến", ex: "In Frankfurt müssen Sie umsteigen." }
+        ],
+        grammar: [
+          { id: "a1g-14", type: "Ngữ pháp · Phương tiện mit + Dativ", q: "Ich fahre jeden Tag mit ___ Bus zur Arbeit.", options: ["den", "dem", "der", "das"], correct: 1, explanation: "Giới từ 'mit' luôn đi với Dativ; 'der Bus' -> 'mit dem Bus'." },
+          { id: "a1g-15", type: "Ngữ pháp · Động từ fahren", q: "Wann ___ der nächste Zug nach Berlin ab?", options: ["fahrt", "fährt", "fahren", "fährst"], correct: 1, explanation: "'fahren' biến âm a -> ä ở ngôi du/er/sie/es: 'der Zug fährt ab'." }
+        ],
+        fill: [
+          { id: "a1f-6", type: "Tự điền · mit + Dativ", prompt: "Điền 'dem' hoặc 'der': Sie fährt mit ___ U-Bahn (die U-Bahn).", answers: ["der"], displayAnswer: "der", explanation: "'mit' + Dativ; 'die U-Bahn' (giống cái) -> 'mit der U-Bahn'." }
+        ]
+      },
+      {
+        unlockNight: 10, title: "Đêm 10–11 · Nhà ở & Sức khỏe",
+        vocab: [
+          { art: "die", word: "Wohnung", pl: "die Wohnungen", vi: "căn hộ", ex: "Unsere Wohnung hat drei Zimmer." },
+          { art: "die", word: "Miete", pl: "die Mieten", vi: "tiền thuê nhà", ex: "Die Miete beträgt 650 Euro." },
+          { art: "der", word: "Arzt", pl: "die Ärzte", vi: "bác sĩ", ex: "Ich muss heute zum Arzt gehen." },
+          { art: "die", word: "Apotheke", pl: "die Apotheken", vi: "hiệu thuốc", ex: "Die Apotheke ist bis 19 Uhr geöffnet." },
+          { art: "verb", word: "helfen", pl: "hat geholfen", vi: "giúp đỡ", ex: "Können Sie mir bitte helfen?" }
+        ],
+        grammar: [
+          { id: "a1g-16", type: "Ngữ pháp · Modalverben (können / müssen / dürfen)", q: "Hier ist Rauchverbot. Man ___ hier nicht rauchen.", options: ["darf", "kann", "muss", "will"], correct: 0, explanation: "'nicht dürfen' diễn tả sự cấm đoán (không được phép)." },
+          { id: "a1g-17", type: "Ngữ pháp · Câu mệnh lệnh Imperativ (Sie)", q: "___ Sie bitte viel Wasser und bleiben Sie im Bett!", options: ["Trinkt", "Trinken", "Trink", "Trinkst"], correct: 1, explanation: "Mệnh lệnh lịch sự với 'Sie': Động từ nguyên thể + Sie -> 'Trinken Sie!'." }
+        ],
+        fill: [
+          { id: "a1f-7", type: "Tự điền · Modalverb müssen", prompt: "Chia 'müssen' cho ngôi 'ich': Ich bin krank, ich ___ zum Arzt gehen.", answers: ["muss"], displayAnswer: "muss", explanation: "'müssen' ngôi ich/er/sie/es là 'muss'." }
+        ]
+      },
+      {
+        unlockNight: 12, title: "Đêm 12–30 · Công việc, Perfekt & Tổng ôn A1",
+        vocab: [
+          { art: "der", word: "Beruf", pl: "die Berufe", vi: "nghề nghiệp", ex: "Was sind Sie von Beruf?" },
+          { art: "der", word: "Deutschkurs", pl: "die Deutschkurse", vi: "khóa học tiếng Đức", ex: "Der Deutschkurs findet abends statt." },
+          { art: "die", word: "Prüfung", pl: "die Prüfungen", vi: "kỳ thi", ex: "Nächsten Monat mache ich die A1-Prüfung." },
+          { art: "das", word: "Büro", pl: "die Büros", vi: "văn phòng", ex: "Er arbeitet im Büro." },
+          { art: "verb", word: "besuchen", pl: "hat besucht", vi: "thăm / tham gia khóa học", ex: "Am Sonntag habe ich meine Oma besucht." }
+        ],
+        grammar: [
+          { id: "a1g-18", type: "Ngữ pháp · Perfekt với haben", q: "Gestern ___ ich einen Brief an meine Freundin ___. (schreiben)", options: ["bin ... geschrieben", "habe ... geschrieben", "habe ... geschreibt", "bin ... geschreibt"], correct: 1, explanation: "'schreiben' là ngoại động từ dùng 'haben' + Partizip II bất quy tắc 'geschrieben'." },
+          { id: "a1g-19", type: "Ngữ pháp · Perfekt với sein", q: "Am Wochenende ___ wir nach München ___. (fahren)", options: ["haben ... gefahren", "sind ... gefahren", "sind ... gefahrt", "haben ... gefahrt"], correct: 1, explanation: "'fahren' chỉ sự di chuyển nên chia Perfekt với 'sein' -> 'sind gefahren'." },
+          { id: "a1g-20", type: "Ngữ pháp · Từ nối nhưng/và/vì (aber / und / denn)", q: "Ich möchte ins Kino gehen, ___ ich habe leider keine Zeit.", options: ["und", "oder", "aber", "weil"], correct: 2, explanation: "'aber' (nhưng) ở vị trí 0 nối hai vế đối lập và giữ nguyên trật tự câu chính." }
+        ],
+        fill: [
+          { id: "a1f-8", type: "Tự điền · Perfekt với sein", prompt: "Điền 'bin' hoặc 'habe': Gestern ___ ich um 7 Uhr aufgestanden.", answers: ["bin"], displayAnswer: "bin", explanation: "'aufstehen' (thức dậy) chỉ thay đổi trạng thái -> đi với 'sein' ('bin aufgestanden')." }
+        ]
+      }
+    ];
+
+    // =========================================================================
     // 3. STATE & SAFE PERSISTENCE
     // =========================================================================
     const STORE_KEY = "goethe_a1_night_state_v1";
@@ -453,7 +605,12 @@
 
     function getNightMeta(nightId) {
       const all = getAllNightsList();
-      return all.find(x => x.nightObj.id === nightId) || all[0];
+      const found = all.find(x => x.nightObj.id === nightId) || all[0];
+      const nextFound = all[found.nightNum] || null;
+      return Object.assign({}, found, {
+        nextNightId: nextFound ? nextFound.nightObj.id : null,
+        nextNightLabel: nextFound ? `${nextFound.nightObj.label} · ${nextFound.nightObj.focus}` : null
+      });
     }
 
     function getDefaultActiveNightId(completedNights) {
@@ -463,9 +620,30 @@
       return next ? next.nightObj.id : all[all.length - 1].nightObj.id;
     }
 
+    function getFirstUnfinishedNightMeta() {
+      const all = getAllNightsList();
+      const found = all.find(x => !(state.completedNights && state.completedNights[x.nightObj.id]));
+      return found || null;
+    }
+
+    function isNightUnlocked(nightId) {
+      if (state.completedNights && state.completedNights[nightId]) return true;
+      const all = getAllNightsList();
+      const targetIdx = all.findIndex(x => x.nightObj.id === nightId);
+      if (targetIdx <= 0) return true;
+      const firstUnfinishedIdx = all.findIndex(x => !(state.completedNights && state.completedNights[x.nightObj.id]));
+      if (firstUnfinishedIdx === -1) return true;
+      return targetIdx <= firstUnfinishedIdx;
+    }
+
+    function getBlockingNightFor(nightId) {
+      if (isNightUnlocked(nightId)) return null;
+      return getFirstUnfinishedNightMeta();
+    }
+
     function getActiveNightId() {
       const all = getAllNightsList();
-      if (state.activeNightId && all.some(x => x.nightObj.id === state.activeNightId)) {
+      if (state.activeNightId && all.some(x => x.nightObj.id === state.activeNightId) && isNightUnlocked(state.activeNightId)) {
         return state.activeNightId;
       }
       return getDefaultActiveNightId(state.completedNights);
@@ -491,6 +669,11 @@
         activeNightId: null,
         nightSlotProgress: {},
         guidedSlotsExpanded: true,
+        reviewSeed: 1,
+        reviewCount: "auto",
+        reviewAnswers: {},
+        reviewFillAnswers: {},
+        reviewFillChecked: {},
         guidedActive: false,
         guidedSlotIdx: 0,
         selectedHoeren: "ah1",
@@ -642,6 +825,11 @@
     // =========================================================================
     function startNightSlot(idx, nightId) {
       const targetNightId = nightId || getActiveNightId();
+      if (!isNightUnlocked(targetNightId)) {
+        const blocker = getBlockingNightFor(targetNightId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} trước khi học đêm tiếp theo!`, "warn");
+        return;
+      }
       const meta = getNightMeta(targetNightId);
       const safeIdx = Math.max(0, Math.min(idx, NIGHT_SLOTS.length - 1));
       const slot = NIGHT_SLOTS[safeIdx];
@@ -687,6 +875,12 @@
     }
 
     function jumpSlotTab(idx, nightId) {
+      const targetNightId = nightId || getActiveNightId();
+      if (!isNightUnlocked(targetNightId)) {
+        const blocker = getBlockingNightFor(targetNightId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} trước!`, "warn");
+        return;
+      }
       const slot = NIGHT_SLOTS[idx];
       if (!slot) return;
       stopDE();
@@ -745,10 +939,13 @@
         timer.running = false;
         state.guidedActive = false;
         state.completedNights[activeNightId] = true;
-        state.activeNightId = getDefaultActiveNightId(state.completedNights);
+        const nextId = getDefaultActiveNightId(state.completedNights);
+        const nextMeta = getNightMeta(nextId);
+        state.activeNightId = nextMeta.nightObj.id;
+        state.selectedWeek = nextMeta.weekObj.week;
         saveState();
         switchTab("plan");
-        showToast(`Chúc mừng! Bạn đã hoàn thành trọn vẹn ${meta.nightObj.label} (22:00–00:00). Ngủ ngon nhé!`, "success");
+        showToast(`Chúc mừng! Đã xong ${meta.nightObj.label} — Sẵn sàng sang ${nextMeta.nightObj.label}!`, "success");
       }
     }
 
@@ -795,7 +992,15 @@
                 ${doneCount}/${NIGHT_SLOTS.length} khung giờ
               </span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openA1ReviewForNight('${activeNightId}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950">
+                ↺ Ôn Từ &amp; NP
+              </button>
+              ${doneCount === NIGHT_SLOTS.length && meta.nextNightId ? `
+                <button type="button" onclick="selectNightForStudy('${meta.nextNightId}', true)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950">
+                  Sang ${meta.nextNightLabel.split(' · ')[0]} →
+                </button>
+              ` : ''}
               <button type="button" onclick="toggleNightGuidedSlotsPanel()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
                 ${showSlots ? 'Thu gọn khung giờ ▴' : 'Tích khung giờ ▾'}
               </button>
@@ -998,7 +1203,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 class="text-base font-extrabold text-white">Lộ trình chi tiết 30 Đêm (4 Tuần)</h3>
-                    <p class="text-xs text-slate-400">Tick vào ô đầu dòng hoặc bấm Bắt đầu học để chuyển thẳng sang học bài và tích khung giờ riêng của đêm đó</p>
+                    <p class="text-xs text-slate-400">🔒 <strong>Học tuần tự:</strong> Hoàn thành đêm trước (tích đủ 6 ca hoặc bấm <strong>Chốt xong đêm</strong>) để mở khóa bài học đêm tiếp theo</p>
                   </div>
                   <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
                     ${NIGHT_WEEKS.map(w => {
@@ -1022,10 +1227,36 @@
                 <div class="space-y-2.5">
                   ${wk.nights.map(n => {
                     const ck = !!state.completedNights[n.id];
-                    const isAct = n.id === activeNightId;
+                    const unlocked = isNightUnlocked(n.id);
+                    const blocker = unlocked ? null : getBlockingNightFor(n.id);
+                    const isAct = n.id === activeNightId && unlocked;
                     const nMap = (state.nightSlotProgress && state.nightSlotProgress[n.id]) || {};
                     const nDoneSlots = NIGHT_SLOTS.filter(sl => nMap[sl.id]).length;
                     const isStudyingNow = isAct && (state.guidedActive || nDoneSlots > 0);
+                    if (!unlocked) {
+                      return `
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-800/70 bg-slate-900/40 opacity-65">
+                          <div class="mt-1 w-4 h-4 rounded bg-slate-800 border border-slate-700 text-slate-500 flex items-center justify-center shrink-0" title="Hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} để mở khóa">
+                            <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-slate-800 text-slate-500">${n.label}</span>
+                              <span class="text-sm font-bold text-slate-500">${n.focus}</span>
+                              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-500 flex items-center gap-1">
+                                <i data-lucide="lock" class="w-3 h-3"></i> Đang khóa
+                              </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${n.task}</p>
+                            <div class="mt-2.5">
+                              <button type="button" onclick="selectNightForStudy('${n.id}', true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1.5 cursor-not-allowed">
+                                <i data-lucide="lock" class="w-3 h-3"></i> Hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} để mở khóa
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }
                     return `
                       <div class="flex items-start gap-3 p-3.5 rounded-xl border transition ${isAct ? 'bg-indigo-950/70 border-amber-400 ring-1 ring-amber-400/40' : ck ? 'bg-emerald-950/35 border-emerald-700/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'}">
                         <input type="checkbox" ${(ck || isStudyingNow) ? "checked" : ""} onchange="selectNightForStudy('${n.id}', true)"
@@ -1051,6 +1282,11 @@
                             <button type="button" onclick="toggleNightDone('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${ck ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-emerald-300'}">
                               ${ck ? '✓ Đã xong đêm' : 'Chốt xong đêm'}
                             </button>
+                            ${getNightMeta(n.id).nightNum >= 2 ? `
+                              <button type="button" onclick="openA1ReviewForNight('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30">
+                                ↺ Ôn bài đêm trước →
+                              </button>
+                            ` : ''}
                           </div>
                         </div>
                       </div>
@@ -1823,6 +2059,263 @@
       });
     }
 
+    function buildA1ReviewSet(nightId) {
+      const meta = getNightMeta(nightId || getActiveNightId());
+      const nightNum = meta.nightNum;
+      // Unlocked modules up to current night (so Night 2 reviews Night 1-2, Night 3 reviews Night 1-3, ..., Night 12+ reviews all 8 modules!)
+      const unlocked = A1_REVIEW_MODULES.filter(m => m.unlockNight <= Math.max(1, nightNum));
+      const seed = (state.reviewSeed || 1) + nightNum * 13;
+
+      const autoCount = nightNum <= 1 ? 8 : nightNum <= 2 ? 12 : nightNum <= 4 ? 16 : nightNum <= 7 ? 20 : nightNum <= 14 ? 24 : 30;
+      const isAuto = !([12, 20, 30].includes(state.reviewCount));
+      const desiredTotal = isAuto ? autoCount : state.reviewCount;
+      const vocabQuota = Math.round(desiredTotal * 0.48);
+      const gramQuota = Math.round(desiredTotal * 0.36);
+      const fillQuota = Math.max(2, desiredTotal - vocabQuota - gramQuota);
+
+      const vocabPool = [];
+      const gramPool = [];
+      const fillPool = [];
+      unlocked.forEach(mod => {
+        mod.vocab.forEach(v => vocabPool.push({ modTitle: mod.title, v }));
+        mod.grammar.forEach(g => gramPool.push({ ...g, modTitle: mod.title }));
+        mod.fill.forEach(f => fillPool.push({ ...f, modTitle: mod.title }));
+      });
+      const allVocab = A1_REVIEW_MODULES.flatMap(m => m.vocab);
+
+      const pickIdx = (len, count, salt) => {
+        if (!len) return [];
+        const out = [], used = new Set();
+        const lim = Math.min(len, count);
+        for (let k = 0; k < lim; k++) {
+          let idx = (seed * 7 + k * 5 + salt * 3) % len;
+          while (used.has(idx)) idx = (idx + 1) % len;
+          used.add(idx);
+          out.push(idx);
+        }
+        return out;
+      };
+      const rotate = (arr, correctVal, sh) => {
+        const r = sh % arr.length;
+        const rot = arr.map((_, i) => arr[(i + r) % arr.length]);
+        return { options: rot, correct: rot.indexOf(correctVal) };
+      };
+      const pickDist = (extractFn, ownVal, need, salt) => {
+        const out = [], seen = new Set([ownVal]);
+        for (let i = 0; i < allVocab.length && out.length < need; i++) {
+          const v = allVocab[(i + seed * 3 + salt) % allVocab.length];
+          const val = extractFn(v);
+          if (val && !seen.has(val)) { seen.add(val); out.push(val); }
+        }
+        return out;
+      };
+
+      // Allow 2 passes over vocabPool with different modes when quota > vocabPool.length
+      const vSlots = [];
+      pickIdx(vocabPool.length, vocabQuota, nightNum).forEach(idx => vSlots.push({ idx, pass: 0 }));
+      if (vSlots.length < vocabQuota && vocabPool.length > 0) {
+        pickIdx(vocabPool.length, vocabQuota - vSlots.length, nightNum + 19).forEach(idx => vSlots.push({ idx, pass: 1 }));
+      }
+
+      const vocabQuiz = vSlots.map((sl, pos) => {
+        const item = vocabPool[sl.idx];
+        const v = item.v;
+        const isNoun = ["der", "die", "das"].includes(v.art);
+        const qId = `a1rv-${meta.nightObj.id}-${state.reviewSeed || 1}-${desiredTotal}-${pos}`;
+        const mode = (seed + pos + sl.pass * 2) % 4;
+
+        if (mode === 0 && isNoun) {
+          const arts = ["der", "die", "das"];
+          return {
+            id: qId, badge: `${item.modTitle} · Giống danh từ`,
+            q: `Chọn giống đúng cho "${v.word}" (${v.vi}):`,
+            options: [`der ${v.word}`, `die ${v.word}`, `das ${v.word}`],
+            correct: Math.max(0, arts.indexOf(v.art)),
+            explanation: `Chuẩn: "${v.art} ${v.word}" (${v.pl}). Ví dụ: ${v.ex}`
+          };
+        }
+        if (mode === 1) {
+          const own = isNoun ? `${v.art} ${v.word}` : v.word;
+          const dist = pickDist(x => ["der","die","das"].includes(x.art) ? `${x.art} ${x.word}` : x.word, own, 2, pos + 7);
+          const { options, correct } = rotate([own, ...dist], own, seed + pos);
+          return {
+            id: qId, badge: `${item.modTitle} · Việt → Đức`,
+            q: `Từ tiếng Đức nào mang nghĩa "${v.vi}"?`,
+            options, correct,
+            explanation: `"${v.vi}" = ${own} (${v.pl}). Ví dụ: ${v.ex}`
+          };
+        }
+        if (mode === 2 && v.ex) {
+          const re = new RegExp(`\\b${v.word.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}\\b`, "i");
+          if (re.test(v.ex)) {
+            const dist = pickDist(x => x.word, v.word, 2, pos + 13);
+            const { options, correct } = rotate([v.word, ...dist], v.word, seed + pos);
+            return {
+              id: qId, badge: `${item.modTitle} · Ngữ cảnh`,
+              q: `Điền từ đúng (${v.vi}): "${v.ex.replace(re, "___")}"`,
+              options, correct,
+              explanation: `Câu đúng: "${v.ex}" (${v.word} = ${v.vi}).`
+            };
+          }
+        }
+        const dist = pickDist(x => x.vi, v.vi, 2, pos + 19);
+        const { options, correct } = rotate([v.vi, ...dist], v.vi, seed + pos);
+        return {
+          id: qId, badge: `${item.modTitle} · Nghĩa từ mới`,
+          q: `Từ "${isNoun ? v.art + ' ' : ''}${v.word}" (${v.pl}) có nghĩa là gì?`,
+          options, correct,
+          explanation: `"${v.word}" = ${v.vi}. Ví dụ: ${v.ex}`
+        };
+      });
+
+      const grammarQuiz = pickIdx(gramPool.length, gramQuota, nightNum + 11).map((idx, pos) => ({
+        ...gramPool[idx],
+        revId: `a1rg-${meta.nightObj.id}-${state.reviewSeed || 1}-${desiredTotal}-${pos}`
+      }));
+
+      const fillQuiz = pickIdx(fillPool.length, fillQuota, nightNum + 23).map((idx, pos) => ({
+        ...fillPool[idx],
+        revFillId: `a1rf-${meta.nightObj.id}-${state.reviewSeed || 1}-${desiredTotal}-${pos}`
+      }));
+
+      return { meta, unlocked, vocabQuiz, grammarQuiz, fillQuiz, desiredTotal, isAuto, poolSizes: { v: vocabPool.length, g: gramPool.length, f: fillPool.length } };
+    }
+
+    function renderA1Review() {
+      const set = buildA1ReviewSet(getActiveNightId());
+      const { meta, unlocked, vocabQuiz, grammarQuiz, fillQuiz, desiredTotal, isAuto, poolSizes } = set;
+      const ansMap = state.reviewAnswers || {};
+      const fillAns = state.reviewFillAnswers || {};
+      const fillChk = state.reviewFillChecked || {};
+
+      let done = 0, cor = 0;
+      const total = vocabQuiz.length + grammarQuiz.length + fillQuiz.length;
+      vocabQuiz.forEach(q => { if (ansMap[q.id] !== undefined) { done++; if (ansMap[q.id] === q.correct) cor++; } });
+      grammarQuiz.forEach(q => { if (ansMap[q.revId] !== undefined) { done++; if (ansMap[q.revId] === q.correct) cor++; } });
+      fillQuiz.forEach(f => {
+        if (fillChk[f.revFillId]) {
+          done++;
+          const u = (fillAns[f.revFillId] || "").trim().toLowerCase();
+          if (f.answers.some(a => a.toLowerCase() === u)) cor++;
+        }
+      });
+
+      const renderMcq = (q, idx, key) => {
+        const picked = ansMap[key];
+        const isAns = picked !== undefined;
+        const ok = picked === q.correct;
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${q.badge || (q.modTitle + ' · ' + q.type)}</span>
+              <span class="text-[11px] text-slate-500">Câu ${idx + 1}</span>
+            </div>
+            <div class="text-sm font-bold text-white">${q.q}</div>
+            <div class="space-y-2">
+              ${q.options.map((opt, oIdx) => {
+                let cls = "bg-slate-950 border-slate-800 text-slate-200 hover:border-amber-400/60";
+                if (isAns) {
+                  if (oIdx === q.correct) cls = "bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold";
+                  else if (oIdx === picked) cls = "bg-rose-950/60 border-rose-500 text-rose-200";
+                  else cls = "bg-slate-950/60 border-slate-800/60 text-slate-500";
+                }
+                return `
+                  <button type="button" onclick="answerA1Review('${escJsAttr(key)}', ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-center gap-3 ${cls}">
+                    <span class="w-6 h-6 rounded-full border border-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${isAns ? `
+              <div class="p-3 rounded-xl border text-xs ${ok ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-200' : 'bg-rose-950/50 border-rose-700/50 text-rose-200'}">
+                <strong>${ok ? "✓ Chính xác!" : "✗ Chưa đúng — Ghi nhớ lại nhé!"}</strong> ${q.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      };
+
+      return `
+        <div class="space-y-6">
+          <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-indigo-950 via-slate-900 to-amber-950/60 border border-amber-500/30 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-amber-300 uppercase">Ôn Từ mới &amp; Ngữ pháp tích lũy · ${meta.nightObj.label} (${meta.nightObj.focus})</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Bộ ${total} câu ôn tập từ Đêm 1 → ${meta.nightObj.label}</h2>
+                <p class="text-xs text-slate-300 mt-1">Đã mở khóa ${unlocked.length}/${A1_REVIEW_MODULES.length} chủ đề (${poolSizes.v} từ vựng · ${poolSizes.g} câu ngữ pháp · ${poolSizes.f} câu tự điền). Càng về các đêm sau bài ôn càng nhiều!</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-black/40 border border-slate-700 text-xs font-extrabold text-emerald-300">
+                  Đúng: ${cor}/${total} (${done}/${total} câu)
+                </span>
+                <button type="button" onclick="shuffleA1Review()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
+                  ↻ Tạo bộ câu hỏi mới
+                </button>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-slate-400 font-bold">Số câu ôn:</span>
+                <button type="button" onclick="setA1ReviewCount('auto')" class="px-2.5 py-1 rounded-lg font-extrabold ${isAuto ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">Tự tăng (${desiredTotal})</button>
+                ${[12, 20, 30].map(c => `
+                  <button type="button" onclick="setA1ReviewCount(${c})" class="px-2.5 py-1 rounded-lg font-extrabold ${!isAuto && desiredTotal === c ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${c} câu</button>
+                `).join("")}
+              </div>
+              <button type="button" onclick="switchTab('plan')" class="text-sky-300 hover:underline font-bold">← Về Lộ trình 30 đêm</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-amber-300 flex items-center gap-2">
+              <i data-lucide="languages" class="w-4 h-4"></i> 1. Ôn Từ mới A1 (Giống der/die/das · Đức ↔ Việt · Ngữ cảnh) — ${vocabQuiz.length} câu
+            </h3>
+            ${vocabQuiz.map((q, i) => renderMcq(q, i, q.id)).join("")}
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-sky-300 flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4"></i> 2. Ôn Ngữ pháp A1 các đêm trước — ${grammarQuiz.length} câu
+            </h3>
+            ${grammarQuiz.map((q, i) => renderMcq(q, i, q.revId)).join("")}
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-emerald-300 flex items-center gap-2">
+              <i data-lucide="edit-3" class="w-4 h-4"></i> 3. Tự điền Ngữ pháp ngắn (Lückentext) — ${fillQuiz.length} câu
+            </h3>
+            ${fillQuiz.map((f, i) => {
+              const val = fillAns[f.revFillId] || "";
+              const chk = !!fillChk[f.revFillId];
+              const ok = chk && f.answers.some(a => a.toLowerCase() === val.trim().toLowerCase());
+              return `
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${f.modTitle} · ${f.type}</span>
+                    <span class="text-[11px] text-slate-500">Tự điền ${i + 1}</span>
+                  </div>
+                  <div class="text-sm font-bold text-white">${f.prompt}</div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="a1-fill-${f.revFillId}" value="${val.replace(/"/g, '&quot;')}"
+                      oninput="updateA1ReviewFill('${escJsAttr(f.revFillId)}', this.value)"
+                      onkeydown="if(event.key==='Enter'){checkA1ReviewFill('${escJsAttr(f.revFillId)}');}"
+                      placeholder="Gõ đáp án tiếng Đức..."
+                      class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-semibold outline-none focus:border-amber-400" />
+                    <button type="button" onclick="checkA1ReviewFill('${escJsAttr(f.revFillId)}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">Kiểm tra</button>
+                  </div>
+                  ${chk ? `
+                    <div class="p-3 rounded-xl border text-xs ${ok ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-200' : 'bg-rose-950/50 border-rose-700/50 text-rose-200'}">
+                      <strong>${ok ? `✓ Chính xác! Đáp án: "${f.displayAnswer}"` : `✗ Chưa đúng (bạn gõ "${val || '(trống)'}") → Đáp án: "${f.displayAnswer}"`}</strong> — ${f.explanation}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderApp() {
       const mount = document.getElementById("app-view");
       if (!mount) return;
@@ -1843,6 +2336,7 @@
       else if (state.activeTab === "lesen") mount.innerHTML = renderLesen();
       else if (state.activeTab === "schreiben") mount.innerHTML = renderSchreiben();
       else if (state.activeTab === "sprechen") mount.innerHTML = renderSprechen();
+      else if (state.activeTab === "review") mount.innerHTML = renderA1Review();
 
       if (typeof lucide !== "undefined") lucide.createIcons();
       if (state.activeTab === "plan") {
@@ -1868,6 +2362,11 @@
     function selectNightWeek(w) { state.selectedWeek = w; saveState(); renderApp(); }
     function selectNightForStudy(nightId, startLesson = true) {
       const meta = getNightMeta(nightId);
+      if (!isNightUnlocked(meta.nightObj.id)) {
+        const blocker = getBlockingNightFor(meta.nightObj.id);
+        showToast(`🔒 Chưa mở khóa ${meta.nightObj.label}! Bạn cần hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} trước.`, "warn");
+        return;
+      }
       const prevNightId = state.activeNightId;
       state.activeNightId = meta.nightObj.id;
       state.selectedWeek = meta.weekObj.week;
@@ -1896,19 +2395,32 @@
       }
     }
     function toggleNightDone(id) {
-      state.completedNights[id] = !state.completedNights[id];
       const meta = getNightMeta(id);
+      if (!state.completedNights[id] && !isNightUnlocked(id)) {
+        const blocker = getBlockingNightFor(id);
+        showToast(`🔒 Bạn chưa hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'}! Hãy hoàn thành đêm trước rồi mới chốt ${meta.nightObj.label}.`, "warn");
+        return;
+      }
+      state.completedNights[id] = !state.completedNights[id];
       if (state.completedNights[id]) {
-        if (state.activeNightId === id) state.activeNightId = getDefaultActiveNightId(state.completedNights);
-        showToast(`Tuyệt vời! Đã chốt hoàn thành ${meta.nightObj.label}.`, "success");
+        const nextDefault = getDefaultActiveNightId(state.completedNights);
+        if (state.activeNightId === id) state.activeNightId = nextDefault;
+        const nextMeta = getNightMeta(nextDefault);
+        showToast(`Tuyệt vời! Đã hoàn thành ${meta.nightObj.label} và mở khóa ${nextMeta.nightObj.label}!`, "success");
       } else {
-        showToast(`Đã bỏ đánh dấu hoàn thành ${meta.nightObj.label}.`, "info");
+        state.activeNightId = getDefaultActiveNightId(state.completedNights);
+        showToast(`Đã bỏ đánh dấu hoàn thành ${meta.nightObj.label}. Các đêm sau đã khóa lại cho tới khi hoàn thành.`, "info");
       }
       saveState();
       renderApp();
     }
     function toggleNightSlotDone(slotId, nightId) {
       const targetNightId = nightId || getActiveNightId();
+      if (!isNightUnlocked(targetNightId)) {
+        const blocker = getBlockingNightFor(targetNightId);
+        showToast(`🔒 Hãy hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} trước!`, "warn");
+        return;
+      }
       const meta = getNightMeta(targetNightId);
       const slotMap = getNightSlotsState(targetNightId);
       slotMap[slotId] = !slotMap[slotId];
@@ -1928,6 +2440,55 @@
       saveState();
       renderApp();
       showToast(`Đã làm mới 6 khung giờ của ${meta.nightObj.label}.`);
+    }
+
+    function openA1ReviewForNight(nightId) {
+      const targetId = nightId || getActiveNightId();
+      if (!isNightUnlocked(targetId)) {
+        const blocker = getBlockingNightFor(targetId);
+        showToast(`🔒 Chưa mở khóa! Hãy hoàn thành ${blocker ? blocker.nightObj.label : 'đêm trước'} trước.`, "warn");
+        return;
+      }
+      const meta = getNightMeta(targetId);
+      state.activeNightId = meta.nightObj.id;
+      state.selectedWeek = meta.weekObj.week;
+      state.activeTab = "review";
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã mở bài ôn Từ mới & Ngữ pháp tích lũy cho ${meta.nightObj.label}!`, "success");
+    }
+    function answerA1Review(key, optIdx) {
+      if (!state.reviewAnswers) state.reviewAnswers = {};
+      state.reviewAnswers[key] = optIdx;
+      saveState();
+      renderApp();
+    }
+    function updateA1ReviewFill(key, val) {
+      if (!state.reviewFillAnswers) state.reviewFillAnswers = {};
+      state.reviewFillAnswers[key] = val;
+      saveState();
+    }
+    function checkA1ReviewFill(key) {
+      const inp = document.getElementById(`a1-fill-${key}`);
+      if (!state.reviewFillAnswers) state.reviewFillAnswers = {};
+      if (!state.reviewFillChecked) state.reviewFillChecked = {};
+      if (inp) state.reviewFillAnswers[key] = inp.value;
+      state.reviewFillChecked[key] = true;
+      saveState();
+      renderApp();
+    }
+    function shuffleA1Review() {
+      state.reviewSeed = (state.reviewSeed || 1) + 1;
+      saveState();
+      renderApp();
+      showToast("Đã tạo bộ câu hỏi ôn Từ mới & Ngữ pháp A1 mới!", "success");
+    }
+    function setA1ReviewCount(cnt) {
+      state.reviewCount = cnt;
+      saveState();
+      renderApp();
+      showToast(cnt === "auto" ? "Đã bật chế độ Tự động tăng số câu theo từng đêm!" : `Đã đổi số câu ôn sang ${cnt} câu.`);
     }
 
     function selectHoeren(id) { stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
