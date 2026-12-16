@@ -801,7 +801,8 @@
       targetFrame.classList.add("visible");
 
       if (!loadedFrames[course]) {
-        targetFrame.src = course === "a2" ? "./a2.html" : "./a1.html";
+        const cacheBust = Date.now();
+        targetFrame.src = course === "a2" ? `./a2.html?v=${cacheBust}` : `./a1.html?v=${cacheBust}`;
         loadedFrames[course] = true;
       } else {
         try {
