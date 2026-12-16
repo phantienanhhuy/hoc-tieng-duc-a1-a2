@@ -2064,6 +2064,17 @@
       notifyParentState();
     }
 
+    function escJsAttr(str) {
+      return String(str ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, " ")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     function showToast(msg, type = "info") {
       const box = document.getElementById("toast-box");
       if (!box) return;
@@ -2844,7 +2855,7 @@
             <td class="py-2.5 px-3 text-sm text-slate-700 font-medium">${v.vi}</td>
             <td class="py-2.5 px-3 text-xs text-slate-600 hidden md:table-cell">${v.ex}</td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
-              <button type="button" onclick="speakGerman('${v.art === 'der' || v.art === 'die' || v.art === 'das' ? v.art + ' ' : ''}${v.word.replace(/'/g, "\\'")}. ${v.ex.replace(/'/g, "\\'")}')"
+              <button type="button" onclick="speakGerman('${escJsAttr((v.art === 'der' || v.art === 'die' || v.art === 'das' ? v.art + ' ' : '') + v.word + '. ' + v.ex)}')"
                 title="Nghe phát âm tiếng Đức" class="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 mr-1">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               </button>
@@ -2876,7 +2887,7 @@
                 <div class="mb-3">${artBadge(fcItem.art)}</div>
                 <div class="text-3xl font-extrabold text-slate-900">${fcItem.word}</div>
                 <div class="text-sm text-slate-500 mt-1">${fcItem.pl}</div>
-                <button type="button" onclick="event.stopPropagation(); speakGerman('${fcItem.art === 'der' || fcItem.art === 'die' || fcItem.art === 'das' ? fcItem.art + ' ' : ''}${fcItem.word.replace(/'/g, "\\'")}')"
+                <button type="button" onclick="event.stopPropagation(); speakGerman('${escJsAttr((fcItem.art === 'der' || fcItem.art === 'die' || fcItem.art === 'das' ? fcItem.art + ' ' : '') + fcItem.word)}')"
                   class="mt-5 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center gap-1.5 hover:bg-blue-100">
                   <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
                 </button>
@@ -3011,7 +3022,7 @@
                       ${ch.redemittel.map(r => `
                         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200/70">
                           <span class="text-sm font-medium text-slate-800">${r}</span>
-                          <button type="button" onclick="speakGerman('${r.replace(/'/g, "\\'")}')" class="shrink-0 p-1.5 rounded-lg bg-white text-amber-700 border border-amber-200 hover:bg-amber-100" title="Nghe mẫu câu">
+                          <button type="button" onclick="speakGerman('${escJsAttr(r)}')" class="shrink-0 p-1.5 rounded-lg bg-white text-amber-700 border border-amber-200 hover:bg-amber-100" title="Nghe mẫu câu">
                             <i data-lucide="volume-2" class="w-4 h-4"></i>
                           </button>
                         </div>
@@ -3213,7 +3224,7 @@
         const item = vocabPool[idx];
         const v = item.v;
         const qId = `rev-v-${chId}-${seed}-${pos}`;
-        if (v.art !== "verb") {
+        if (v.art === "der" || v.art === "die" || v.art === "das") {
           const arts = ["der", "die", "das"];
           const correctArtIdx = arts.indexOf(v.art);
           return {
@@ -3227,20 +3238,21 @@
             trap: `Học luôn cả cụm "${v.art} ${v.word} / ${v.pl}" để không bị mất điểm chia cách Akkusativ/Dativ.`
           };
         } else {
-          const distractors = vocabPool.filter(x => x.v.word !== v.word).slice(0, 2).map(x => x.v.vi);
+          const distractors = vocabPool.filter(x => x.v.word !== v.word && x.v.vi !== v.vi).slice(0, 2).map(x => x.v.vi);
           const opts = [v.vi, ...distractors];
           const rot = (seed + pos) % opts.length;
           const rotated = opts.map((_, i) => opts[(i + rot) % opts.length]);
           const correctIdx = rotated.indexOf(v.vi);
+          const isVerb = v.art === "verb";
           return {
             id: qId,
             fromCh: item.chId,
-            badge: `Ôn động từ từ Kap. ${item.chId}`,
-            q: `Động từ "${v.word}" (${v.pl}) có nghĩa là gì?`,
+            badge: `${isVerb ? 'Ôn động từ' : 'Ôn từ mới'} từ Kap. ${item.chId}`,
+            q: `${isVerb ? 'Động từ' : 'Từ'} "${v.word}" (${v.pl}) có nghĩa là gì?`,
             options: rotated,
             correct: correctIdx,
-            explanation: `"${v.word}" = ${v.vi}. Dạng Perfekt: ${v.pl}. Ví dụ: ${v.ex}`,
-            trap: `Chú ý luôn dạng Perfekt (${v.pl}) để dùng đúng trợ động từ haben/sein.`
+            explanation: `"${v.word}" = ${v.vi}. ${isVerb ? `Dạng Perfekt: ${v.pl}. ` : ''}Ví dụ: ${v.ex}`,
+            trap: isVerb ? `Chú ý luôn dạng Perfekt (${v.pl}) để dùng đúng trợ động từ haben/sein.` : `Học luôn câu ví dụ để nhớ cách dùng tự nhiên của từ "${v.word}".`
           };
         }
       });
@@ -3295,7 +3307,7 @@
                   else cls = "border-slate-200 bg-slate-50 text-slate-400";
                 }
                 return `
-                  <button type="button" onclick="answerInterleavedEx('${keyId}', ${optIdx}, ${q.fromCh}, '${(isErrorFix ? q.wrongSentence : q.q).replace(/'/g, "\\'")}', '${q.options[q.correct].replace(/'/g, "\\'")}', '${q.explanation.replace(/'/g, "\\'")}')"
+                  <button type="button" onclick="answerInterleavedEx('${escJsAttr(keyId)}', ${optIdx}, ${q.fromCh})"
                     class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-center gap-3 ${cls}">
                     <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${isAnswered && optIdx === q.correct ? 'bg-emerald-600 text-white border-emerald-600' : 'border-slate-300'}">${String.fromCharCode(65 + optIdx)}</span>
                     <span>${opt}</span>
@@ -3607,7 +3619,7 @@
                 <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200">
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-extrabold text-amber-800 uppercase">${task.teil}</span>
-                    <button type="button" onclick="speakGerman('${task.passage.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-1 hover:bg-amber-100">
+                    <button type="button" onclick="speakGerman('${escJsAttr(task.passage)}')" class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-1 hover:bg-amber-100">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc văn bản
                     </button>
                   </div>
@@ -3676,7 +3688,7 @@
               <div class="text-xs font-bold text-slate-600 mb-2">Bấm vào mẫu câu Redemittel để chèn nhanh vào bài viết:</div>
               <div class="flex flex-wrap gap-1.5">
                 ${p.redemittel.map(r => `
-                  <button type="button" onclick="insertRedemittel('${p.id}', '${r.replace(/'/g, "\\'")}')"
+                  <button type="button" onclick="insertRedemittel('${escJsAttr(p.id)}', '${escJsAttr(r)}')"
                     class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-blue-900 text-slate-700 text-xs font-medium transition border border-slate-200">
                     + ${r}
                   </button>
@@ -3715,7 +3727,7 @@
               <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3 animate-fade">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-extrabold text-emerald-800 uppercase">Bài mẫu đạt điểm tối đa (Musterlösung)</span>
-                  <button type="button" onclick="speakGerman('${p.model.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1">
+                  <button type="button" onclick="speakGerman('${escJsAttr(p.model)}')" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1">
                     <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc mẫu
                   </button>
                 </div>
@@ -4040,7 +4052,7 @@
                 ${!pr.ok && pr.suggest ? `
                   <div class="mt-1.5 pl-6 flex flex-wrap items-center gap-2">
                     <span class="text-xs text-slate-700">Gợi ý thêm: <em class="font-semibold text-blue-900">"${pr.suggest}"</em></span>
-                    <button type="button" onclick="insertRedemittel('${p.id}', '${pr.suggest.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-blue-900 text-white text-[11px] font-bold hover:bg-blue-800">+ Chèn câu này</button>
+                    <button type="button" onclick="insertRedemittel('${escJsAttr(p.id)}', '${escJsAttr(pr.suggest)}')" class="px-2 py-0.5 rounded bg-blue-900 text-white text-[11px] font-bold hover:bg-blue-800">+ Chèn câu này</button>
                   </div>
                 ` : ''}
               </div>
@@ -4104,14 +4116,14 @@
                   <div class="text-[11px] font-bold text-indigo-700 uppercase">Câu hỏi gợi ý (Frage):</div>
                   <div class="text-sm font-bold text-slate-900 flex items-center justify-between gap-2 mt-0.5">
                     <span>${card.q}</span>
-                    <button type="button" onclick="speakGerman('${card.q.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-blue-100 text-blue-800 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                    <button type="button" onclick="speakGerman('${escJsAttr(card.q)}')" class="p-1.5 rounded-lg bg-blue-100 text-blue-800 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
                   </div>
                 </div>
                 <div class="pt-2 border-t border-slate-200">
                   <div class="text-[11px] font-bold text-emerald-700 uppercase">Câu trả lời mẫu (Antwort):</div>
                   <div class="text-sm text-slate-800 flex items-center justify-between gap-2 mt-0.5">
                     <span>${card.a}</span>
-                    <button type="button" onclick="speakGerman('${card.a.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                    <button type="button" onclick="speakGerman('${escJsAttr(card.a)}')" class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
                   </div>
                 </div>
               </div>
@@ -4133,7 +4145,7 @@
                 <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${item.topic}</h3>
-                    <button type="button" onclick="speakGerman('${item.sample.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                    <button type="button" onclick="speakGerman('${escJsAttr(item.sample)}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe bài nói mẫu
                     </button>
                   </div>
@@ -4180,7 +4192,7 @@
                     ${sc.dialogue.map(line => `
                       <div class="flex items-start justify-between gap-3 p-3 rounded-xl ${line.speaker === 'Bạn A' ? 'bg-blue-50/70 border border-blue-100' : 'bg-rose-50/70 border border-rose-100'}">
                         <div class="text-sm"><strong class="${line.speaker === 'Bạn A' ? 'text-blue-900' : 'text-rose-900'}">${line.speaker}:</strong> ${line.text}</div>
-                        <button type="button" onclick="speakGerman('${line.text.replace(/'/g, "\\'")}')" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">
+                        <button type="button" onclick="speakGerman('${escJsAttr(line.text)}')" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">
                           <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                         </button>
                       </div>
@@ -4422,7 +4434,7 @@
       renderApp();
     }
 
-    function answerInterleavedEx(keyId, optIdx, fromCh, promptText, correctText, explanation) {
+    function answerInterleavedEx(keyId, optIdx, fromCh) {
       state.chapterExAnswers[keyId] = optIdx;
       const set = buildInterleavedSet(state.selectedChapter);
       const found = [...set.vocabQuiz.map(v => ({ ...v, _k: v.id })), ...set.grammarQuiz.map(g => ({ ...g, _k: g.revId }))].find(x => x._k === keyId);
@@ -4430,10 +4442,10 @@
         if (optIdx !== found.correct) {
           state.mistakeLog[keyId] = {
             id: keyId,
-            chId: fromCh,
-            prompt: promptText,
-            correctText: correctText,
-            explanation: explanation
+            chId: fromCh ?? found.fromCh,
+            prompt: found.isErrorFix ? found.wrongSentence : found.q,
+            correctText: found.options[found.correct],
+            explanation: found.explanation
           };
         } else if (state.mistakeLog[keyId]) {
           delete state.mistakeLog[keyId];

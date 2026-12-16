@@ -488,6 +488,17 @@
       notifyParentState();
     }
 
+    function escJsAttr(str) {
+      return String(str ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, " ")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     function showToast(msg, type = "info") {
       const box = document.getElementById("toast-box");
       if (!box) return;
@@ -996,7 +1007,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="speakDE('${task.audioText.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                <button type="button" onclick="speakDE('${escJsAttr(task.audioText)}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
                   <i data-lucide="play" class="w-4 h-4"></i> Nghe bài đọc tiếng Đức
                 </button>
                 <button type="button" onclick="stopDE()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">Dừng</button>
@@ -1037,7 +1048,7 @@
             <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-amber-300 uppercase">${task.teil}</span>
-                <button type="button" onclick="speakDE('${task.passage.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1">
+                <button type="button" onclick="speakDE('${escJsAttr(task.passage)}')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1">
                   <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc bài
                 </button>
               </div>
@@ -1126,7 +1137,7 @@
               <div class="text-xs font-bold text-slate-400 mb-2">Bấm mẫu câu Redemittel chuẩn A1 để chèn nhanh:</div>
               <div class="flex flex-wrap gap-1.5">
                 ${p.redemittel.map(r => `
-                  <button type="button" onclick="insertA1Redemittel('${p.id}', '${r.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700">+ ${r}</button>
+                  <button type="button" onclick="insertA1Redemittel('${escJsAttr(p.id)}', '${escJsAttr(r)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700">+ ${r}</button>
                 `).join("")}
               </div>
             </div>
@@ -1151,7 +1162,7 @@
               <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-700/50 space-y-2.5 animate-fade">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-extrabold text-emerald-300 uppercase">Bài mẫu đạt điểm tối đa</span>
-                  <button type="button" onclick="speakDE('${p.model.replace(/\n/g, ' ').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs font-bold border border-emerald-700/50">Nghe đọc mẫu</button>
+                  <button type="button" onclick="speakDE('${escJsAttr(p.model)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs font-bold border border-emerald-700/50">Nghe đọc mẫu</button>
                 </div>
                 <p class="text-sm text-white whitespace-pre-line bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">${p.model}</p>
                 <p class="text-xs text-emerald-200"><strong>Dịch nghĩa:</strong> ${p.modelVi}</p>
@@ -1174,7 +1185,7 @@
             <div class="card-night rounded-2xl p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-white">1. Khung tự giới thiệu bản thân (6 câu ăn trọn 3 điểm)</h3>
-                <button type="button" onclick="speakDE('${A1_SPEAKING.introLines.join(' ').replace(/\[.*?\]/g, 'Minh')}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Nghe mẫu</button>
+                <button type="button" onclick="speakDE('${escJsAttr(A1_SPEAKING.introLines.join(' ').replace(/\[.*?\]/g, 'Minh'))}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Nghe mẫu</button>
               </div>
               <div class="space-y-2">
                 ${A1_SPEAKING.introLines.map(l => `<div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-200">${l}</div>`).join("")}
@@ -1193,7 +1204,7 @@
                   <div class="text-2xl font-mono font-extrabold text-emerald-400 mt-1">${sp.phone}</div>
                 </div>
                 <div class="flex justify-center gap-2 pt-2">
-                  <button type="button" onclick="speakDE('${sp.word.split('').join(', ')}. ${sp.phone.split('').join(' ')}')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Nghe đọc chậm</button>
+                  <button type="button" onclick="speakDE('${escJsAttr(sp.word.split('').join(', ') + '. ' + sp.phone.split('').join(' '))}')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Nghe đọc chậm</button>
                   <button type="button" onclick="nextSpell()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600">Đổi từ & số khác</button>
                 </div>
               </div>
@@ -1210,11 +1221,11 @@
             <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-left space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div><span class="text-[11px] font-bold text-sky-400 uppercase">Câu hỏi mẫu:</span><div class="text-sm font-bold text-white mt-0.5">${c.q}</div></div>
-                <button type="button" onclick="speakDE('${c.q.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-sky-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="speakDE('${escJsAttr(c.q)}')" class="p-2 rounded-lg bg-slate-800 text-sky-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
                 <div><span class="text-[11px] font-bold text-emerald-400 uppercase">Câu trả lời mẫu:</span><div class="text-sm text-slate-200 mt-0.5">${c.a}</div></div>
-                <button type="button" onclick="speakDE('${c.a.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="speakDE('${escJsAttr(c.a)}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
             </div>
             <div class="flex justify-center gap-2">
@@ -1233,11 +1244,11 @@
             <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-left space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div><span class="text-[11px] font-bold text-amber-400 uppercase">Lời nhờ vả / Đề nghị (Bitte):</span><div class="text-sm font-bold text-white mt-0.5">${c.req}</div></div>
-                <button type="button" onclick="speakDE('${c.req.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-amber-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="speakDE('${escJsAttr(c.req)}')" class="p-2 rounded-lg bg-slate-800 text-amber-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
                 <div><span class="text-[11px] font-bold text-emerald-400 uppercase">Phản hồi tự nhiên (Reaktion):</span><div class="text-sm text-slate-200 mt-0.5">${c.res}</div></div>
-                <button type="button" onclick="speakDE('${c.res.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                <button type="button" onclick="speakDE('${escJsAttr(c.res)}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
             </div>
             <div class="flex justify-center gap-2">
