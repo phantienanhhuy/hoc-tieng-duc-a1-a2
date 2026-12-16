@@ -456,6 +456,7 @@
         selectedWriting: "aw1",
         writingDrafts: {},
         writingChecks: {},
+        writingGrades: {},
         showWritingModel: {},
         sprechenPart: "teil1",
         spellIdx: 0,
@@ -1151,12 +1152,17 @@
                 class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 text-sm text-white outline-none leading-relaxed">${draft}</textarea>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="toggleWModel('${p.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold">
-                ${showModel ? "Ẩn bài mẫu" : "Xem bài mẫu chuẩn A1 (Musterlösung)"}
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="submitAndGradeA1Writing('${escJsAttr(p.id)}')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-sm transition">
+                <i data-lucide="check-square" class="w-4 h-4"></i> Nộp bài & Chấm tự động ngay
               </button>
-              <button type="button" onclick="updateWDraft('${p.id}', ''); renderApp();" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Xóa nháp</button>
+              <button type="button" onclick="toggleWModel('${escJsAttr(p.id)}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> ${showModel ? "Ẩn bài mẫu" : "Xem bài mẫu chuẩn A1 (Musterlösung)"}
+              </button>
+              <button type="button" onclick="clearA1WritingDraftAndGrade('${escJsAttr(p.id)}')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold ml-auto">Xóa nháp</button>
             </div>
+
+            ${state.writingGrades && state.writingGrades[p.id] ? renderA1WritingGradeReport(p, state.writingGrades[p.id]) : ""}
 
             ${showModel ? `
               <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-700/50 space-y-2.5 animate-fade">
@@ -1169,6 +1175,353 @@
               </div>
             ` : ""}
           </div>
+        </div>
+      `;
+    }
+
+    function analyzeA1Writing(p, rawText) {
+      const text = (rawText || "").trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const isFormal = p.id === "aw1";
+      const minWords = 25;
+      const maxWords = 45;
+
+      // 1. Check 3 required content points (4.0 pts max)
+      const pointRules = {
+        "aw1": [
+          { re: /(dresden|urlaub|reise|reisen|fahren|besuchen).*(august|sommer|woche|möchte|will|komme)|(august).*(dresden|urlaub|reise|fahren|besuchen)/i, suggest: "Im August möchte ich eine Woche Urlaub in Dresden machen." },
+          { re: /(hotel|hotels|zimmer|unterkunft|pension|übernacht).*(günstig|billig|preiswert|zentrum|mitte|information|tipp|empfehl|kostet)|(günstig|billig).*(hotel|zimmer)/i, suggest: "Können Sie mir bitte Informationen über ein günstiges Hotel im Zentrum schicken?" },
+          { re: /(sehenswürdigkeit|kultur|museum|museen|veranstaltung|programm|konzert|besichtigen|anschauen|tipps|was kann man)/i, suggest: "Außerdem möchte ich wissen, welche Sehenswürdigkeiten und Kulturprogramme es gibt." }
+        ],
+        "aw2": [
+          { re: /(danke|vielen dank|herzlichen dank|einladung)/i, suggest: "Vielen Dank für deine nette Einladung zu deinem Geburtstag!" },
+          { re: /(tut mir|leid|entschuldig|sorry|leider).*(nicht kommen|kann.*nicht|keine zeit|arbeit|krank|eltern|besuch|termin|weil|denn)|nicht kommen.*(weil|denn|arbeit|krank|eltern|besuch)/i, suggest: "Es tut mir sehr leid, aber am Samstag kann ich leider nicht kommen, weil ich arbeiten muss." },
+          { re: /(nächste woche|nächsten|treffen|kaffee|essen|trinken|zeit|wann|sehen|zusammen)/i, suggest: "Hast du nächste Woche Zeit? Dann gehen wir zusammen Kaffee trinken." }
+        ]
+      };
+
+      const rules = pointRules[p.id] || [];
+      const pointResults = p.points.map((pt, i) => {
+        const rule = rules[i];
+        const ok = rule ? rule.re.test(text) : words >= minWords;
+        return { label: pt, ok, suggest: rule ? rule.suggest : "" };
+      });
+      const hitPoints = pointResults.filter(x => x.ok).length;
+      const contentScore = Math.round((hitPoints / 3) * 4 * 10) / 10;
+
+      // 2. Form, Register (du vs. Sie), Greeting, Sign-off, Word Count (2.0 pts max)
+      const errors = [];
+      let formScore = 2.0;
+
+      const hasInformalGreeting = /^(hallo|liebe|lieber|hi)\b/i.test(text);
+      const hasFormalGreeting = /sehr geehrte\s+(damen und herren|(?:r)?\s*(?:frau|herr))|sehr geehrter\s+herr/i.test(text);
+      const hasInformalSignoff = /(liebe grüße|viele grüße|bis bald|dein|deine|lg\b)/i.test(text);
+      const hasFormalSignoff = /(mit freundlichen grüßen|freundliche grüße|viele grüße)/i.test(text);
+
+      if (isFormal) {
+        if (!hasFormalGreeting) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Bố cục & Xưng hô",
+            found: "Thiếu lời chào trang trọng (Anrede)",
+            fix: "Sehr geehrte Damen und Herren,",
+            explain: "Email trang trọng gửi phòng thông tin du lịch (không rõ tên người nhận) phải mở đầu bằng 'Sehr geehrte Damen und Herren,'."
+          });
+        }
+        if (!hasFormalSignoff) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Bố cục & Xưng hô",
+            found: "Thiếu lời kết thư trang trọng (Grußformel)",
+            fix: "Mit freundlichen Grüßen\n[Tên của bạn]",
+            explain: "Email trang trọng phải kết thúc bằng 'Mit freundlichen Grüßen' kèm họ tên của bạn ở dòng dưới."
+          });
+        }
+        if (/\b(du|dich|dir|dein|deine|deinen|hallo)\b/i.test(text)) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Sai ngôi xưng hô",
+            found: "Dùng 'du / dich / dir / Hallo' trong Email trang trọng",
+            fix: "Đổi sang ngôi 'Sie / Ihnen / Ihr' và mở đầu 'Sehr geehrte Damen und Herren,'",
+            explain: "Đề 1 gửi cơ quan/phòng du lịch nên bắt buộc dùng ngôi lịch sự 'Sie' (Siezen), không dùng 'du' hay 'Hallo'."
+          });
+        }
+      } else {
+        if (!hasInformalGreeting) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Bố cục & Xưng hô",
+            found: "Thiếu lời chào mở đầu thân mật",
+            fix: "Lieber Tom, hoặc Hallo Tom,",
+            explain: "Thư gửi bạn thân cần mở đầu bằng 'Lieber Tom,' hoặc 'Hallo Tom,'."
+          });
+        }
+        if (!hasInformalSignoff) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Bố cục & Xưng hô",
+            found: "Thiếu lời kết thân mật",
+            fix: "Liebe Grüße,\n[Tên của bạn]",
+            explain: "Kết thúc thư cho bạn bè bằng 'Liebe Grüße,' hoặc 'Bis bald,' kèm tên bạn."
+          });
+        }
+        if (/sehr geehrte/i.test(text)) {
+          formScore -= 0.5;
+          errors.push({
+            cat: "Sai ngôi xưng hô",
+            found: "Dùng 'Sehr geehrte...' với bạn thân",
+            fix: "Đổi thành 'Lieber Tom,' hoặc 'Hallo Tom,'",
+            explain: "Đề 2 viết cho bạn thân (Tom) nên phải dùng văn phong thân mật (duzen), không dùng lời chào hành chính."
+          });
+        }
+      }
+
+      if (words < minWords) {
+        formScore -= 0.5;
+        errors.push({
+          cat: "Độ dài bài viết",
+          found: `Bài viết mới có ${words} từ (quá ngắn so với mục tiêu ${minWords}–${maxWords} từ)`,
+          fix: `Bổ sung thêm ${minWords - words}–${minWords - words + 6} từ để trả lời trọn vẹn 3 ý đề bài.`,
+          explain: "Bài viết A1 cần khoảng 30 từ (tối thiểu ~25 từ) để đủ ý và đạt điểm tối đa phần Schreiben Teil 2."
+        });
+      }
+      formScore = Math.max(0, Math.round(formScore * 10) / 10);
+
+      // 3. Grammar & Orthography Error Detection (4.0 pts max)
+      let gramPenalty = 0;
+      const addErr = (cat, found, fix, explain, weight = 0.5) => {
+        gramPenalty += weight;
+        errors.push({ cat, found, fix, explain });
+      };
+
+      // Rule A: Verb position after weil / dass / ob / wenn
+      const subOrderRe = /\b(weil|dass|ob|wenn)\s+(ich|du|er|sie|es|wir|ihr|man|der\s+\w+|die\s+\w+|das\s+\w+)\s+(bin|bist|ist|sind|habe|hast|hat|haben|kann|kannst|können|muss|musst|müssen|will|möchte|gehe|komme|fahre|mache|arbeite|lerne)\b/gi;
+      let m;
+      while ((m = subOrderRe.exec(text)) !== null) {
+        addErr(
+          "Trật tự từ mệnh đề phụ",
+          `"${m[0]} ..."`,
+          `Đẩy động từ chia "${m[3]}" xuống CUỐI mệnh đề phụ (ví dụ: "${m[1]} ${m[2]} ... ${m[3]}")`,
+          `Sau liên từ phụ '${m[1]}', động từ chia bắt buộc đứng ở vị trí cuối cùng của mệnh đề.`
+        );
+      }
+
+      // Rule B: Gender agreement in greeting
+      if (/sehr geehrter\s+frau/i.test(text)) {
+        addErr("Sai đuôi tính từ lời chào", '"Sehr geehrter Frau"', '"Sehr geehrte Frau"', "'Frau' là giống cái nên dùng 'Sehr geehrte Frau' (không có -r).");
+      }
+      if (/sehr geehrte\s+herr\b/i.test(text)) {
+        addErr("Sai đuôi tính từ lời chào", '"Sehr geehrte Herr"', '"Sehr geehrter Herr"', "'Herr' là giống đực nên phải thêm -r: 'Sehr geehrter Herr'.");
+      }
+      if (/\bliebe\s+tom\b/i.test(text)) {
+        addErr("Sai đuôi tính từ lời chào", '"Liebe Tom"', '"Lieber Tom"', "Tom là tên nam (giống đực) nên phải dùng 'Lieber Tom,' (có đuôi -r).");
+      }
+
+      // Rule C: Capitalization right after greeting comma
+      const afterCommaCap = /(?:hallo|liebe|lieber|sehr geehrte(?:r)?)\s+[A-ZÄÖÜa-zäöüß\s]{2,25},\s*\n*\s*(Ich|Im|Es|Vielen|Leider|Können|Könnten|Hast|Hättest|Wollen|Wir)\b/;
+      const acMatch = text.match(afterCommaCap);
+      if (acMatch) {
+        const w = acMatch[1];
+        addErr(
+          "Chính tả sau dấu phẩy lời chào",
+          `Viết hoa "${w}" ngay sau dấu phẩy lời chào`,
+          `Viết thường "${w.toLowerCase()}" (trừ danh từ hoặc đại từ "Sie")`,
+          "Trong quy tắc viết thư tiếng Đức, sau dấu phẩy của lời chào (Lieber Tom, / Sehr geehrte Damen und Herren,), chữ đầu tiên của đoạn mở đầu viết THƯỜNG.",
+          0.3
+        );
+      }
+
+      // Rule D: Lowercase 'sie / ihnen' in formal email
+      if (isFormal) {
+        const lowerSie = text.match(/\b(ihnen|sie)\b/);
+        if (lowerSie && !/\bsie\s+(ist|hat|kommt|war)\b/.test(text)) {
+          addErr(
+            "Viết hoa đại từ lịch sự",
+            `Viết thường "${lowerSie[1]}" trong Email trang trọng`,
+            `Viết hoa thành "${lowerSie[1][0].toUpperCase() + lowerSie[1].slice(1)}"`,
+            "Trong tiếng Đức, đại từ lịch sự 'Sie / Ihnen / Ihr' (Quý vị) LUÔN phải viết hoa ở mọi vị trí trong câu."
+          );
+        }
+      }
+
+      // Rule E: Common lowercase German nouns
+      const commonNouns = ["dresden", "august", "urlaub", "hotel", "hotels", "zentrum", "informationen", "sehenswürdigkeiten", "kultur", "museum", "woche", "samstag", "sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "wochenende", "geburtstag", "einladung", "party", "kaffee", "eltern", "zeit", "uhr", "grüße", "grüsse", "dank", "zimmer", "preis", "stadt", "abend", "tag", "termin", "freunde", "familie", "arbeit"];
+      const lowerNounsFound = [];
+      commonNouns.forEach(n => {
+        const re = new RegExp(`(?<![A-ZÄÖÜa-zäöüß])\\b${n}\\b`);
+        if (re.test(text)) lowerNounsFound.push(n);
+      });
+      if (lowerNounsFound.length > 0) {
+        const sample = lowerNounsFound.slice(0, 4);
+        addErr(
+          "Viết hoa danh từ (Großschreibung)",
+          `Chưa viết hoa danh từ: ${sample.map(x => `"${x}"`).join(", ")}`,
+          `Sửa thành: ${sample.map(x => `"${x[0].toUpperCase() + x.slice(1)}"`).join(", ")}`,
+          "Tất cả danh từ trong tiếng Đức (tên thành phố, tháng, ngày trong tuần, Hotel, Urlaub, Einladung, Zeit, Grüße...) đều BẮT BUỘC viết hoa chữ cái đầu."
+        );
+      }
+
+      // Rule F: Verb + Dativ errors
+      const dativErr = text.match(/\b(gratuliere|gratulieren|helfe|helfen|danke|danken)\s+(dich|mich)\b/i);
+      if (dativErr) {
+        const fixPron = dativErr[2].toLowerCase() === "dich" ? "dir" : "mir";
+        addErr("Sai cách Dativ", `"${dativErr[0]}"`, `"${dativErr[1]} ${fixPron}"`, `Động từ '${dativErr[1]}' luôn đi với tân ngữ Dativ (${fixPron}), không dùng Akkusativ (${dativErr[2]}).`);
+      }
+
+      // Rule G: mit + Akk / für + Dat
+      const mitErr = text.match(/\bmit\s+(den\s+\w+(?!n\b)|einen|mich|dich)\b/i);
+      if (mitErr) {
+        addErr("Sai cách sau giới từ 'mit'", `"${mitErr[0]}"`, "Dùng Dativ: mit dem / mit einem / mit mir / mit dir", "Giới từ 'mit' 100% đi với cách Dativ.");
+      }
+      const fuerErr = text.match(/\bfür\s+(mir|dir|dem|einem|deiner)\b/i);
+      if (fuerErr) {
+        addErr("Sai cách sau giới từ 'für'", `"${fuerErr[0]}"`, "Dùng Akkusativ: für mich / für dich / für deine Einladung", "Giới từ 'für' 100% đi với cách Akkusativ.");
+      }
+
+      // Rule H: Perfekt haben vs sein
+      const perfErr = text.match(/\b(habe|hast|hat|haben)\s+[^.!?]{0,25}\b(gegangen|gekommen|gefahren|umgezogen|geblieben|geflogen)\b/i);
+      if (perfErr) {
+        addErr("Sai trợ động từ Perfekt", `"${perfErr[0]}"`, `Đổi '${perfErr[1]}' sang 'bin / bist / ist / sind' + ${perfErr[2]}`, `Động từ chỉ sự di chuyển ('${perfErr[2]}') chia Perfekt với trợ động từ 'sein', không dùng 'haben'.`);
+      }
+
+      // Rule I: deshalb / trotzdem without inversion
+      const invErr = text.match(/\b(deshalb|trotzdem)\s+(ich|du|er|sie|wir)\s+([a-zäöüß]+)/i);
+      if (invErr) {
+        addErr("Thiếu đảo ngữ sau liên từ", `"${invErr[0]}"`, `"${invErr[1]} ${invErr[3]} ${invErr[2]}"`, `Sau '${invErr[1]}' (vị trí 1), động từ chia phải đứng ngay vị trí 2 trước chủ ngữ.`);
+      }
+
+      // Rule J: Basic subject-verb conjugation
+      const conjErr = text.match(/\b(ich\s+(bist|ist|sind|haben|hat|kannst|mussen|konnen)|wir\s+(bin|ist|habe|hat)|du\s+(bin|ist|sind|habe|haben))\b/i);
+      if (conjErr) {
+        addErr("Sai chia động từ theo chủ ngữ", `"${conjErr[0]}"`, "Kiểm tra lại bảng chia động từ (ich bin/habe/kann/muss; du bist/hast/kannst; wir sind/haben)", "Động từ tiếng Đức phải chia khớp với chủ ngữ (ich -e, du -st, er/sie/es -t, wir/sie/Sie -en).");
+      }
+
+      // Rule K: Common spelling mistakes in sign-offs
+      if (/mit\s+freundlich\s+grüß/i.test(text)) {
+        addErr("Sai đuôi tính từ kết thư", '"Mit freundlich Grüßen"', '"Mit freundlichen Grüßen"', "'mit + Dativ số nhiều' -> tính từ phải có đuôi '-en': 'Mit freundlichen Grüßen'.");
+      }
+      if (/\bgrüsse\b/i.test(text)) {
+        addErr("Chính tả chữ ß", '"Grüsse"', '"Grüße"', "Sau nguyên âm dài 'ü' trong tiếng Đức chuẩn viết 'ß': 'Grüße'.", 0.25);
+      }
+
+      // Rule L: Question mark check
+      const hasQuestionWord = /\b(wann|wie viel|welche|hast du|hättest du|wollen wir|können sie|könnten sie|gibt es|was kann)\b/i.test(text);
+      if (hasQuestionWord && !text.includes("?")) {
+        addErr("Thiếu dấu chấm hỏi (?)", "Có câu hỏi trong bài nhưng chưa đặt dấu '?'", "Thêm dấu '?' vào cuối câu hỏi trực tiếp.", "Câu hỏi trực tiếp trong tiếng Đức cần kết thúc bằng dấu chấm hỏi '?'.", 0.3);
+      }
+
+      const grammarScore = words < 8 ? 0 : Math.max(0.5, Math.round((4.0 - gramPenalty) * 10) / 10);
+      const total10 = Math.min(10, Math.round((contentScore + formScore + grammarScore) * 10) / 10);
+      const passed = total10 >= 6.0;
+
+      // Build auto-fixed preview text for mechanical fixes
+      let improved = text;
+      improved = improved.replace(/sehr geehrter\s+frau/gi, "Sehr geehrte Frau");
+      improved = improved.replace(/sehr geehrte\s+herr\b/gi, "Sehr geehrter Herr");
+      improved = improved.replace(/\bliebe\s+tom\b/gi, "Lieber Tom");
+      improved = improved.replace(/mit\s+freundlich\s+grüßen/gi, "Mit freundlichen Grüßen");
+      improved = improved.replace(/\bgrüsse\b/gi, "Grüße");
+      commonNouns.forEach(n => {
+        const re = new RegExp(`(?<![A-ZÄÖÜa-zäöüß])\\b${n}\\b`, "g");
+        improved = improved.replace(re, n[0].toUpperCase() + n.slice(1));
+      });
+
+      return {
+        words,
+        contentScore,
+        formScore,
+        grammarScore,
+        total10,
+        passed,
+        pointResults,
+        errors,
+        improved,
+        gradedAt: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function renderA1WritingGradeReport(p, g) {
+      const badgeCls = g.passed ? "bg-emerald-500 text-slate-950" : "bg-rose-500 text-white";
+      const boxCls = g.passed ? "border-emerald-500/50 bg-emerald-950/25" : "border-rose-500/50 bg-rose-950/25";
+      return `
+        <div class="p-5 rounded-2xl border-2 ${boxCls} space-y-4 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">KẾT QUẢ CHẤM TỰ ĐỘNG CHUẨN GOETHE A1 · LÚC ${g.gradedAt}</div>
+              <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
+                <span class="text-2xl font-extrabold text-white">${g.total10} / 10 điểm</span>
+                <span class="text-xs font-bold text-slate-300">(Thang điểm Schreiben Teil 2: ${g.total10}/10 · ${g.words} từ)</span>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${badgeCls}">
+              ${g.passed ? "✓ ĐẠT CHUẨN ĐẬU A1 (≥ 60%)" : "✗ CHƯA ĐẠT — CẦN SỬA LỖI BÊN DƯỚI"}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] font-bold text-slate-400">1. Nội dung (Inhalt)</div>
+              <div class="text-lg font-extrabold text-sky-400">${g.contentScore} / 4.0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] font-bold text-slate-400">2. Bố cục & Xưng hô</div>
+              <div class="text-lg font-extrabold text-amber-400">${g.formScore} / 2.0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[11px] font-bold text-slate-400">3. Ngữ pháp & Chính tả</div>
+              <div class="text-lg font-extrabold text-emerald-400">${g.grammarScore} / 4.0</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-200 uppercase">Kiểm tra 3 ý bắt buộc của đề bài:</div>
+            ${g.pointResults.map((pr, idx) => `
+              <div class="p-3 rounded-xl border text-xs sm:text-sm ${pr.ok ? 'bg-emerald-950/40 border-emerald-700/60 text-emerald-200' : 'bg-amber-950/35 border-amber-600/60 text-amber-200'}">
+                <div class="font-bold flex items-start gap-2">
+                  <span>${pr.ok ? '✅' : '⚠️'}</span>
+                  <span>Ý ${idx + 1}: ${pr.label} — <strong>${pr.ok ? 'Đã có trong bài' : 'Chưa rõ / Còn thiếu'}</strong></span>
+                </div>
+                ${!pr.ok && pr.suggest ? `
+                  <div class="mt-1.5 pl-6 flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-slate-300">Gợi ý thêm: <em class="font-semibold text-sky-300">"${pr.suggest}"</em></span>
+                    <button type="button" onclick="insertA1Redemittel('${escJsAttr(p.id)}', '${escJsAttr(pr.suggest)}')" class="px-2 py-0.5 rounded bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-extrabold">+ Chèn câu này</button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-rose-300 uppercase">Phân tích lỗi sai & Cách sửa (${g.errors.length} góp ý):</div>
+            ${g.errors.length === 0 ? `
+              <div class="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-600/60 text-xs sm:text-sm font-bold text-emerald-200">
+                🎉 Không phát hiện lỗi ngữ pháp, chính tả hay xưng hô cơ bản nào! Bạn hãy đối chiếu thêm với Bài mẫu (Musterlösung) để học thêm cách diễn đạt tự nhiên hơn nhé.
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${g.errors.map((err, idx) => `
+                  <div class="p-3.5 rounded-xl bg-slate-900 border border-rose-500/40 text-xs sm:text-sm space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">${idx + 1}. ${err.cat}</span>
+                    </div>
+                    <div class="text-rose-300"><strong>❌ Phát hiện:</strong> ${err.found}</div>
+                    <div class="text-emerald-300"><strong>✅ Cách sửa:</strong> ${err.fix}</div>
+                    <div class="text-slate-300 text-xs"><strong>💡 Lý do:</strong> ${err.explain}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+
+          ${g.improved && g.improved !== (state.writingDrafts[p.id] || "").trim() ? `
+            <div class="p-3.5 rounded-xl bg-slate-900 border border-sky-500/40 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-sky-300">Bản nháp sau khi tự động sửa chính tả & viết hoa danh từ:</span>
+                <button type="button" onclick="applyImprovedA1Writing('${escJsAttr(p.id)}')" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Áp dụng bản sửa này vào khung viết</button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line bg-slate-950 p-3 rounded-lg border border-slate-800">${g.improved}</p>
+            </div>
+          ` : ""}
         </div>
       `;
     }
@@ -1394,6 +1747,39 @@
       renderApp();
       const box = document.getElementById("a1-writing-box");
       if (box) box.focus();
+    }
+
+    function submitAndGradeA1Writing(pId) {
+      const p = A1_WRITING_PROMPTS.find(x => x.id === pId) || A1_WRITING_PROMPTS[0];
+      const text = (state.writingDrafts[pId] || "").trim();
+      if (!text) {
+        showToast("Bạn hãy viết bài tiếng Đức vào ô trên trước khi bấm Nộp bài nhé!", "warn");
+        return;
+      }
+      const grade = analyzeA1Writing(p, text);
+      if (!state.writingGrades) state.writingGrades = {};
+      state.writingGrades[pId] = grade;
+      saveState();
+      renderApp();
+      showToast(`Đã chấm xong: ${grade.total10}/10 điểm (${grade.passed ? 'Đạt chuẩn A1' : 'Cần sửa lỗi'})!`, grade.passed ? "success" : "warn");
+    }
+
+    function clearA1WritingDraftAndGrade(pId) {
+      state.writingDrafts[pId] = "";
+      if (state.writingGrades && state.writingGrades[pId]) delete state.writingGrades[pId];
+      saveState();
+      renderApp();
+    }
+
+    function applyImprovedA1Writing(pId) {
+      const g = state.writingGrades && state.writingGrades[pId];
+      if (!g || !g.improved) return;
+      state.writingDrafts[pId] = g.improved;
+      const p = A1_WRITING_PROMPTS.find(x => x.id === pId) || A1_WRITING_PROMPTS[0];
+      state.writingGrades[pId] = analyzeA1Writing(p, g.improved);
+      saveState();
+      renderApp();
+      showToast("Đã áp dụng bản sửa lỗi và chấm lại tự động!", "success");
     }
 
     function setSprechenPart(p) { stopDE(); state.sprechenPart = p; saveState(); renderApp(); }
