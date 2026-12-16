@@ -2722,6 +2722,10 @@
         chapterFillChecked: {},
         mistakeLog: {},
         reviewSeed: 1,
+        reviewScope: "prev",
+        reviewCount: 15,
+        interleavedFillAnswers: {},
+        interleavedFillChecked: {},
         writingDrafts: {},
         writingChecks: {},
         writingGrades: {},
@@ -2743,6 +2747,12 @@
 
       if (!merged.daySlotProgress || typeof merged.daySlotProgress !== "object") {
         merged.daySlotProgress = {};
+      }
+      if (!merged.interleavedFillAnswers || typeof merged.interleavedFillAnswers !== "object") {
+        merged.interleavedFillAnswers = {};
+      }
+      if (!merged.interleavedFillChecked || typeof merged.interleavedFillChecked !== "object") {
+        merged.interleavedFillChecked = {};
       }
       // Migrate legacy global completedTodaySlots ONLY to the last completed day so a new day (e.g. Ngày 3) never inherits old ticks
       const hasLegacySlots = merged.completedTodaySlots && Object.values(merged.completedTodaySlots).some(Boolean);
@@ -3788,7 +3798,7 @@
                   <div class="p-4 rounded-2xl bg-indigo-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div class="text-xs font-bold text-amber-300">THỰC HÀNH NGAY SAU KHI HỌC LÝ THUYẾT</div>
-                      <div class="text-sm font-extrabold mt-0.5">6 bài tập Ngữ pháp, Từ vựng, Sửa lỗi sai (Fehlerkorrektur) & Tự điền của Kap. ${ch.id}</div>
+                      <div class="text-sm font-extrabold mt-0.5">10 bài tập Ngữ pháp, Từ vựng, Sửa lỗi sai (Fehlerkorrektur) & Tự điền của Kap. ${ch.id}</div>
                     </div>
                     <button type="button" onclick="setChapterSubMode('exercises')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shrink-0 transition">
                       Vào Bài tập & Sửa lỗi →
@@ -3948,13 +3958,38 @@
     }
 
     function buildInterleavedSet(chId) {
-      const prevIds = [];
-      for (let i = 1; i < chId; i++) prevIds.push(i);
-      if (prevIds.length === 0) return { vocabQuiz: [], grammarQuiz: [] };
+      const rawScope = state.reviewScope || "prev";
+      let targetIds = [];
+      let effectiveScope = rawScope;
+
+      if (chId === 1) {
+        targetIds = [1];
+        effectiveScope = "upto";
+      } else if (rawScope === "upto") {
+        for (let i = 1; i <= chId; i++) targetIds.push(i);
+      } else if (rawScope.startsWith("ch-")) {
+        const pickedCh = parseInt(rawScope.slice(3), 10);
+        if (pickedCh >= 1 && pickedCh <= chId) {
+          targetIds = [pickedCh];
+        } else {
+          for (let i = 1; i < chId; i++) targetIds.push(i);
+          effectiveScope = "prev";
+        }
+      } else {
+        for (let i = 1; i < chId; i++) targetIds.push(i);
+        effectiveScope = "prev";
+      }
 
       const seed = state.reviewSeed || 1;
+      const desiredTotal = [8, 15, 24].includes(state.reviewCount) ? state.reviewCount : 15;
+      const quota = desiredTotal === 8
+        ? { vocab: 4, gram: 3, fill: 1 }
+        : desiredTotal === 24
+          ? { vocab: 11, gram: 8, fill: 5 }
+          : { vocab: 7, gram: 5, fill: 3 };
+
       const vocabPool = [];
-      prevIds.forEach(pid => {
+      targetIds.forEach(pid => {
         const c = CHAPTERS.find(x => x.id === pid);
         if (!c) return;
         c.vocab.forEach((v, vIdx) => {
@@ -3962,10 +3997,17 @@
         });
       });
 
+      const allVocabPool = [];
+      CHAPTERS.forEach(c => {
+        c.vocab.forEach(v => allVocabPool.push({ chId: c.id, v }));
+      });
+
       const pickIndices = (len, count, salt) => {
+        if (len <= 0) return [];
         const out = [];
         const used = new Set();
-        for (let k = 0; k < Math.min(len, count); k++) {
+        const lim = Math.min(len, count);
+        for (let k = 0; k < lim; k++) {
           let idx = (seed * 7 + k * 5 + salt * 3) % len;
           while (used.has(idx)) idx = (idx + 1) % len;
           used.add(idx);
@@ -3974,17 +4016,150 @@
         return out;
       };
 
-      const pickedVocab = pickIndices(vocabPool.length, 3, chId).map((idx, pos) => {
-        const item = vocabPool[idx];
+      const rotateOpts = (opts, correctVal, shift) => {
+        const rot = shift % opts.length;
+        const rotated = opts.map((_, i) => opts[(i + rot) % opts.length]);
+        return { options: rotated, correct: rotated.indexOf(correctVal) };
+      };
+
+      const pickDistractors = (sourcePool, filterFn, mapFn, need, salt) => {
+        const candidates = [];
+        const seen = new Set();
+        const combined = [...sourcePool, ...allVocabPool];
+        for (let i = 0; i < combined.length; i++) {
+          const item = combined[(i + seed * 3 + salt) % combined.length];
+          if (!filterFn(item)) continue;
+          const val = mapFn(item);
+          if (!val || seen.has(val)) continue;
+          seen.add(val);
+          candidates.push(val);
+          if (candidates.length >= need) break;
+        }
+        return candidates;
+      };
+
+      // Build varied vocabulary questions (allow 2nd pass with different question mode if quota > vocabPool.length)
+      const vocabSlots = [];
+      const firstPass = pickIndices(vocabPool.length, quota.vocab, chId);
+      firstPass.forEach(idx => vocabSlots.push({ idx, pass: 0 }));
+      if (vocabSlots.length < quota.vocab && vocabPool.length > 0) {
+        const remain = quota.vocab - vocabSlots.length;
+        const secondPass = pickIndices(vocabPool.length, remain, chId + 19);
+        secondPass.forEach(idx => vocabSlots.push({ idx, pass: 1 }));
+      }
+
+      const pickedVocab = vocabSlots.map((slot, pos) => {
+        const item = vocabPool[slot.idx];
         const v = item.v;
-        const qId = `rev-v-${chId}-${seed}-${pos}`;
-        if (v.art === "der" || v.art === "die" || v.art === "das") {
+        const qId = `rev-v-${chId}-${effectiveScope}-${seed}-${pos}`;
+        const isNoun = v.art === "der" || v.art === "die" || v.art === "das";
+        const isVerb = v.art === "verb";
+        const mode = (seed + pos + slot.pass * 2) % 5;
+
+        // Try Context Cloze when mode === 4
+        if (mode === 4 && v.ex) {
+          const escapedWord = v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const re = new RegExp(`\\b${escapedWord}\\b`, "i");
+          if (re.test(v.ex)) {
+            const maskedEx = v.ex.replace(re, "___");
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && (isNoun ? ["der", "die", "das"].includes(x.v.art) : x.v.art === v.art),
+              x => x.v.word,
+              2,
+              pos + 5
+            );
+            const { options, correct } = rotateOpts([v.word, ...distractors], v.word, seed + pos);
+            return {
+              id: qId,
+              fromCh: item.chId,
+              badge: `Ôn từ theo ngữ cảnh · Kap. ${item.chId}`,
+              q: `Điền từ đúng vào câu ví dụ: "${maskedEx}" (nghĩa: ${v.vi})`,
+              options,
+              correct,
+              explanation: `Câu hoàn chỉnh: "${v.ex}" — ${isNoun ? v.art + " " : ""}${v.word} (${v.pl}) = ${v.vi}.`,
+              trap: `Học từ trong câu ví dụ giúp bạn nhớ ngay cách dùng khi thi Đọc và Viết A2.`
+            };
+          }
+        }
+
+        if (isNoun) {
+          // Mode 3: Plural form (only for nouns with real plural)
+          if (mode === 3 && v.pl && v.pl !== "Sg." && v.pl !== "Pl.") {
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && x.v.pl && x.v.pl !== "Sg." && x.v.pl !== "Pl." && x.v.pl !== v.pl,
+              x => x.v.pl,
+              2,
+              pos + 9
+            );
+            if (distractors.length === 2) {
+              const { options, correct } = rotateOpts([v.pl, ...distractors], v.pl, seed + pos);
+              return {
+                id: qId,
+                fromCh: item.chId,
+                badge: `Ôn số nhiều (Plural) · Kap. ${item.chId}`,
+                q: `Dạng số nhiều (Plural) ĐÚNG của "${v.art} ${v.word}" (nghĩa: ${v.vi}) là gì?`,
+                options,
+                correct,
+                explanation: `"${v.art} ${v.word}" -> Số nhiều: ${v.pl}. Ví dụ: ${v.ex}`,
+                trap: `Nhớ luôn dạng số nhiều để chia đúng động từ số nhiều và Dativ Plural (+n).`
+              };
+            }
+          }
+
+          // Mode 1: Vietnamese -> German (with article)
+          if (mode === 1) {
+            const correctLabel = `${v.art} ${v.word}`;
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && ["der", "die", "das"].includes(x.v.art),
+              x => `${x.v.art} ${x.v.word}`,
+              2,
+              pos + 13
+            );
+            const { options, correct } = rotateOpts([correctLabel, ...distractors], correctLabel, seed + pos);
+            return {
+              id: qId,
+              fromCh: item.chId,
+              badge: `Dịch Việt → Đức · Kap. ${item.chId}`,
+              q: `Danh từ tiếng Đức nào có nghĩa là "${v.vi}"?`,
+              options,
+              correct,
+              explanation: `"${v.vi}" = ${v.art} ${v.word} (${v.pl}). Ví dụ: ${v.ex}`,
+              trap: `Luyện phản xạ Việt → Đức giúp bạn viết bài Schreiben & nói Sprechen nhanh hơn hẳn.`
+            };
+          }
+
+          // Mode 2: German -> Vietnamese
+          if (mode === 2) {
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && x.v.vi !== v.vi,
+              x => x.v.vi,
+              2,
+              pos + 17
+            );
+            const { options, correct } = rotateOpts([v.vi, ...distractors], v.vi, seed + pos);
+            return {
+              id: qId,
+              fromCh: item.chId,
+              badge: `Nghĩa từ mới · Kap. ${item.chId}`,
+              q: `Danh từ "${v.art} ${v.word}" (${v.pl}) có nghĩa tiếng Việt là gì?`,
+              options,
+              correct,
+              explanation: `"${v.art} ${v.word}" = ${v.vi}. Ví dụ: ${v.ex}`,
+              trap: `Ghi nhớ luôn giống "${v.art}" đi kèm từ "${v.word}".`
+            };
+          }
+
+          // Default / Mode 0: Article gender der/die/das
           const arts = ["der", "die", "das"];
           const correctArtIdx = arts.indexOf(v.art);
           return {
             id: qId,
             fromCh: item.chId,
-            badge: `Ôn từ mới từ Kap. ${item.chId}`,
+            badge: `Giống danh từ · Kap. ${item.chId}`,
             q: `Chọn giống danh từ ĐÚNG cho "${v.word}" (nghĩa: ${v.vi}):`,
             options: [`der ${v.word}`, `die ${v.word}`, `das ${v.word}`],
             correct: correctArtIdx >= 0 ? correctArtIdx : 0,
@@ -3992,56 +4167,128 @@
             trap: `Học luôn cả cụm "${v.art} ${v.word} / ${v.pl}" để không bị mất điểm chia cách Akkusativ/Dativ.`
           };
         } else {
-          const distractors = vocabPool.filter(x => x.v.word !== v.word && x.v.vi !== v.vi).slice(0, 2).map(x => x.v.vi);
-          const opts = [v.vi, ...distractors];
-          const rot = (seed + pos) % opts.length;
-          const rotated = opts.map((_, i) => opts[(i + rot) % opts.length]);
-          const correctIdx = rotated.indexOf(v.vi);
-          const isVerb = v.art === "verb";
-          return {
-            id: qId,
-            fromCh: item.chId,
-            badge: `${isVerb ? 'Ôn động từ' : 'Ôn từ mới'} từ Kap. ${item.chId}`,
-            q: `${isVerb ? 'Động từ' : 'Từ'} "${v.word}" (${v.pl}) có nghĩa là gì?`,
-            options: rotated,
-            correct: correctIdx,
-            explanation: `"${v.word}" = ${v.vi}. ${isVerb ? `Dạng Perfekt: ${v.pl}. ` : ''}Ví dụ: ${v.ex}`,
-            trap: isVerb ? `Chú ý luôn dạng Perfekt (${v.pl}) để dùng đúng trợ động từ haben/sein.` : `Học luôn câu ví dụ để nhớ cách dùng tự nhiên của từ "${v.word}".`
-          };
+          // Verb or Adjective: alternate German -> Vietnamese & Vietnamese -> German
+          if (mode % 2 === 1) {
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && x.v.art === v.art,
+              x => x.v.word,
+              2,
+              pos + 21
+            );
+            const { options, correct } = rotateOpts([v.word, ...distractors], v.word, seed + pos);
+            return {
+              id: qId,
+              fromCh: item.chId,
+              badge: `Dịch Việt → Đức · Kap. ${item.chId}`,
+              q: `${isVerb ? 'Động từ' : 'Từ'} tiếng Đức nào có nghĩa là "${v.vi}"?`,
+              options,
+              correct,
+              explanation: `"${v.word}" (${v.pl}) = ${v.vi}. Ví dụ: ${v.ex}`,
+              trap: isVerb ? `Nhớ kèm dạng Perfekt: ${v.pl}.` : `Ghi nhớ câu ví dụ: ${v.ex}`
+            };
+          } else {
+            const distractors = pickDistractors(
+              vocabPool,
+              x => x.v.word !== v.word && x.v.vi !== v.vi,
+              x => x.v.vi,
+              2,
+              pos + 23
+            );
+            const { options, correct } = rotateOpts([v.vi, ...distractors], v.vi, seed + pos);
+            return {
+              id: qId,
+              fromCh: item.chId,
+              badge: `${isVerb ? 'Ôn động từ' : 'Ôn từ mới'} · Kap. ${item.chId}`,
+              q: `${isVerb ? 'Động từ' : 'Từ'} "${v.word}" (${v.pl}) có nghĩa là gì?`,
+              options,
+              correct,
+              explanation: `"${v.word}" = ${v.vi}. ${isVerb ? `Dạng Perfekt: ${v.pl}. ` : ''}Ví dụ: ${v.ex}`,
+              trap: isVerb ? `Chú ý luôn dạng Perfekt (${v.pl}) để dùng đúng trợ động từ haben/sein.` : `Học luôn câu ví dụ để nhớ cách dùng tự nhiên của từ "${v.word}".`
+            };
+          }
         }
       });
 
       const gramPool = [];
-      prevIds.forEach(pid => {
+      const fillPool = [];
+      targetIds.forEach(pid => {
         const p = CHAPTER_EXERCISES[pid];
         if (!p) return;
         p.mcq.forEach(q => gramPool.push({ ...q, fromCh: pid, isErrorFix: false }));
         p.errorFix.forEach(q => gramPool.push({ ...q, fromCh: pid, isErrorFix: true }));
+        p.fill.forEach(f => fillPool.push({ ...f, fromCh: pid }));
       });
-      const pickedGram = pickIndices(gramPool.length, 3, chId + 11).map((idx, pos) => {
+
+      const pickedGram = pickIndices(gramPool.length, quota.gram, chId + 11).map((idx, pos) => {
         const g = gramPool[idx];
         return {
           ...g,
-          revId: `rev-g-${chId}-${seed}-${pos}`,
+          revId: `rev-g-${chId}-${effectiveScope}-${seed}-${pos}`,
           badge: `Ôn lại từ Kap. ${g.fromCh} · ${g.type}`
         };
       });
 
-      return { vocabQuiz: pickedVocab, grammarQuiz: pickedGram };
+      const pickedFill = pickIndices(fillPool.length, quota.fill, chId + 29).map((idx, pos) => {
+        const f = fillPool[idx];
+        return {
+          ...f,
+          revFillId: `rev-f-${chId}-${effectiveScope}-${seed}-${pos}`,
+          badge: `Tự điền Kap. ${f.fromCh} · ${f.type}`
+        };
+      });
+
+      return {
+        targetIds,
+        effectiveScope,
+        desiredTotal,
+        vocabQuiz: pickedVocab,
+        grammarQuiz: pickedGram,
+        fillQuiz: pickedFill,
+        totalPoolInfo: {
+          vocabCount: vocabPool.length,
+          gramCount: gramPool.length,
+          fillCount: fillPool.length
+        }
+      };
     }
 
     function renderInterleavedAndMistakes(ch) {
-      const { vocabQuiz, grammarQuiz } = buildInterleavedSet(ch.id);
+      const set = buildInterleavedSet(ch.id);
+      const { vocabQuiz, grammarQuiz, fillQuiz, targetIds, effectiveScope, desiredTotal, totalPoolInfo } = set;
       const mistakes = Object.values(state.mistakeLog || {});
+
+      // Live scoreboard for current interleaved session
+      let doneNow = 0, correctNow = 0;
+      const totalNow = vocabQuiz.length + grammarQuiz.length + fillQuiz.length;
+      vocabQuiz.forEach(q => {
+        const a = state.chapterExAnswers[q.id];
+        if (a !== undefined) { doneNow++; if (a === q.correct) correctNow++; }
+      });
+      grammarQuiz.forEach(q => {
+        const a = state.chapterExAnswers[q.revId];
+        if (a !== undefined) { doneNow++; if (a === q.correct) correctNow++; }
+      });
+      fillQuiz.forEach(f => {
+        if (state.interleavedFillChecked && state.interleavedFillChecked[f.revFillId]) {
+          doneNow++;
+          const val = ((state.interleavedFillAnswers && state.interleavedFillAnswers[f.revFillId]) || "").trim().toLowerCase();
+          if (f.answers.some(ans => ans.toLowerCase() === val)) correctNow++;
+        }
+      });
+
+      const scopeLabel = targetIds.length === 1
+        ? `Kap. ${targetIds[0]}`
+        : `Kap. ${targetIds[0]} → Kap. ${targetIds[targetIds.length - 1]}`;
 
       const renderRevCard = (q, idx, keyId, isErrorFix) => {
         const userAns = state.chapterExAnswers[keyId];
         const isAnswered = userAns !== undefined;
         const isCorrect = userAns === q.correct;
         return `
-          <div class="p-4 rounded-2xl border border-amber-200/80 bg-amber-50/30 space-y-3">
+          <div class="p-4 rounded-2xl border ${isErrorFix ? 'border-rose-200/80 bg-rose-50/25' : 'border-amber-200/80 bg-amber-50/30'} space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">${q.badge}</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isErrorFix ? 'bg-rose-100 text-rose-900' : 'bg-amber-200 text-amber-950'}">${q.badge}</span>
               <span class="text-[11px] text-slate-400 font-semibold">Câu ôn ${idx + 1}</span>
             </div>
             ${isErrorFix ? `
@@ -4073,47 +4320,128 @@
               <div class="p-3 rounded-xl border text-xs sm:text-sm space-y-1 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
                 <div class="font-extrabold">${isCorrect ? "✓ Bạn vẫn nhớ rất chắc bài cũ!" : "✗ Quên kiến thức cũ — Đã lưu vào Sổ lỗi sai bên dưới!"}</div>
                 <p><strong>Giải thích:</strong> ${q.explanation}</p>
+                ${q.trap ? `<p class="text-[11px] opacity-90"><strong>Mẹo nhớ:</strong> ${q.trap}</p>` : ""}
               </div>
             ` : ""}
           </div>
         `;
       };
 
+      const renderRevFillCard = (f, idx) => {
+        const val = (state.interleavedFillAnswers && state.interleavedFillAnswers[f.revFillId]) || "";
+        const checked = !!(state.interleavedFillChecked && state.interleavedFillChecked[f.revFillId]);
+        const isCorrect = checked && f.answers.some(ans => ans.toLowerCase() === val.trim().toLowerCase());
+        return `
+          <div class="p-4 rounded-2xl bg-blue-50/40 border border-blue-200/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">${f.badge}</span>
+              <span class="text-[11px] text-slate-400 font-semibold">Tự điền ${idx + 1}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${f.prompt}</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="rev-fill-input-${f.revFillId}" value="${val.replace(/"/g, '&quot;')}"
+                oninput="updateInterleavedFill('${escJsAttr(f.revFillId)}', this.value)"
+                onkeydown="if(event.key==='Enter'){checkInterleavedFill('${escJsAttr(f.revFillId)}');}"
+                placeholder="Gõ đáp án tiếng Đức vào đây..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <button type="button" onclick="checkInterleavedFill('${escJsAttr(f.revFillId)}')"
+                class="px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shrink-0 transition">
+                Kiểm tra & Sửa lỗi
+              </button>
+            </div>
+            ${checked ? `
+              <div class="p-3.5 rounded-xl border text-xs sm:text-sm space-y-1.5 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+                <div class="font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4"></i>
+                  ${isCorrect ? `Chuẩn xác! Đáp án: "${f.displayAnswer}"` : `Chưa đúng! Bạn gõ "${val || '(trống)'}" → Đáp án chuẩn: "${f.displayAnswer}" (Đã lưu Sổ lỗi sai)`}
+                </div>
+                <p><strong>Giải thích:</strong> ${f.explanation}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      };
+
+      const prevChapterOptions = [];
+      for (let i = 1; i <= ch.id; i++) prevChapterOptions.push(i);
+
       return `
         <div class="pt-5 space-y-6">
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 text-white flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-amber-100">ÔN TẬP XEN KẼ (SPACED REPETITION) · TRƯỚC KHI HỌC KAP. ${ch.id}</div>
-              <div class="text-base font-extrabold mt-0.5">
-                ${ch.id === 1 ? "Kapitel 1 là chương đầu tiên — Từ Kapitel 2 trở đi sẽ tự động trộn bài kiểm tra các chương trước!" : `Kiểm tra đan xen Từ mới & Ngữ pháp đã học từ Kap. 1 → Kap. ${ch.id - 1}`}
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 text-white space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-amber-100">ÔN TẬP XEN KẼ ĐA DẠNG (SPACED REPETITION) · KAPITEL ${ch.id}</div>
+                <div class="text-base sm:text-lg font-extrabold mt-0.5">
+                  Đang ôn Từ mới & Ngữ pháp phạm vi: ${scopeLabel}
+                </div>
+                <div class="text-xs text-amber-100 mt-0.5">
+                  Kho câu hỏi phạm vi này: ${totalPoolInfo.vocabCount} từ vựng (5 dạng hỏi) · ${totalPoolInfo.gramCount} trắc nghiệm/sửa lỗi · ${totalPoolInfo.fillCount} câu tự điền
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="px-3 py-1.5 rounded-xl bg-black/20 text-xs font-extrabold">
+                  Kết quả: ${correctNow}/${totalNow} đúng (${doneNow}/${totalNow})
+                </span>
+                <button type="button" onclick="resetCurrentInterleavedSet()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
+                  ↺ Làm lại
+                </button>
+                <button type="button" onclick="shuffleInterleavedSet()" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 hover:bg-amber-50 font-extrabold text-xs transition shadow-xs">
+                  ↻ Tạo bộ đề mới
+                </button>
               </div>
             </div>
-            ${ch.id > 1 ? `
-              <button type="button" onclick="shuffleInterleavedSet()" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 hover:bg-amber-50 font-extrabold text-xs shrink-0 transition shadow-xs">
-                ↻ Đổi bộ câu hỏi ôn tập mới
-              </button>
-            ` : `
-              <button type="button" onclick="selectChapter(2); setChapterSubMode('interleaved');" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 hover:bg-amber-50 font-extrabold text-xs shrink-0 transition">
-                Xem thử ôn xen kẽ ở Kap. 2 →
-              </button>
-            `}
+
+            <!-- Scope & Count Filter Bar -->
+            <div class="pt-2.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-amber-100 mr-1">Phạm vi ôn:</span>
+                ${ch.id > 1 ? `
+                  <button type="button" onclick="setReviewScope('prev')" class="px-2.5 py-1 rounded-lg font-bold transition ${effectiveScope === 'prev' ? 'bg-white text-amber-900' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                    Các chương trước (Kap. 1–${ch.id - 1})
+                  </button>
+                  <button type="button" onclick="setReviewScope('upto')" class="px-2.5 py-1 rounded-lg font-bold transition ${effectiveScope === 'upto' ? 'bg-white text-amber-900' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                    Gộp cả Kap. ${ch.id} (Kap. 1–${ch.id})
+                  </button>
+                  <select onchange="if(this.value){setReviewScope(this.value);}" aria-label="Chọn ôn 1 chương cụ thể"
+                    class="px-2.5 py-1 rounded-lg font-bold bg-white/15 text-white border border-white/30 outline-none cursor-pointer">
+                    <option value="" class="text-slate-900">${effectiveScope.startsWith('ch-') ? 'Đang lọc: Kap. ' + effectiveScope.slice(3) : 'Chọn riêng 1 chương...'}</option>
+                    ${prevChapterOptions.map(n => `<option value="ch-${n}" ${effectiveScope === 'ch-' + n ? 'selected' : ''} class="text-slate-900">Chỉ ôn Kap. ${n}</option>`).join("")}
+                  </select>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-amber-900 font-bold">Ôn tập Kap. 1 (Chuyển sang Kap. 2+ để trộn nhiều chương)</span>
+                `}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-amber-100">Số câu:</span>
+                ${[8, 15, 24].map(cnt => `
+                  <button type="button" onclick="setReviewCount(${cnt})" class="px-2.5 py-1 rounded-lg font-extrabold transition ${desiredTotal === cnt ? 'bg-slate-950 text-amber-300' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                    ${cnt} câu
+                  </button>
+                `).join("")}
+              </div>
+            </div>
           </div>
 
-          ${ch.id > 1 ? `
-            <div class="space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                <i data-lucide="languages" class="w-4 h-4 text-amber-600"></i> 1. Kiểm tra nhanh Từ mới & Giống danh từ các chương trước
-              </h3>
-              ${vocabQuiz.map((q, i) => renderRevCard(q, i, q.id, false)).join("")}
-            </div>
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="languages" class="w-4 h-4 text-amber-600"></i> 1. Ôn Từ mới đa chiều — Giống, Số nhiều, Nghĩa Đức ↔ Việt & Ngữ cảnh (${vocabQuiz.length} câu · ${scopeLabel})
+            </h3>
+            ${vocabQuiz.map((q, i) => renderRevCard(q, i, q.id, false)).join("")}
+          </div>
 
-            <div class="space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                <i data-lucide="repeat" class="w-4 h-4 text-indigo-700"></i> 2. Kiểm tra xen kẽ Ngữ pháp & Sửa lỗi bài cũ (Kap. 1 – Kap. ${ch.id - 1})
-              </h3>
-              ${grammarQuiz.map((q, i) => renderRevCard(q, i, q.revId, q.isErrorFix)).join("")}
-            </div>
-          ` : ""}
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4 text-indigo-700"></i> 2. Ôn Ngữ pháp & Sửa lỗi sai bài cũ (${grammarQuiz.length} câu · ${scopeLabel})
+            </h3>
+            ${grammarQuiz.map((q, i) => renderRevCard(q, i, q.revId, q.isErrorFix)).join("")}
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-blue-900 flex items-center gap-2">
+              <i data-lucide="edit-3" class="w-4 h-4 text-blue-700"></i> 3. Tự điền Từ mới & Ngữ pháp bài cũ — Lückentext (${fillQuiz.length} câu · ${scopeLabel})
+            </h3>
+            ${fillQuiz.map((f, i) => renderRevFillCard(f, i)).join("")}
+          </div>
 
           <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4121,7 +4449,7 @@
                 <h3 class="text-sm font-extrabold text-rose-950 flex items-center gap-2">
                   <i data-lucide="book-x" class="w-4 h-4 text-rose-600"></i> Sổ lỗi sai tự động của bạn (Fehlerheft · ${mistakes.length} câu cần ôn lại)
                 </h3>
-                <p class="text-xs text-rose-800 mt-0.5">Mọi câu làm sai trong phần Bài tập, Ôn xen kẽ & Bài Viết đều có thể gom về đây để cuối ngày (16:30–17:00) sửa dứt điểm.</p>
+                <p class="text-xs text-rose-800 mt-0.5">Mọi câu làm sai trong phần Bài tập, Ôn xen kẽ & Bài Viết đều tự gom về đây để cuối ngày (16:30–17:00) sửa dứt điểm.</p>
               </div>
               ${mistakes.length > 0 ? `<button type="button" onclick="clearAllMistakes()" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 text-xs font-bold hover:bg-rose-100">Xóa sạch sổ lỗi</button>` : ''}
             </div>
@@ -4136,7 +4464,7 @@
                   <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-rose-100 text-rose-800">${typeof m.chId === 'number' ? 'Kapitel ' + m.chId : m.chId}</span>
-                      <button type="button" onclick="resolveMistake('${m.id}')" class="text-xs font-bold text-emerald-700 hover:underline">✓ Đã nhớ — Xóa khỏi sổ lỗi</button>
+                      <button type="button" onclick="resolveMistake('${escJsAttr(m.id)}')" class="text-xs font-bold text-emerald-700 hover:underline">✓ Đã nhớ — Xóa khỏi sổ lỗi</button>
                     </div>
                     <div class="text-xs sm:text-sm font-bold text-slate-900">${m.prompt}</div>
                     <div class="text-xs text-emerald-800 font-bold">✅ Đáp án đúng: ${m.correctText}</div>
@@ -5361,6 +5689,66 @@
       saveState();
       renderApp();
       showToast("Đã trộn bộ câu hỏi ôn tập xen kẽ mới!");
+    }
+
+    function setReviewScope(scope) {
+      state.reviewScope = scope;
+      saveState();
+      renderApp();
+    }
+
+    function setReviewCount(count) {
+      state.reviewCount = count;
+      saveState();
+      renderApp();
+      showToast(`Đã đổi số lượng câu ôn tập sang ${count} câu!`);
+    }
+
+    function resetCurrentInterleavedSet() {
+      const set = buildInterleavedSet(state.selectedChapter);
+      set.vocabQuiz.forEach(q => { delete state.chapterExAnswers[q.id]; });
+      set.grammarQuiz.forEach(q => { delete state.chapterExAnswers[q.revId]; });
+      set.fillQuiz.forEach(f => {
+        if (state.interleavedFillAnswers) delete state.interleavedFillAnswers[f.revFillId];
+        if (state.interleavedFillChecked) delete state.interleavedFillChecked[f.revFillId];
+      });
+      saveState();
+      renderApp();
+      showToast("Đã làm mới toàn bộ câu trong lượt ôn hiện tại!");
+    }
+
+    function updateInterleavedFill(revFillId, val) {
+      if (!state.interleavedFillAnswers) state.interleavedFillAnswers = {};
+      state.interleavedFillAnswers[revFillId] = val;
+      saveState();
+    }
+
+    function checkInterleavedFill(revFillId) {
+      const inp = document.getElementById(`rev-fill-input-${revFillId}`);
+      if (!state.interleavedFillAnswers) state.interleavedFillAnswers = {};
+      if (!state.interleavedFillChecked) state.interleavedFillChecked = {};
+      if (inp) state.interleavedFillAnswers[revFillId] = inp.value;
+      state.interleavedFillChecked[revFillId] = true;
+
+      const set = buildInterleavedSet(state.selectedChapter);
+      const found = set.fillQuiz.find(x => x.revFillId === revFillId);
+      if (found) {
+        const val = (state.interleavedFillAnswers[revFillId] || "").trim().toLowerCase();
+        const ok = found.answers.some(ans => ans.toLowerCase() === val);
+        if (!ok) {
+          state.mistakeLog[revFillId] = {
+            id: revFillId,
+            chId: found.fromCh,
+            prompt: found.prompt,
+            correctText: found.displayAnswer,
+            explanation: found.explanation
+          };
+        } else if (state.mistakeLog[revFillId]) {
+          delete state.mistakeLog[revFillId];
+        }
+      }
+      saveState();
+      renderApp();
     }
 
     function resolveMistake(id) {
