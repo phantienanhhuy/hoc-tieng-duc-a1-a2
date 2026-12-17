@@ -1614,11 +1614,11 @@
                     <div class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-amber-500/40 space-y-2">
                       <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-300 leading-relaxed">
                         <li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold underline">aistudio.google.com/apikey</a> → đăng nhập tài khoản Google → bấm nút <strong>Create API key</strong> (miễn phí).</li>
-                        <li>Copy đoạn mã bắt đầu bằng <code>AIza...</code> rồi dán vào ô bên dưới và bấm <strong>Lưu Key</strong> (chỉ lưu trên trình duyệt máy bạn).</li>
+                        <li>Bấm nút <strong>Copy key</strong> (mã bắt đầu bằng <code>AQ...</code> hoặc <code>AIza...</code>) rồi dán vào ô bên dưới — web sẽ tự lưu (chỉ lưu trên trình duyệt máy bạn).</li>
                         <li>Từ nay chụp ảnh vở viết tay tải lên là AI đọc chuẩn ~99% và giữ nguyên lỗi sai để chấm chi tiết từng câu!</li>
                       </ol>
                       <div class="flex flex-wrap gap-2 pt-1">
-                        <input id="a1-gemini-key-input" type="password" oninput="onGeminiKeyInput(this.value)" value="${hasKey ? escHtmlText(getGeminiOcrKey()) : ''}" placeholder="Dán Gemini API Key (AIza...) vào đây"
+                        <input id="a1-gemini-key-input" type="password" oninput="onGeminiKeyInput(this.value)" value="${hasKey ? escHtmlText(getGeminiOcrKey()) : ''}" placeholder="Dán Gemini API Key (AQ... hoặc AIza...) vào đây"
                           class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-violet-400" />
                         <button type="button" onclick="saveGeminiOcrKey('a1-gemini-key-input')" class="px-3.5 py-1.5 rounded-lg bg-violet-500 hover:bg-violet-400 text-white font-extrabold text-xs">Lưu Key</button><button type="button" onclick="testGeminiOcrKey('a1-gemini-key-input')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">🧪 Kiểm tra Key</button>
                         ${hasKey ? `<button type="button" onclick="clearGeminiOcrKey()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs">Xóa Key</button>` : ''}
@@ -1671,34 +1671,90 @@
     const writingPhotos = {};
     let tesseractLoadPromise = null;
 
-    function getGeminiOcrKey() {
-      let saved = "";
-      try { saved = (localStorage.getItem(GEMINI_OCR_KEY_STORAGE) || "").trim(); } catch (e) {}
-      if (!saved) {
-        const inp = document.getElementById("a2-gemini-key-input") || document.getElementById("a1-gemini-key-input");
-        const typed = inp ? inp.value.trim() : "";
-        if (typed.length >= 20) {
-          saved = typed;
-          try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, saved); } catch (e) {}
+    let cachedGeminiKey = "";
+    let cachedGeminiModels = [];
+
+    function cleanGeminiKey(val) {
+      return (val || "").replace(/\s+/g, "").replace(/^["']|["']$/g, "");
+    }
+
+    function rankGeminiModel(id) {
+      const s = (id || "").toLowerCase();
+      if (/embed|tts|imagen|veo|audio|live|aqa|learnlm|gemma|robotics|computer-use|image-generation|deep-research/.test(s)) return -1;
+      if (!s.startsWith("gemini-")) return -1;
+      let score = 0;
+      if (s === "gemini-flash-latest") score += 900;
+      if (s.includes("flash") && !s.includes("lite")) score += 500;
+      else if (s.includes("flash-lite")) score += 450;
+      else if (s.includes("pro")) score += 250;
+      else score += 100;
+      const m = s.match(/gemini-(\d+)(?:\.(\d+))?/);
+      if (m) score += (parseInt(m[1], 10) * 50) + (parseInt(m[2] || "0", 10) * 5);
+      if (!/preview|exp/.test(s)) score += 15;
+      return score;
+    }
+
+    async function discoverGeminiVisionModels(apiKey) {
+      const cleanKey = cleanGeminiKey(apiKey);
+      if (cachedGeminiKey === cleanKey && cachedGeminiModels.length) return cachedGeminiModels;
+      const fallback = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+        method: "GET",
+        headers: { "x-goog-api-key": cleanKey }
+      });
+      if (!resp.ok) {
+        let detail = "";
+        try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
+        if (resp.status === 401) {
+          throw new Error(`Key chưa được xác thực (401)${detail ? ": " + detail : ""}. Nếu Key AQ. vừa mới tạo, hãy đợi ~60 giây để Google kích hoạt rồi bấm thử lại nhé!`);
         }
+        if (resp.status === 400 || resp.status === 403) {
+          throw new Error(`Key không hợp lệ hoặc bị từ chối (${resp.status})${detail ? ": " + detail : ""}. Hãy bấm Copy key lại từ aistudio.google.com/apikey.`);
+        }
+        return fallback;
       }
-      return saved;
+      const data = await resp.json();
+      const discovered = (data && Array.isArray(data.models) ? data.models : [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+        .map(m => (m.name || "").replace(/^models\//, ""))
+        .map(id => ({ id, score: rankGeminiModel(id) }))
+        .filter(item => item.score >= 0)
+        .sort((a, b) => b.score - a.score)
+        .map(item => item.id);
+      const merged = [...new Set([...discovered.slice(0, 6), ...fallback])];
+      cachedGeminiKey = cleanKey;
+      cachedGeminiModels = merged;
+      return merged;
+    }
+
+    function getGeminiOcrKey() {
+      try { return cleanGeminiKey(localStorage.getItem(GEMINI_OCR_KEY_STORAGE) || ""); } catch (e) { return ""; }
     }
 
     function onGeminiKeyInput(val) {
-      const cleaned = (val || "").trim();
-      if (cleaned.startsWith("AIza") && cleaned.length >= 30) {
+      const cleaned = cleanGeminiKey(val);
+      let prev = "";
+      try { prev = cleanGeminiKey(localStorage.getItem(GEMINI_OCR_KEY_STORAGE) || ""); } catch (e) {}
+      const looksValid = (cleaned.startsWith("AQ.") && cleaned.length >= 25) || (cleaned.startsWith("AIza") && cleaned.length >= 30);
+      if (looksValid && cleaned !== prev) {
+        cachedGeminiKey = "";
+        cachedGeminiModels = [];
         try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, cleaned); } catch (e) {}
+        Object.values(writingPhotos).forEach(ph => { if (ph) ph.ocrWarning = ""; });
+        renderApp();
+        showToast("✓ Đã nhận diện & tự lưu Gemini API Key! Bây giờ bấm '✨ AI Đọc chữ viết tay & Chấm ngay' nhé.", "success");
       }
     }
 
     function saveGeminiOcrKey(inputId) {
       const inp = document.getElementById(inputId);
-      const val = inp ? inp.value.trim() : "";
+      const val = cleanGeminiKey(inp ? inp.value : "");
       if (!val) {
         showToast("Hãy dán Gemini API Key trước khi bấm Lưu Key nhé!", "warn");
         return;
       }
+      cachedGeminiKey = "";
+      cachedGeminiModels = [];
       try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, val); } catch (e) {}
       Object.values(writingPhotos).forEach(ph => { if (ph) ph.ocrWarning = ""; });
       renderApp();
@@ -1707,31 +1763,31 @@
 
     async function testGeminiOcrKey(inputId) {
       const inp = document.getElementById(inputId);
-      const val = (inp ? inp.value.trim() : "") || getGeminiOcrKey();
+      const val = cleanGeminiKey(inp ? inp.value : "") || getGeminiOcrKey();
       if (!val) {
         showToast("Hãy dán Gemini API Key vào ô trước khi kiểm tra!", "warn");
         return;
       }
+      cachedGeminiKey = "";
+      cachedGeminiModels = [];
       try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, val); } catch (e) {}
       showToast("Đang kiểm tra Gemini API Key...", "info");
       try {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}`);
-        if (!resp.ok) {
-          let detail = "";
-          try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
-          showToast(`❌ Key chưa hợp lệ (${resp.status})${detail ? ": " + detail : ""}`, "warn");
-          return;
-        }
+        const models = await discoverGeminiVisionModels(val);
         Object.values(writingPhotos).forEach(ph => { if (ph) ph.ocrWarning = ""; });
         renderApp();
-        showToast("✓ Key hợp lệ 100%! Bạn có thể bấm '✨ AI Đọc chữ viết tay & Chấm ngay'.", "success");
+        showToast(`✓ Key hợp lệ 100%! Đã sẵn sàng AI (${models[0]}). Bấm '✨ AI Đọc chữ viết tay & Chấm ngay' nhé.`, "success");
       } catch (e) {
-        showToast("Không kết nối được tới máy chủ Google AI (kiểm tra mạng).", "warn");
+        showToast(`❌ ${e.message || "Không kết nối được tới máy chủ Google AI (kiểm tra mạng)."}`, "warn");
       }
     }
 
     function clearGeminiOcrKey() {
+      cachedGeminiKey = "";
+      cachedGeminiModels = [];
       try { localStorage.removeItem(GEMINI_OCR_KEY_STORAGE); } catch (e) {}
+      const inp = document.getElementById("a2-gemini-key-input") || document.getElementById("a1-gemini-key-input");
+      if (inp) inp.value = "";
       renderApp();
       showToast("Đã xóa Gemini API Key — quay về chế độ OCR cơ bản.");
     }
@@ -1866,40 +1922,56 @@
     }
 
     async function transcribeWithGeminiVision(dataUrl, apiKey) {
+      const cleanKey = cleanGeminiKey(apiKey);
       const base64 = dataUrl.split(",")[1] || "";
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-1.5-flash"];
+      const mimeMatch = /^data:(image\/[a-zA-Z0-9.+-]+);base64,/.exec(dataUrl || "");
+      const mimeType = mimeMatch ? mimeMatch[1] : "image/jpeg";
+      const models = await discoverGeminiVisionModels(cleanKey);
       const body = {
         contents: [{
           parts: [
             {
               text: "Transcribe the handwritten or printed German text in this photo EXACTLY as written, line by line. Ignore notebook lines, margins, and backgrounds. CRITICAL: Preserve ALL student spelling mistakes, missing umlauts (like Konnen, zuruck, fur, laid), wrong capitalization, and wrong punctuation verbatim. Do NOT fix or improve the German. Return ONLY the raw transcribed German text without markdown fences or explanations."
             },
-            { inline_data: { mime_type: "image/jpeg", data: base64 } }
+            { inline_data: { mime_type: mimeType, data: base64 } }
           ]
         }]
       };
       let lastErr = "Không kết nối được AI Vision";
       for (const model of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const resp = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": cleanKey
+          },
           body: JSON.stringify(body)
         });
         if (!resp.ok) {
           let detail = "";
           try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
           lastErr = `Model ${model} lỗi (${resp.status})${detail ? ": " + detail : ""}`;
-          if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
-            if (/API_KEY_INVALID|API key not valid|invalid/i.test(detail)) throw new Error("API Key không hợp lệ — hãy copy lại từ aistudio.google.com/apikey.");
+          if (resp.status === 401) {
+            throw new Error(`Key chưa được xác thực (401)${detail ? ": " + detail : ""}. Nếu Key AQ. vừa tạo, hãy đợi ~60 giây rồi bấm thử lại.`);
+          }
+          if ((resp.status === 400 || resp.status === 403) && /API_KEY_INVALID|API key not valid/i.test(detail)) {
+            throw new Error("API Key không hợp lệ — hãy bấm Copy key lại từ aistudio.google.com/apikey.");
           }
           continue;
         }
         const json = await resp.json();
-        const txt = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
-          ? json.candidates[0].content.parts.map(pt => pt.text || "").join("").trim()
-          : "";
-        if (txt) return txt;
+        const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
+          ? json.candidates[0].content.parts
+          : [];
+        const rawTxt = parts.filter(pt => !pt.thought && pt.text).map(pt => pt.text).join("").trim();
+        const txt = rawTxt.replace(/^```[a-zA-Z]*\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
+        if (txt) {
+          if (cachedGeminiModels[0] !== model) {
+            cachedGeminiModels = [model, ...cachedGeminiModels.filter(m => m !== model)];
+          }
+          return txt;
+        }
         lastErr = "AI không tìm thấy chữ tiếng Đức rõ trong ảnh.";
       }
       throw new Error(lastErr);
@@ -1927,7 +1999,15 @@
         let extractedText = "";
         let usedAi = false;
         let ocrConfidence = 100;
-        const geminiKey = getGeminiOcrKey();
+        let geminiKey = getGeminiOcrKey();
+        if (!geminiKey) {
+          const keyInp = document.getElementById("a2-gemini-key-input") || document.getElementById("a1-gemini-key-input");
+          const typedKey = cleanGeminiKey(keyInp ? keyInp.value : "");
+          if (typedKey.length >= 20) {
+            geminiKey = typedKey;
+            try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, geminiKey); } catch (e) {}
+          }
+        }
 
         if (geminiKey) {
           try {
