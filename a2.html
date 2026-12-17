@@ -6148,7 +6148,7 @@
                       <div class="flex flex-wrap gap-2 pt-1">
                         <input id="a2-gemini-key-input" type="password" oninput="onGeminiKeyInput(this.value)" value="${hasKey ? escHtmlText(getGeminiOcrKey()) : ''}" placeholder="Dán Gemini API Key (AQ... hoặc AIza...) vào đây"
                           class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none focus:border-violet-500" />
-                        <button type="button" onclick="saveGeminiOcrKey('a2-gemini-key-input')" class="px-3.5 py-1.5 rounded-lg bg-violet-700 hover:bg-violet-800 text-white font-bold text-xs">Lưu Key</button><button type="button" onclick="testGeminiOcrKey('a2-gemini-key-input')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">🧪 Kiểm tra Key</button>
+                        <button type="button" onclick="toggleGeminiKeyVis('a2-gemini-key-input')" title="Hiện/Ẩn mã Key" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">👁</button><button type="button" onclick="saveGeminiOcrKey('a2-gemini-key-input')" class="px-3.5 py-1.5 rounded-lg bg-violet-700 hover:bg-violet-800 text-white font-bold text-xs">Lưu Key</button><button type="button" onclick="testGeminiOcrKey('a2-gemini-key-input')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">🧪 Kiểm tra Key</button>
                         ${hasKey ? `<button type="button" onclick="clearGeminiOcrKey()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">Xóa Key</button>` : ''}
                       </div>
                     </div>
@@ -6214,27 +6214,41 @@
       return (val || "").replace(/\s+/g, "").replace(/^["']|["']$/g, "");
     }
 
+    function toggleGeminiKeyVis(inputId) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    }
+
     function rankGeminiModel(id) {
       const s = (id || "").toLowerCase();
-      if (/embed|tts|imagen|veo|audio|live|aqa|learnlm|gemma|robotics|computer-use|image-generation|deep-research/.test(s)) return -1;
+      if (/embed|tts|imagen|veo|audio|live|aqa|learnlm|gemma|robotics|computer-use|image|deep-research|transcribe|lyria|antigravity|customtools|omni|banana/.test(s)) return -1;
       if (!s.startsWith("gemini-")) return -1;
+      const preferred = {
+        "gemini-3-flash-preview": 1500,
+        "gemini-flash-lite-latest": 1450,
+        "gemini-3.5-flash-lite": 1400,
+        "gemini-3.1-flash-lite": 1350,
+        "gemini-3.1-flash-lite-preview": 1320,
+        "gemini-flash-latest": 1200,
+        "gemini-2.5-flash-lite": 1150,
+        "gemini-2.5-flash": 1100
+      };
+      if (preferred[s]) return preferred[s];
       let score = 0;
-      if (s === "gemini-flash-latest") score += 900;
-      if (s.includes("flash") && !s.includes("lite")) score += 500;
-      else if (s.includes("flash-lite")) score += 450;
-      else if (s.includes("pro")) score += 250;
+      if (s.includes("flash-lite")) score += 800;
+      else if (s.includes("flash")) score += 600;
+      else if (s.includes("pro")) score += 300;
       else score += 100;
       const m = s.match(/gemini-(\d+)(?:\.(\d+))?/);
-      if (m) score += (parseInt(m[1], 10) * 50) + (parseInt(m[2] || "0", 10) * 5);
-      if (!/preview|exp/.test(s)) score += 15;
+      if (m) score += (parseInt(m[1], 10) * 30) + (parseInt(m[2] || "0", 10) * 3);
       return score;
     }
 
     async function discoverGeminiVisionModels(apiKey) {
       const cleanKey = cleanGeminiKey(apiKey);
       if (cachedGeminiKey === cleanKey && cachedGeminiModels.length) return cachedGeminiModels;
-      const fallback = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+      const fallback = ["gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100", {
         method: "GET",
         headers: { "x-goog-api-key": cleanKey }
       });
@@ -6257,7 +6271,7 @@
         .filter(item => item.score >= 0)
         .sort((a, b) => b.score - a.score)
         .map(item => item.id);
-      const merged = [...new Set([...discovered.slice(0, 6), ...fallback])];
+      const merged = [...new Set([...discovered.slice(0, 12), ...fallback])];
       cachedGeminiKey = cleanKey;
       cachedGeminiModels = merged;
       return merged;
@@ -6457,58 +6471,82 @@
       });
     }
 
-    async function transcribeWithGeminiVision(dataUrl, apiKey) {
+    async function fetchWithTimeout(url, options, timeoutMs = 14000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function transcribeWithGeminiVision(dataUrl, apiKey, onProgress) {
       const cleanKey = cleanGeminiKey(apiKey);
       const base64 = dataUrl.split(",")[1] || "";
       const mimeMatch = /^data:(image\/[a-zA-Z0-9.+-]+);base64,/.exec(dataUrl || "");
       const mimeType = mimeMatch ? mimeMatch[1] : "image/jpeg";
       const models = await discoverGeminiVisionModels(cleanKey);
-      const body = {
-        contents: [{
-          parts: [
-            {
-              text: "Transcribe the handwritten or printed German text in this photo EXACTLY as written, line by line. Ignore notebook lines, margins, and backgrounds. CRITICAL: Preserve ALL student spelling mistakes, missing umlauts (like Konnen, zuruck, fur, laid), wrong capitalization, and wrong punctuation verbatim. Do NOT fix or improve the German. Return ONLY the raw transcribed German text without markdown fences or explanations."
-            },
-            { inline_data: { mime_type: mimeType, data: base64 } }
-          ]
-        }]
-      };
-      let lastErr = "Không kết nối được AI Vision";
-      for (const model of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        const resp = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": cleanKey
+      const baseContents = [{
+        parts: [
+          {
+            text: "Transcribe the handwritten or printed German text in this photo EXACTLY as written, line by line. Ignore notebook lines, margins, and backgrounds. Look carefully at every letter — do NOT invent words. CRITICAL: Preserve ALL student spelling mistakes, missing umlauts (like Konnen, zuruck, fur, laid), wrong capitalization, and wrong punctuation verbatim. Do NOT fix or improve the German. Return ONLY the raw transcribed German text without markdown fences or explanations."
           },
-          body: JSON.stringify(body)
-        });
-        if (!resp.ok) {
-          let detail = "";
-          try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
-          lastErr = `Model ${model} lỗi (${resp.status})${detail ? ": " + detail : ""}`;
-          if (resp.status === 401) {
-            throw new Error(`Key chưa được xác thực (401)${detail ? ": " + detail : ""}. Nếu Key AQ. vừa tạo, hãy đợi ~60 giây rồi bấm thử lại.`);
+          { inline_data: { mime_type: mimeType, data: base64 } }
+        ]
+      }];
+      let lastErr = "Không kết nối được AI Vision";
+      for (let i = 0; i < models.length; i++) {
+        const model = models[i];
+        if (onProgress) onProgress(Math.min(88, 30 + i * 7), `✨ AI (${model}) đang đọc chữ viết tay tiếng Đức...`);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const tryPayloads = [
+          { contents: baseContents, generationConfig: { temperature: 0, thinkingConfig: { thinkingLevel: "low" } } },
+          { contents: baseContents, generationConfig: { temperature: 0 } }
+        ];
+        for (let pIdx = 0; pIdx < tryPayloads.length; pIdx++) {
+          let resp;
+          try {
+            resp = await fetchWithTimeout(url, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": cleanKey
+              },
+              body: JSON.stringify(tryPayloads[pIdx])
+            }, 14000);
+          } catch (netErr) {
+            lastErr = `Model ${model} phản hồi chậm — đang thử model nhanh hơn`;
+            break;
           }
-          if ((resp.status === 400 || resp.status === 403) && /API_KEY_INVALID|API key not valid/i.test(detail)) {
-            throw new Error("API Key không hợp lệ — hãy bấm Copy key lại từ aistudio.google.com/apikey.");
+          if (!resp.ok) {
+            let detail = "";
+            try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
+            lastErr = `Model ${model} lỗi (${resp.status})${detail ? ": " + detail : ""}`;
+            if (resp.status === 401) {
+              throw new Error(`Key chưa được xác thực (401)${detail ? ": " + detail : ""}. Nếu Key AQ. vừa tạo, hãy đợi ~60 giây rồi bấm thử lại.`);
+            }
+            if ((resp.status === 400 || resp.status === 403) && /API_KEY_INVALID|API key not valid/i.test(detail)) {
+              throw new Error("API Key không hợp lệ — hãy bấm Copy key lại từ aistudio.google.com/apikey.");
+            }
+            if (resp.status === 400 && pIdx === 0 && /thinking/i.test(detail)) continue;
+            break;
           }
-          continue;
+          const json = await resp.json();
+          const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
+            ? json.candidates[0].content.parts
+            : [];
+          const rawTxt = parts.filter(pt => !pt.thought && pt.text).map(pt => pt.text).join("").trim();
+          const txt = rawTxt.replace(/^```[a-zA-Z]*\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
+          if (txt) {
+            if (cachedGeminiModels[0] !== model) {
+              cachedGeminiModels = [model, ...cachedGeminiModels.filter(m => m !== model)];
+            }
+            return txt;
+          }
+          lastErr = "AI không tìm thấy chữ tiếng Đức rõ trong ảnh.";
+          break;
         }
-        const json = await resp.json();
-        const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
-          ? json.candidates[0].content.parts
-          : [];
-        const rawTxt = parts.filter(pt => !pt.thought && pt.text).map(pt => pt.text).join("").trim();
-        const txt = rawTxt.replace(/^```[a-zA-Z]*\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
-        if (txt) {
-          if (cachedGeminiModels[0] !== model) {
-            cachedGeminiModels = [model, ...cachedGeminiModels.filter(m => m !== model)];
-          }
-          return txt;
-        }
-        lastErr = "AI không tìm thấy chữ tiếng Đức rõ trong ảnh.";
       }
       throw new Error(lastErr);
     }
@@ -6547,8 +6585,8 @@
 
         if (geminiKey) {
           try {
-            updateStatus(35, "✨ Đang dùng AI Gemini Vision đọc chữ viết tay tiếng Đức...");
-            extractedText = await transcribeWithGeminiVision(ph.dataUrl, geminiKey);
+            updateStatus(30, "✨ Đang dùng AI Gemini Vision đọc chữ viết tay tiếng Đức...");
+            extractedText = await transcribeWithGeminiVision(ph.dataUrl, geminiKey, updateStatus);
             usedAi = true;
             updateStatus(95, "✓ AI đã đọc xong chữ viết tay! Đang chấm điểm chi tiết...");
           } catch (aiErr) {
