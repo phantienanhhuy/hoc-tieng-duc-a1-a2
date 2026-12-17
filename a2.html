@@ -5122,11 +5122,10 @@
             </div>
             ${isErrorFix ? `
               <div class="p-3 rounded-xl bg-white border border-rose-200 space-y-1">
-                <div class="text-[11px] font-bold text-rose-700 uppercase">Câu có lỗi sai cần sửa:</div>
+                <div class="text-[11px] font-bold text-rose-700 uppercase">Câu có lỗi sai cần tự tìm &amp; sửa:</div>
                 <div class="text-sm sm:text-base font-bold text-slate-900">${q.wrongSentence}</div>
-                <div class="text-xs text-rose-700">Chú ý chỗ dễ sai: <span class="font-mono font-bold bg-rose-100 px-1.5 py-0.5 rounded">${q.faultyPart}</span></div>
               </div>
-              <div class="text-xs font-bold text-slate-600">Chọn câu đã sửa ĐÚNG ngữ pháp & từ vựng:</div>
+              <div class="text-xs font-bold text-slate-600">Tự tìm chỗ sai và chọn câu đã sửa ĐÚNG ngữ pháp &amp; từ vựng:</div>
             ` : `
               <div class="text-sm sm:text-base font-bold text-slate-900">${q.q}</div>
             `}
@@ -5153,6 +5152,7 @@
                   <i data-lucide="${isCorrect ? 'check-circle-2' : 'alert-triangle'}" class="w-4 h-4"></i>
                   ${isCorrect ? "Chuẩn xác!" : "Chưa đúng — Đã tự động lưu vào Sổ lỗi sai để bạn ôn lại!"}
                 </div>
+                ${isErrorFix && q.faultyPart ? `<p><strong>Chỗ sai trong câu gốc:</strong> <span class="font-mono font-bold bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded">${q.faultyPart}</span></p>` : ''}
                 <p><strong>Giải thích & Quy tắc:</strong> ${q.explanation}</p>
                 <p><strong>Cảnh báo bẫy:</strong> ${q.trap}</p>
               </div>
