@@ -1954,7 +1954,7 @@
       const baseContents = [{
         parts: [
           {
-            text: "Transcribe the handwritten or printed German text in this photo EXACTLY as written, line by line. Ignore notebook lines, margins, and backgrounds. Look carefully at every letter — do NOT invent words. CRITICAL: Preserve ALL student spelling mistakes, missing umlauts (like Konnen, zuruck, fur, laid), wrong capitalization, and wrong punctuation verbatim. Do NOT fix or improve the German. Return ONLY the raw transcribed German text without markdown fences or explanations."
+            text: "Transcribe the handwritten or printed German text in this photo EXACTLY letter-by-letter as written, line by line. Ignore notebook lines, margins, and backgrounds. STRICT RULES: (1) NEVER fix spelling mistakes or typos (keep 'nichr', 'laid', 'heuter', 'Konnen', 'zuruck', 'zeit', 'grüße' verbatim). (2) NEVER insert missing words (if the student forgot 'kommen', 'leider', 'gehen', 'nicht', 'bin', DO NOT add them!). (3) NEVER fix capitalization or punctuation. Return ONLY the exact raw text visible in the ink without markdown fences or explanations."
           },
           { inline_data: { mime_type: mimeType, data: base64 } }
         ]
@@ -2166,9 +2166,11 @@
       const minWords = opts.minWords || 25;
       const maxWords = opts.maxWords || 45;
       const extraIssues = opts.extraIssues || [];
+      const aiIssues = opts.aiIssues || [];
+      const aiGlobalErrors = opts.aiGlobalErrors || [];
 
       const spanIssues = [];
-      const globalErrors = [];
+      const globalErrors = [...aiGlobalErrors];
 
       const hasOverlap = (s, e) => spanIssues.some(it => s < it.end && e > it.start);
       const addSpan = (start, end, cat, fix, explain, weight = 0.45, source = "local") => {
@@ -2179,6 +2181,13 @@
         spanIssues.push({ start, end, wrong, fix, cat, explain, weight, source });
         return true;
       };
+
+      // ------------------------------------------------------------------
+      // 0. HIGHEST-PRIORITY AI GOETHE EXAMINER SPANS (WHEN AVAILABLE)
+      // ------------------------------------------------------------------
+      aiIssues.forEach(ai => {
+        addSpan(ai.start, ai.end, ai.cat, ai.fix, ai.explain, ai.weight || 0.55, "ai");
+      });
 
       // ------------------------------------------------------------------
       // 1. MULTI-WORD PHRASE, CASE & GRAMMAR RULES (HIGHEST PRIORITY)
@@ -2290,9 +2299,9 @@
           weight: 0.45
         },
         {
-          re: /\b(es\s+tut\s+mir\s+(?:sehr\s+|total\s+|wirklich\s+)?(?:leid|laid)),\s+(ich\s+(?:kann|muss|habe|bin)|wir\s+(?:können|müssen))/gi,
+          re: /\b(es\s+tut\s+mir\s+(?:sehr\s+|total\s+|wirklich\s+)?(?:leid|laid)),(?=\s+(?:ich\s+(?:kann|muss|habe|bin)|wir\s+(?:können|müssen)))/gi,
           cat: "Lỗi nối câu bằng dấu phẩy",
-          fixFn: (m) => `${m[1].replace(/laid/i, "leid")}, aber ${m[2]}`,
+          fixFn: (m) => `${m[1].replace(/laid/i, "leid")}, aber`,
           explain: "Hai mệnh đề chính không nối trực tiếp chỉ bằng dấu phẩy; cần thêm liên từ 'aber' (nhưng) hoặc tách câu bằng dấu '!'. Ngoài ra 'leid' viết với 'ei'.",
           weight: 0.45
         },
@@ -2328,6 +2337,35 @@
           explain: "Động từ tiếng Đức phải chia khớp với chủ ngữ (ich -e/bin/habe/kann/muss; du -st/bist/hast; wir/sie/Sie -en/sind/haben).",
           weight: 0.65,
           noAutoSplice: true
+        },
+        {
+          re: /\b(ich|du|er|sie|wir)\s+(kann|kannst|können|muss|musst|müssen|will|willst|wollen|möchte|möchtest|möchten|darf|darfst|dürfen|soll|sollst|sollen)\b([^.!?\n,;]{0,50}\b(?:nicht|nichr|nich|niht)\b)(?=\s*(?:[,.;!?\n]|$|\bweil\b|\bdenn\b|\baber\b))/gi,
+          cat: "Thiếu động từ nguyên mẫu (Infinitiv) & lịch sự",
+          fixFn: (m) => {
+            const middle = m[3];
+            if (/\b(kommen|mitkommen|gehen|mitgehen|sein|bleiben|essen|trinken|fahren|arbeiten|machen|treffen|schaffen|teilnehmen|anrufen|besuchen|schreiben|lernen|spielen|schlafen|kaufen|helfen|bringen|mitbringen|verschieben|absagen|tun)\b/i.test(middle)) {
+              return m[0];
+            }
+            const fixedMid = middle.replace(/\b(nichr|nich|niht)\b/gi, "nicht");
+            const withLeider = /\bleider\b/i.test(fixedMid) ? fixedMid : fixedMid.replace(/\bnicht\b/i, "leider nicht");
+            return `${m[1]} ${m[2]}${withLeider} kommen`;
+          },
+          explain: "Sau động từ khuyết thiếu ('kann / muss / möchte...') bắt buộc phải có ĐỘNG TỪ NGUYÊN MẪU ở cuối mệnh đề (ví dụ: '... leider nicht kommen'). Khi từ chối lịch sự nên thêm 'leider' và kiểm tra chính tả 'nicht'!",
+          weight: 0.75
+        },
+        {
+          re: /\b(nicht\s+(?:kommen|mitkommen|gehen|mitgehen))\s+(um\s+\d{1,2}(?:[:.]\d{2})?\s*Uhr)\b/gi,
+          cat: "Sai trật tự từ tiếng Đức (Satzklammer)",
+          fixFn: (m) => `${m[2]} leider ${m[1]}`,
+          explain: "Trong khung động từ tiếng Đức (Satzklammer), trạng ngữ thời gian ('um 20 Uhr') phải đứng TRƯỚC 'leider nicht', còn động từ nguyên mẫu ('kommen / gehen') phải đẩy xuống CUỐI mệnh đề.",
+          weight: 0.55
+        },
+        {
+          re: /\bins\s+Kino\s+(zeit|Zeit)\b/g,
+          cat: "Cấu trúc câu chưa tự nhiên & viết hoa",
+          fixFn: () => "Zeit, ins Kino zu gehen",
+          explain: "Danh từ 'Zeit' phải viết hoa chữ Z, và không ghép trực tiếp 'ins Kino Zeit'. Hãy viết 'Zeit, ins Kino zu gehen' hoặc tách câu 'Hast du am Samstag Zeit? Wollen wir ins Kino gehen?'.",
+          weight: 0.55
         },
         {
           re: /\b(nicht\s+gehen)\b(?=[,.\n!?]|$)/gi,
@@ -2411,6 +2449,19 @@
         "schwimkurs": ["Schwimmkurs", "Thiếu chữ 'm': viết với 2 chữ m -> 'Schwimmkurs'."],
         "wiel": ["weil", "Đảo ngược chữ cái 'ie/ei': 'bởi vì' viết là 'weil'."],
         "mus": ["muss", "Động từ 'müssen' ngôi ich/er viết với 2 chữ s: 'muss'."],
+        "nichr": ["nicht", "Gõ/viết nhầm chữ cuối 'r' thay vì 't': từ phủ định viết chuẩn là 'nicht'."],
+        "nich": ["nicht", "Thiếu chữ 't' cuối: từ phủ định viết chuẩn là 'nicht'."],
+        "niht": ["nicht", "Thiếu chữ 'c': từ phủ định viết chuẩn là 'nicht'."],
+        "laider": ["leider", "Sai nguyên âm đôi: 'rất tiếc' viết với 'ei' -> 'leider'."],
+        "komen": ["kommen", "Thiếu chữ 'm': động từ 'đến' viết với 2 chữ m -> 'kommen'."],
+        "komenn": ["kommen", "Thừa chữ 'n': viết là 'kommen'."],
+        "zusammenn": ["zusammen", "Thừa chữ 'n': viết là 'zusammen'."],
+        "krankk": ["krank", "Thừa chữ 'k': viết là 'krank'."],
+        "krang": ["krank", "Chữ cuối là 'k': 'bị ốm' viết là 'krank'."],
+        "samtag": ["Samstag", "Thiếu chữ 's': thứ Bảy viết là 'Samstag'."],
+        "sammstag": ["Samstag", "Thừa chữ 'm': viết là 'Samstag'."],
+        "abned": ["Abend", "Đảo ngược chữ cái: 'buổi tối' viết là 'Abend'."],
+        "bischen": ["bisschen", "Thiếu chữ 's': 'một chút' viết với 2 chữ s -> 'bisschen'."],
         "hause": ["Hause", "Danh từ 'Hause' trong 'zu Hause / nach Hause' luôn phải viết hoa chữ H."],
         "ware": ["wäre", "Thiếu dấu Umlaut 'ä': Konjunktiv II của 'sein' viết là 'wäre'."],
         "hatte": null // handled contextually with 'gern'
@@ -2655,7 +2706,8 @@
       // ------------------------------------------------------------------
       // 10. COMPUTE REALISTIC GRAMMAR SCORE & COMBINED ERRORS LIST
       // ------------------------------------------------------------------
-      const gramPenalty = spanIssues.reduce((sum, it) => sum + (it.weight || 0.4), 0);
+      const aiGlobalPenalty = aiGlobalErrors.reduce((sum, it) => sum + (it.weight || 0.45), 0);
+      const gramPenalty = spanIssues.reduce((sum, it) => sum + (it.weight || 0.4), 0) + aiGlobalPenalty;
       const grammarScore = words < 8 ? 0 : Math.max(0, Math.round((4.0 - gramPenalty) * 10) / 10);
 
       const allErrors = [
@@ -2768,7 +2820,134 @@
         return [];
       }
     }
-    function analyzeA1Writing(p, rawText, extraIssues = []) {
+    function hasVietnameseLeak(str) {
+      return /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(str || "");
+    }
+
+    async function fetchGeminiExaminerGrade(p, text, levelLabel, isFormal) {
+      const apiKey = getGeminiOcrKey();
+      if (!apiKey || !text || text.length < 10) return null;
+      const models = await discoverGeminiVisionModels(apiKey).catch(() => ["gemini-3-flash-preview", "gemini-flash-lite-latest"]);
+      const registerDesc = isFormal ? "Email trang trọng (Siezen - ngôi Sie)" : "Tin nhắn / Email thân mật cho bạn bè (duzen - ngôi du)";
+      const pointsList = (p.points || []).map((pt, i) => `${i + 1}. ${pt}`).join("\n");
+      const prompt = [
+        `Bạn là giám khảo chấm thi viết ${levelLabel} người Đức rất kỹ tính, giải thích lỗi bằng tiếng Việt dễ hiểu.`,
+        `Đề bài: ${p.title || ""} (${registerDesc}, chuẩn ~30 từ).`,
+        `3 ý bắt buộc:\n${pointsList}`,
+        `Bài viết của học viên:\n"""\n${text}\n"""`,
+        `Hãy kiểm tra TỪNG TỪ, TỪNG MỆNH ĐỀ và soi TẤT CẢ mọi lỗi (KHÔNG được bỏ sót lỗi nào):`,
+        `- Lỗi chính tả / gõ nhầm / viết sai (vd: nichr -> nicht, laid -> leid, thiếu Umlaut ä/ö/ü/ß, viết hoa danh từ)`,
+        `- Lỗi THIẾU TỪ / THIẾU ĐỘNG TỪ (vd: thiếu động từ nguyên mẫu 'kommen/mitkommen/gehen' sau 'kann/muss... nicht', thiếu 'leider' khi từ chối lịch sự, thiếu giới từ/mạo từ)`,
+        `- Lỗi sai trật tự từ tiếng Đức (Satzklammer: thời gian trước 'leider nicht' + Infinitiv cuối câu; động từ cuối mệnh đề phụ 'weil/dass/wenn')`,
+        `- Lỗi sai chia động từ, sai cách (Nominativ/Akkusativ/Dativ), sai cấu trúc diễn đạt không tự nhiên`,
+        `QUY TẮC BẮT BUỘC:`,
+        `1. Trường "wrong" PHẢI là đoạn trích NGUYÊN VĂN 100% có thật trong bài viết (nằm trên cùng 1 dòng, KHÔNG chứa ký tự xuống dòng). Các "wrong" KHÔNG được chồng lấn lên nhau: nếu 1 cụm vừa sai chính tả ('nichr') vừa thiếu từ ('leider', 'kommen'), gộp thành 1 lỗi gọn cho cụm ngắn đó (vd wrong: "um 20 Uhr nichr", fix: "um 20 Uhr leider nicht kommen") và giải thích cả 2 lỗi.`,
+        `2. TUYỆT ĐỐI CHỈ VIẾT TIẾNG ĐỨC THUẦN 100% trong "fix" và "correctedFull" — KHÔNG BAO GIỜ để lọt bất kỳ chữ tiếng Việt nào vào "fix" hay "correctedFull"! Chỉ viết tiếng Việt trong "cat", "explain", "examinerSummary".`,
+        `3. "pointChecks": mảng đúng 3 giá trị true/false đánh giá thực chất học viên đã viết đủ và rõ từng ý bắt buộc chưa.`,
+        `Trả về duy nhất JSON hợp lệ:\n{"errors":[{"wrong":"...","fix":"...","cat":"...","explain":"...","severity":"high|medium|low"}],"pointChecks":[true,true,true],"examinerSummary":"Nhận xét ngắn gọn 2-3 câu bằng tiếng Việt.","correctedFull":"Toàn bộ bài viết đã sửa chuẩn tiếng Đức tự nhiên."}`
+      ].join("\n");
+
+      const baseContents = [{ parts: [{ text: prompt }] }];
+      for (let i = 0; i < Math.min(models.length, 5); i++) {
+        const model = models[i];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const payloads = [
+          { contents: baseContents, generationConfig: { temperature: 0.1, responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "low" } } },
+          { contents: baseContents, generationConfig: { temperature: 0.1, responseMimeType: "application/json" } }
+        ];
+        for (let pIdx = 0; pIdx < payloads.length; pIdx++) {
+          let resp;
+          try {
+            resp = await fetchWithTimeout(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+              body: JSON.stringify(payloads[pIdx])
+            }, 22000);
+          } catch (e) {
+            break;
+          }
+          if (!resp.ok) {
+            let detail = "";
+            try { const ej = await resp.json(); detail = ej && ej.error && ej.error.message ? ej.error.message : ""; } catch (e) {}
+            if (resp.status === 401 || resp.status === 403) return null;
+            if (resp.status === 400 && pIdx === 0 && /thinking/i.test(detail)) continue;
+            break;
+          }
+          try {
+            const json = await resp.json();
+            const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
+              ? json.candidates[0].content.parts : [];
+            const rawTxt = parts.filter(pt => !pt.thought && pt.text).map(pt => pt.text).join("").trim();
+            const cleanedJson = rawTxt.replace(/^```(?:json)?\s*\n?/i, "").replace(/\n?```\s*$/, "").trim();
+            const parsed = JSON.parse(cleanedJson);
+            if (!parsed || !Array.isArray(parsed.errors)) break;
+
+            const aiSpans = [];
+            const aiGlobals = [];
+            const usedRanges = [];
+            const overlapsUsed = (s, e) => usedRanges.some(r => s < r.end && e > r.start);
+
+            parsed.errors.forEach(err => {
+              const wrong = String(err.wrong || "").trim();
+              const fix = String(err.fix || "").trim();
+              const cat = String(err.cat || "Lỗi ngữ pháp / diễn đạt").trim();
+              const explain = String(err.explain || "").trim();
+              if (!fix || hasVietnameseLeak(fix)) return;
+              const sev = String(err.severity || "medium").toLowerCase();
+              const weight = sev === "high" ? 0.65 : sev === "low" ? 0.3 : 0.45;
+
+              let matchedStart = -1;
+              if (wrong && wrong !== fix && !wrong.includes("\n")) {
+                let searchFrom = 0;
+                while (searchFrom < text.length) {
+                  const idx = text.indexOf(wrong, searchFrom);
+                  if (idx < 0) break;
+                  if (!overlapsUsed(idx, idx + wrong.length)) {
+                    matchedStart = idx;
+                    break;
+                  }
+                  searchFrom = idx + 1;
+                }
+                if (matchedStart < 0) {
+                  const lowText = text.toLowerCase();
+                  const lowWrong = wrong.toLowerCase();
+                  let sf = 0;
+                  while (sf < lowText.length) {
+                    const idx = lowText.indexOf(lowWrong, sf);
+                    if (idx < 0) break;
+                    if (!overlapsUsed(idx, idx + wrong.length)) {
+                      matchedStart = idx;
+                      break;
+                    }
+                    sf = idx + 1;
+                  }
+                }
+              }
+              if (matchedStart >= 0) {
+                const end = matchedStart + wrong.length;
+                usedRanges.push({ start: matchedStart, end });
+                aiSpans.push({ start: matchedStart, end, cat, fix, explain, weight, source: "ai" });
+              } else if (wrong && explain) {
+                aiGlobals.push({ cat, found: `"${wrong}"`, fix: `"${fix}"`, explain, weight });
+              }
+            });
+
+            const correctedFull = parsed.correctedFull && !hasVietnameseLeak(parsed.correctedFull)
+              ? String(parsed.correctedFull).trim() : "";
+            const examinerSummary = parsed.examinerSummary ? String(parsed.examinerSummary).trim() : "";
+            const pointChecks = Array.isArray(parsed.pointChecks) && parsed.pointChecks.length === (p.points || []).length
+              ? parsed.pointChecks.map(Boolean) : null;
+
+            return { aiSpans, aiGlobals, correctedFull, examinerSummary, pointChecks, model };
+          } catch (parseErr) {
+            break;
+          }
+        }
+      }
+      return null;
+    }
+
+    function analyzeA1Writing(p, rawText, extraIssues = [], aiData = null) {
       const text = (rawText || "").trim();
       const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
       const isFormal = p.id === "aw1";
@@ -2789,7 +2968,10 @@
       const rules = pointRules[p.id] || [];
       const pointResults = p.points.map((pt, i) => {
         const rule = rules[i];
-        const ok = rule ? rule.re.test(text) : words >= 25;
+        const regexOk = rule ? rule.re.test(text) : words >= 25;
+        const ok = (aiData && aiData.pointChecks && typeof aiData.pointChecks[i] === "boolean")
+          ? aiData.pointChecks[i]
+          : regexOk;
         return { label: pt, ok, suggest: rule ? rule.suggest : "" };
       });
       const hitPoints = pointResults.filter(x => x.ok).length;
@@ -2801,6 +2983,8 @@
         maxWords: 45,
         formalGreetingHint: "Sehr geehrte Damen und Herren,",
         informalGreetingHint: "Lieber Tom,",
+        aiIssues: aiData ? aiData.aiSpans : [],
+        aiGlobalErrors: aiData ? aiData.aiGlobals : [],
         extraIssues
       });
 
@@ -2819,8 +3003,10 @@
         spanIssues: core.spanIssues,
         sentenceBreakdown: core.sentenceBreakdown,
         errors: core.errors,
-        improved: core.improved,
-        deepChecked: extraIssues.length > 0,
+        improved: (aiData && aiData.correctedFull) ? aiData.correctedFull : core.improved,
+        aiExaminerSummary: aiData ? aiData.examinerSummary : "",
+        aiGraded: !!aiData,
+        deepChecked: extraIssues.length > 0 || !!aiData,
         gradedAt: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       };
     }
@@ -2838,7 +3024,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
             <div>
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                KẾT QUẢ CHẤM TỰ ĐỘNG CHUẨN GOETHE A1 · LÚC ${g.gradedAt} ${g.deepChecking ? '· 🔍 Đang soi sâu chính tả...' : g.deepChecked ? '· ✓ Đã soi sâu tiếng Đức' : ''}
+                KẾT QUẢ CHẤM TỰ ĐỘNG CHUẨN GOETHE A1 · LÚC ${g.gradedAt} ${g.deepChecking ? (getGeminiOcrKey() ? '· 🤖 AI Giám khảo Goethe đang soi sâu từng lỗi...' : '· 🔍 Đang soi sâu chính tả...') : g.aiGraded ? '· ✨ Đã chấm sâu bằng AI Giám khảo Goethe' : g.deepChecked ? '· ✓ Đã soi sâu tiếng Đức' : ''}
               </div>
               <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <span class="text-2xl font-extrabold text-white">${g.total10} / 10 điểm</span>
@@ -2864,6 +3050,13 @@
               <div class="text-lg font-extrabold ${g.grammarScore >= 2.5 ? 'text-emerald-400' : 'text-rose-400'}">${g.grammarScore} / 4.0</div>
             </div>
           </div>
+
+          <!-- AI Examiner Summary Banner -->
+          ${g.aiExaminerSummary ? `
+            <div class="p-3.5 rounded-xl bg-violet-950/50 border border-violet-500/50 text-xs sm:text-sm text-violet-100 leading-relaxed">
+              <strong class="text-violet-300">👨‍🏫 Nhận xét từ AI Giám khảo Goethe A1:</strong> ${escHtmlText(g.aiExaminerSummary)}
+            </div>
+          ` : ''}
 
           <!-- Highlighted Inline Errors -->
           <div class="space-y-2">
@@ -3591,14 +3784,21 @@
       renderApp();
       showToast(`Đã chấm xong: ${grade.total10}/10 điểm (${grade.errors.length} lỗi/góp ý)!`, grade.passed ? "success" : "warn");
 
-      fetchLanguageToolExtraIssues(text, grade.spanIssues || []).then(extra => {
+      const isFormal = p.id === "aw1";
+      Promise.all([
+        fetchLanguageToolExtraIssues(text, grade.spanIssues || []),
+        fetchGeminiExaminerGrade(p, text, "Goethe-Zertifikat A1", isFormal)
+      ]).then(([extra, aiData]) => {
         if ((state.writingDrafts[pId] || "").trim() !== text) return;
-        const upgraded = analyzeA1Writing(p, text, extra);
+        const upgraded = analyzeA1Writing(p, text, extra, aiData);
         upgraded.deepChecking = false;
         upgraded.deepChecked = true;
         state.writingGrades[pId] = upgraded;
         saveState();
         renderApp();
+        if (aiData) {
+          showToast(`✨ AI Giám khảo đã soi xong: ${upgraded.total10}/10 điểm (${upgraded.errors.length} lỗi/góp ý chi tiết)!`, upgraded.passed ? "success" : "warn");
+        }
       });
     }
 
