@@ -484,6 +484,109 @@
       }
     ];
 
+    const VOCAB_EX_VI = {
+      "Er macht eine Ausbildung als Koch.": "Anh ấy đang học nghề đầu bếp.",
+      "Mein Opa ist schon Rentner.": "Ông nội tôi đã nghỉ hưu rồi.",
+      "Meine Muttersprache ist Vietnamesisch.": "Tiếng mẹ đẻ của tôi là tiếng Việt.",
+      "Wir gehen heute ins Restaurant.": "Hôm nay chúng tôi đi ăn ở nhà hàng.",
+      "Die Rechnung, bitte!": "Làm ơn cho tính tiền (hóa đơn)!",
+      "Ich verabrede mich mit Anna.": "Tôi hẹn gặp Anna.",
+      "Letztes Jahr bin ich nach Berlin umgezogen.": "Năm ngoái tôi đã chuyển nhà đến Berlin.",
+      "Sie hat ihr Studium abgeschlossen.": "Cô ấy đã hoàn thành chương trình đại học.",
+      "Sie hat ein sehr gutes Zeugnis bekommen.": "Cô ấy đã nhận được bảng điểm/học bạ rất tốt.",
+      "Mein Lieblingsfach war Biologie.": "Môn học yêu thích của tôi từng là Sinh học.",
+      "In Deutschland ist 1 die beste Note.": "Ở Đức, điểm 1 là điểm cao nhất.",
+      "Mein Stundenplan ist sehr voll.": "Thời khóa biểu của tôi rất kín lịch.",
+      "Ich mache ein Praktikum bei einer Firma.": "Tôi đang đi thực tập tại một công ty.",
+      "Nach dem Abschluss möchte ich studieren.": "Sau khi tốt nghiệp tôi muốn học đại học.",
+      "Zweimal pro Woche gehe ich zur Berufsschule.": "Mỗi tuần hai lần tôi đến trường dạy nghề.",
+      "Er studiert Informatik an der Universität.": "Anh ấy học ngành Công nghệ thông tin ở đại học.",
+      "Der Bildschirm meines Laptops ist groß.": "Màn hình máy tính xách tay của tôi rất lớn.",
+      "Ich brauche eine neue Tastatur.": "Tôi cần một chiếc bàn phím mới.",
+      "Der Drucker funktioniert leider nicht.": "Tiếc quá, máy in không hoạt động.",
+      "Wo ist mein Ladekabel?": "Dây sạc của tôi đâu rồi?",
+      "Ein großer Vorteil ist die schnelle Information.": "Một lợi thế lớn là thông tin rất nhanh chóng.",
+      "Der Nachteil ist, dass man zu viel Zeit verliert.": "Nhược điểm là người ta tốn quá nhiều thời gian.",
+      "Vergiss nicht, das Dokument zu speichern!": "Đừng quên lưu tài liệu lại nhé!",
+      "Kannst du mir die E-Mail weiterleiten?": "Cậu có thể chuyển tiếp email đó cho mình không?",
+      "Er spricht nicht gern über seine Gefühle.": "Anh ấy không thích nói về cảm xúc của mình.",
+      "Ich habe die A2-Prüfung bestanden!": "Tôi đã thi đậu kỳ thi A2 rồi!",
+      "Vielen Dank für die nette Einladung!": "Cảm ơn rất nhiều vì lời mời dễ thương!",
+      "Herzlichen Glückwunsch zum Geburtstag!": "Chúc mừng sinh nhật nồng nhiệt!",
+      "Am Samstag feiern wir ihre Hochzeit.": "Thứ Bảy này chúng tôi sẽ dự tiệc cưới của họ.",
+      "Vor dem Test bin ich immer aufgeregt.": "Trước bài kiểm tra lúc nào tôi cũng hồi hộp.",
+      "Meine Eltern sind stolz auf mich.": "Bố mẹ tôi rất tự hào về tôi.",
+      "Wir gratulieren Ihnen herzlich!": "Chúng tôi xin chúc mừng Quý vị nồng nhiệt!",
+      "Ich muss zum Einwohnermeldeamt gehen.": "Tôi phải đến sở đăng ký cư trú.",
+      "Bei der Behörde muss man oft warten.": "Ở cơ quan hành chính người ta thường phải chờ đợi.",
+      "Bitte füllen Sie diesen Antrag aus.": "Xin vui lòng điền vào đơn đăng ký này.",
+      "Haben Sie Ihren Personalausweis dabei?": "Quý vị có mang theo thẻ căn cước không?",
+      "Ich möchte ein Bankkonto eröffnen.": "Tôi muốn mở một tài khoản ngân hàng.",
+      "Ich bezahle die Miete per Überweisung.": "Tôi trả tiền thuê nhà bằng hình thức chuyển khoản.",
+      "Man muss das Formular genau ausfüllen.": "Cần phải điền biểu mẫu thật chính xác.",
+      "Ich fahre mit öffentlichen Verkehrsmitteln.": "Tôi đi lại bằng phương tiện giao thông công cộng.",
+      "Die Zusammenarbeit im Team ist super.": "Sự phối hợp làm việc nhóm rất tuyệt vời.",
+      "Diese Woche muss ich viele Überstunden machen.": "Tuần này tôi phải làm thêm rất nhiều giờ.",
+      "Das Gehalt ist sehr gut.": "Mức lương rất tốt.",
+      "Ich schreibe heute eine Bewerbung.": "Hôm nay tôi viết hồ sơ xin việc.",
+      "Der Austausch mit Kollegen hilft mir.": "Việc trao đổi với đồng nghiệp giúp ích cho tôi.",
+      "Du solltest öfter eine Pause machen.": "Bạn nên nghỉ giải lao thường xuyên hơn.",
+      "Bei Lärm kann ich mich nicht konzentrieren.": "Khi ồn ào tôi không thể tập trung được.",
+      "Könnten wir den Termin auf Freitag verschieben?": "Chúng ta có thể dời lịch hẹn sang thứ Sáu không?",
+      "Der ICE hat 20 Minuten Verspätung.": "Tàu cao tốc ICE bị trễ 20 phút.",
+      "Ich kaufe jeden Monat eine Monatskarte.": "Tháng nào tôi cũng mua vé tháng.",
+      "Sie macht gerade die Führerscheinprüfung.": "Cô ấy đang thi lấy bằng lái xe.",
+      "Mein Arbeitsweg dauert 30 Minuten.": "Đường đi làm của tôi mất 30 phút.",
+      "Auf der Autobahn gibt es heute viel Stau.": "Hôm nay trên đường cao tốc bị tắc đường rất nhiều.",
+      "Er pendelt jeden Tag von Potsdam nach Berlin.": "Ngày nào anh ấy cũng đi làm đi về giữa Potsdam và Berlin.",
+      "Sie müssen am Hauptbahnhof umsteigen.": "Quý vị phải đổi tàu ở ga trung tâm.",
+      "Ich hole dich um 18 Uhr am Bahnhof ab.": "18 giờ mình sẽ đón cậu ở nhà ga.",
+      "Ich übe jeden Morgen meine Aussprache.": "Sáng nào tôi cũng luyện phát âm.",
+      "Hast du gute Lerntipps für Deutsch?": "Cậu có mẹo học tiếng Đức nào hay không?",
+      "Aus Fehlern lernt man am besten.": "Người ta học tốt nhất từ chính những lỗi sai.",
+      "Ich wiederhole die Vokabeln mit Karteikarten.": "Tôi ôn lại từ vựng bằng thẻ ghi nhớ (flashcard).",
+      "Ich besuche einen Intensivkurs A2.": "Tôi đang theo học một khóa cấp tốc A2.",
+      "Könnten Sie das bitte wiederholen?": "Quý vị có thể vui lòng nhắc lại được không?",
+      "Die Lehrerin erklärt uns die Grammatik.": "Cô giáo giải thích ngữ pháp cho chúng tôi.",
+      "Er lernt, wie man Fotos bearbeitet.": "Anh ấy đang học cách chỉnh sửa ảnh.",
+      "Er spielt Fußball in einem Verein.": "Anh ấy chơi bóng đá trong một câu lạc bộ.",
+      "Unsere Mannschaft hat gewonnen.": "Đội của chúng tôi đã giành chiến thắng.",
+      "Am Sonntag machen wir einen Ausflug in die Berge.": "Chủ Nhật này chúng tôi đi dã ngoại lên núi.",
+      "Beim Klettern muss man einen Helm tragen.": "Khi leo núi bắt buộc phải đội mũ bảo hiểm.",
+      "Bewegung an der frischen Luft ist gesund.": "Vận động ngoài không khí trong lành rất tốt cho sức khỏe.",
+      "Ich nehme an einem Marathon teil.": "Tôi tham gia một giải chạy marathon.",
+      "Sie trainiert dreimal pro Woche.": "Cô ấy tập luyện ba lần mỗi tuần.",
+      "Wir möchten das Spiel gewinnen.": "Chúng tôi muốn thắng trận đấu này.",
+      "Unsere Nachbarn sind sehr hilfsbereit.": "Hàng xóm của chúng tôi rất hay giúp đỡ.",
+      "Die Miete im Zentrum ist leider sehr hoch.": "Tiếc là tiền thuê nhà ở trung tâm rất cao.",
+      "Auf dem Bauernhof ist es ruhig.": "Ở trang trại không khí rất yên tĩnh.",
+      "Ein Tiny House braucht nur wenig Platz.": "Một ngôi nhà siêu nhỏ chỉ cần rất ít diện tích.",
+      "Ich stelle die Bücher ins Regal.": "Tôi xếp sách lên kệ.",
+      "Laut Hausordnung gilt ab 22 Uhr Nachtruhe.": "Theo nội quy tòa nhà, từ 22 giờ phải giữ yên lặng ban đêm.",
+      "Am Samstag räume ich mein Zimmer auf.": "Thứ Bảy tôi dọn dẹp phòng của mình.",
+      "Die laute Musik stört die Nachbarn.": "Tiếng nhạc ồn ào làm phiền hàng xóm.",
+      "In meiner Kindheit habe ich oft draußen gespielt.": "Thời thơ ấu tôi thường chơi đùa ngoài trời.",
+      "Er möchte im Beruf Karriere machen.": "Anh ấy muốn thăng tiến sự nghiệp trong công việc.",
+      "Ich habe schöne Erinnerungen an den Sommer.": "Tôi có nhiều kỷ niệm đẹp về mùa hè.",
+      "Mein Traum ist es, in Deutschland zu studieren.": "Ước mơ của tôi là được du học ở Đức.",
+      "Ich hätte gern mehr Freizeit für meine Familie.": "Tôi ước có nhiều thời gian rảnh hơn cho gia đình.",
+      "Die zwei Monate vergehen wirklich schnell!": "Hai tháng trôi qua thật là nhanh!",
+      "Mit 28 Jahren haben sie geheiratet.": "Họ đã kết hôn vào năm 28 tuổi.",
+      "Ich wünsche mir einen ruhigen Urlaub.": "Tôi mong muốn có một kỳ nghỉ thật yên bình.",
+      "Am Wochenende gibt es viele Veranstaltungen.": "Cuối tuần có rất nhiều sự kiện.",
+      "Wir besuchen eine Ausstellung im Museum.": "Chúng tôi đi tham quan một buổi triển lãm ở bảo tàng.",
+      "Wo kann man die Eintrittskarten kaufen?": "Có thể mua vé vào cửa ở đâu vậy?",
+      "Ich sehe gern deutsche Serien mit Untertiteln.": "Tôi thích xem phim bộ Đức có phụ đề.",
+      "Dieser Künstler malt moderne Bilder.": "Người nghệ sĩ này vẽ những bức tranh hiện đại.",
+      "Das Konzert beginnt um 20 Uhr.": "Buổi hòa nhạc bắt đầu lúc 20 giờ.",
+      "Der Krimi war wirklich spannend!": "Bộ phim trinh thám đó thực sự rất kịch tính!",
+      "Welchen Film kannst du mir empfehlen?": "Cậu có thể giới thiệu cho mình bộ phim nào hay không?"
+    };
+
+    function getVocabExVi(v) {
+      return (v && (v.exVi || VOCAB_EX_VI[v.ex])) || "";
+    }
+
     // =========================================================================
     // 2. 8-WEEK (56-DAY) MASTER ROADMAP & TIMETABLES (06:00 - 17:00)
     // =========================================================================
@@ -2979,6 +3082,7 @@
         chapterSubMode: "overview", // overview | flashcards
         flashcardIndex: 0,
         flashcardFlipped: false,
+        showGenderGuide: false,
         skillSubTab: "hoeren", // hoeren | lesen
         selectedHoeren: "h1",
         selectedLesen: "l1",
@@ -3887,6 +3991,64 @@
       `;
     }
 
+    function renderGenderGuidePanel() {
+      if (!state.showGenderGuide) return "";
+      return `
+        <div class="mt-3 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5 animate-fade">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>💡</span> Mẹo nhớ nhanh giống danh từ tiếng Đức (der / die / das)
+            </div>
+            <button type="button" onclick="toggleGenderGuide()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Thu gọn ✕</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 space-y-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded font-extrabold border art-der">der</span>
+                <span class="font-extrabold text-blue-950">Giống đực (Maskulin)</span>
+              </div>
+              <ul class="space-y-1 text-blue-950/90 leading-relaxed">
+                <li>• <strong>Đuôi:</strong> <code>-er</code> (<em>Rentner, Drucker</em>), <code>-ig</code>, <code>-ling</code>, <code>-ismus</code>, <code>-or</code></li>
+                <li>• <strong>Người / nghề nam:</strong> <em>der Nachbar, der Künstler</em></li>
+                <li>• <strong>Thời gian:</strong> Ngày trong tuần (<em>Montag</em>), Tháng (<em>August</em>), Mùa (<em>Sommer</em>)</li>
+                <li>• <strong>Thời tiết &amp; Hướng:</strong> <em>Regen, Wind, Norden</em></li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200 space-y-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded font-extrabold border art-die">die</span>
+                <span class="font-extrabold text-rose-950">Giống cái (Feminin) · 100% dễ ăn!</span>
+              </div>
+              <ul class="space-y-1 text-rose-950/90 leading-relaxed">
+                <li>• <strong>Đuôi 100% die:</strong> <code>-ung</code> (<em>Rechnung, Ausbildung, Prüfung, Wohnung</em>), <code>-heit/-keit</code> (<em>Kindheit, Freizeit</em>), <code>-schaft</code> (<em>Mannschaft</em>), <code>-ion</code>, <code>-tät</code>, <code>-ik</code></li>
+                <li>• <strong>Phần lớn đuôi <code>-e</code>:</strong> <em>Note, Pause, Miete, Serie</em></li>
+                <li>• <strong>Nữ giới:</strong> <em>die Lehrerin</em> (đuôi <code>-in</code>)</li>
+                <li>• <strong>Mọi số nhiều (Plural)</strong> đều dùng <strong>die</strong>!</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded font-extrabold border art-das">das</span>
+                <span class="font-extrabold text-emerald-950">Giống trung (Neutrum)</span>
+              </div>
+              <ul class="space-y-1 text-emerald-950/90 leading-relaxed">
+                <li>• <strong>Đuôi:</strong> <code>-chen/-lein</code> (<em>Mädchen</em>), <code>-ment</code> (<em>Dokument</em>), <code>-um</code> (<em>Praktikum, Studium, Zentrum</em>), <code>-nis</code> (<em>Zeugnis</em>), <code>-o</code> (<em>Konto</em>)</li>
+                <li>• <strong>Tiền tố <code>Ge-</code>:</strong> <em>Gefühl, Gehalt, Gespräch</em></li>
+                <li>• <strong>Động từ viết hoa:</strong> <em>das Essen, das Lernen</em></li>
+                <li>• <strong>Ngôn ngữ &amp; Màu sắc:</strong> <em>das Deutsch, das Blau</em></li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+            <strong>★ Quy tắc vàng Danh từ ghép (Komposita):</strong> Luôn lấy giống của <strong>từ đứng CUỐI CÙNG</strong>!
+            Ví dụ: <em>Mutter + <strong>die Sprache</strong> → <strong>die</strong> Muttersprache</em> ·
+            <em>Lieblings + <strong>das Fach</strong> → <strong>das</strong> Lieblingsfach</em> ·
+            <em>Eintritt + <strong>die Karte</strong> → <strong>die</strong> Eintrittskarte</em>.
+          </div>
+        </div>
+      `;
+    }
+
     function renderCurriculum() {
       const safeChId = isChapterUnlocked(state.selectedChapter) ? state.selectedChapter : getMaxUnlockedChapter();
       if (state.selectedChapter !== safeChId) state.selectedChapter = safeChId;
@@ -3924,7 +4086,10 @@
               <div class="text-[11px] text-slate-500">${v.pl}</div>
             </td>
             <td class="py-2.5 px-3 text-sm text-slate-700 font-medium">${v.vi}</td>
-            <td class="py-2.5 px-3 text-xs text-slate-600 hidden md:table-cell">${v.ex}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-600 hidden md:table-cell">
+              <div class="text-slate-800">${v.ex}</div>
+              ${getVocabExVi(v) ? `<div class="text-[11px] text-slate-500 mt-0.5 italic">→ ${getVocabExVi(v)}</div>` : ''}
+            </td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
               <button type="button" onclick="speakGerman('${escJsAttr((v.art === 'der' || v.art === 'die' || v.art === 'das' ? v.art + ' ' : '') + v.word + '. ' + v.ex)}')"
                 title="Nghe phát âm tiếng Đức" class="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 mr-1">
@@ -3945,6 +4110,7 @@
       const fcKey = `k${ch.id}-${fcIdx}`;
       const fcKnown = !!state.knownVocab[fcKey];
 
+      const fcExVi = getVocabExVi(fcItem);
       const flashcardSection = `
         <div class="max-w-xl mx-auto py-4 space-y-5">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
@@ -3952,22 +4118,31 @@
             <span>Bấm vào thẻ để lật xem nghĩa & ví dụ</span>
           </div>
           <div class="flashcard-perspective cursor-pointer" onclick="flipFlashcard()">
-            <div class="flashcard-inner ${state.flashcardFlipped ? 'flipped' : ''} min-h-[240px]">
+            <div class="flashcard-inner ${state.flashcardFlipped ? 'flipped' : ''} min-h-[300px]">
               <!-- Front -->
-              <div class="flashcard-face absolute inset-0 bg-white border-2 border-blue-200 rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-sm">
+              <div class="flashcard-face absolute inset-0 bg-white border-2 border-blue-200 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm">
                 <div class="mb-3">${artBadge(fcItem.art)}</div>
                 <div class="text-3xl font-extrabold text-slate-900">${fcItem.word}</div>
                 <div class="text-sm text-slate-500 mt-1">${fcItem.pl}</div>
                 <button type="button" onclick="event.stopPropagation(); speakGerman('${escJsAttr((fcItem.art === 'der' || fcItem.art === 'die' || fcItem.art === 'das' ? fcItem.art + ' ' : '') + fcItem.word)}')"
-                  class="mt-5 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center gap-1.5 hover:bg-blue-100">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
+                  class="mt-5 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center gap-1.5 hover:bg-blue-100 transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm từ
                 </button>
               </div>
               <!-- Back -->
-              <div class="flashcard-face flashcard-back absolute inset-0 bg-blue-950 text-white rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-md">
-                <div class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-2">Nghĩa tiếng Việt</div>
-                <div class="text-2xl font-extrabold mb-4">${fcItem.vi}</div>
-                <div class="p-3 rounded-xl bg-white/10 text-sm text-blue-100 italic">"${fcItem.ex}"</div>
+              <div class="flashcard-face flashcard-back absolute inset-0 bg-blue-950 text-white rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center text-center shadow-md">
+                <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-1">Nghĩa tiếng Việt</div>
+                <div class="text-2xl font-extrabold mb-3">${fcItem.vi}</div>
+                <div class="w-full max-w-md p-3.5 rounded-xl bg-white/10 border border-white/15 space-y-1.5">
+                  <div class="text-sm text-blue-100 italic font-medium">"${fcItem.ex}"</div>
+                  ${fcExVi ? `<div class="text-xs sm:text-sm text-amber-200 font-medium">→ ${fcExVi}</div>` : ''}
+                  <div class="pt-1.5">
+                    <button type="button" onclick="event.stopPropagation(); speakGerman('${escJsAttr(fcItem.ex)}')"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-xs">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe cả câu ví dụ
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -3982,6 +4157,12 @@
               Tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
+          <div class="text-center pt-1">
+            <button type="button" onclick="toggleGenderGuide()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition ${state.showGenderGuide ? 'bg-blue-900 text-white border-blue-900' : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'}">
+              💡 ${state.showGenderGuide ? 'Ẩn bảng mẹo nhớ der / die / das' : 'Mở bảng mẹo nhớ nhanh giống der / die / das'}
+            </button>
+          </div>
+          ${renderGenderGuidePanel()}
         </div>
       `;
 
@@ -4075,10 +4256,16 @@
 
                   <!-- Color-coded Vocabulary -->
                   <div>
-                    <h3 class="text-sm font-extrabold text-slate-900 mb-2.5 flex items-center gap-2">
-                      <i data-lucide="languages" class="w-4 h-4 text-emerald-700"></i> Từ vựng cốt lõi (Phân màu giống danh từ & Số nhiều)
-                    </h3>
-                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="languages" class="w-4 h-4 text-emerald-700"></i> Từ vựng cốt lõi (Phân màu giống danh từ & Số nhiều)
+                      </h3>
+                      <button type="button" onclick="toggleGenderGuide()" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${state.showGenderGuide ? 'bg-blue-900 text-white border-blue-900' : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'}">
+                        💡 ${state.showGenderGuide ? 'Ẩn mẹo der / die / das' : 'Mẹo nhớ nhanh der / die / das'}
+                      </button>
+                    </div>
+                    ${renderGenderGuidePanel()}
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl ${state.showGenderGuide ? 'mt-3' : ''}">
                       <table class="w-full text-left border-collapse">
                         <thead>
                           <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
@@ -6200,6 +6387,11 @@
 
     function flipFlashcard() {
       state.flashcardFlipped = !state.flashcardFlipped;
+      renderApp();
+    }
+
+    function toggleGenderGuide() {
+      state.showGenderGuide = !state.showGenderGuide;
       renderApp();
     }
 
