@@ -1457,7 +1457,55 @@
       `;
     }
 
+    const A1_WRITING_WEEK_PLAN = [
+      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "teil1", teilTag: "Teil 1 (Formular)", desc: "Hôm nay chỉ làm 1 bài Teil 1 — Điền biểu mẫu (5 điểm dễ ăn nhất)" },
+      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "teil2", teilTag: "Teil 2 (Thư #1)", promptId: "aw1", desc: "Hôm nay chỉ viết 1 bài Teil 2 — Email hỏi thông tin du lịch Dresden (~30 từ)" },
+      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "teil1", teilTag: "Teil 1 (Formular)", desc: "Hôm nay chỉ làm 1 bài Teil 1 — Luyện điền biểu mẫu chuẩn không sai chính tả" },
+      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "teil2", teilTag: "Teil 2 (Thư #2)", promptId: "aw2", desc: "Hôm nay chỉ viết 1 bài Teil 2 — Tin nhắn từ chối sinh nhật bạn thân (~30 từ)" },
+      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "teil2", teilTag: "Teil 2 (Tự chọn)", promptId: "aw1", desc: "Hôm nay chỉ viết 1 bài Teil 2 (~30 từ) rồi chấm tự động & sửa lỗi" },
+      { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", desc: "KHÔNG viết đề mới — ôn lại Formular & cách điền ngày tháng, số người, địa chỉ" },
+      { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", desc: "KHÔNG viết đề mới — ôn lại các bài viết Teil 2 đã chấm & nghe lại bài chuẩn" }
+    ];
+
+    function getTodayA1WritingWeekKey() {
+      const dow = new Date().getDay();
+      const found = A1_WRITING_WEEK_PLAN.find(d => d.dow === dow);
+      return found ? found.key : "mon";
+    }
+    let selectedA1WritingDay = getTodayA1WritingWeekKey();
+    let a1WeekendRewritingMode = "";
+    let a1ManualPrompt = false;
+
+    function selectA1WritingDay(dayKey) {
+      const plan = A1_WRITING_WEEK_PLAN.find(d => d.key === dayKey);
+      if (!plan) return;
+      selectedA1WritingDay = dayKey;
+      a1WeekendRewritingMode = "";
+      a1ManualPrompt = false;
+      if (plan.mode === "teil2" && plan.promptId) {
+        state.selectedWriting = plan.promptId;
+        saveState();
+      }
+      renderApp();
+    }
+
+    function openA1ReviewTarget(mode, promptId) {
+      a1WeekendRewritingMode = mode;
+      a1ManualPrompt = true;
+      if (promptId) {
+        state.selectedWriting = promptId;
+        saveState();
+      }
+      renderApp();
+    }
+
     function renderSchreiben() {
+      const todayKey = getTodayA1WritingWeekKey();
+      const activeDay = A1_WRITING_WEEK_PLAN.find(d => d.key === selectedA1WritingDay) || A1_WRITING_WEEK_PLAN[0];
+      const effectiveMode = activeDay.mode === "review" ? (a1WeekendRewritingMode || "review") : activeDay.mode;
+      if (effectiveMode === "teil2" && activeDay.promptId && !a1ManualPrompt) {
+        state.selectedWriting = activeDay.promptId;
+      }
       const p = A1_WRITING_PROMPTS.find(x => x.id === state.selectedWriting) || A1_WRITING_PROMPTS[0];
       const draft = state.writingDrafts[p.id] || "";
       const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
@@ -1480,8 +1528,101 @@
         `;
       }).join("");
 
+      const a1WeekBar = `
+        <div class="card-night rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Lịch luyện Viết A1 (Mỗi ngày 1 Teil · Cuối tuần ôn lại)</div>
+              <p class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-200">Thứ 2 – Thứ 6:</strong> Mỗi ngày chỉ làm <strong class="text-white">đúng 1 Teil</strong> (Teil 1 Formular hoặc Teil 2 Viết thư ~30 từ). <strong class="text-amber-300">Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại!</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
+              ${activeDay.label}: ${activeDay.teilTag}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            ${A1_WRITING_WEEK_PLAN.map(d => {
+              const isSelected = d.key === activeDay.key;
+              const isToday = d.key === todayKey;
+              const isReview = d.mode === "review";
+              return `
+                <button type="button" onclick="selectA1WritingDay('${d.key}')"
+                  class="p-2.5 rounded-xl border text-left transition ${isSelected
+                    ? (isReview ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-sky-500 text-slate-950 border-sky-400 font-extrabold')
+                    : (isReview ? 'bg-amber-950/30 text-amber-200 border-amber-700/50 hover:border-amber-400' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-sky-400')}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold">${d.short}</span>
+                    ${isToday ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-slate-950/20 text-slate-950' : 'bg-emerald-500/20 text-emerald-300'}">Hôm nay</span>` : ''}
+                  </div>
+                  <div class="text-[11px] font-bold mt-1 ${isSelected ? 'text-slate-950' : (isReview ? 'text-amber-300' : 'text-sky-300')}">
+                    ${isReview ? '🔁 ' : '✍️ '}${d.teilTag}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const a1ReviewHtml = `
+        <div class="card-night rounded-2xl p-6 border-2 border-amber-500/50 space-y-5">
+          <div class="p-4 rounded-xl bg-amber-950/35 border border-amber-600/50 space-y-2">
+            <div class="text-xs font-extrabold text-amber-300 uppercase">🔁 ÔN TẬP CUỐI TUẦN · ${activeDay.label.toUpperCase()}</div>
+            <h2 class="text-lg font-extrabold text-white">${activeDay.teilTag} — Không viết đề mới, chỉ ôn lại &amp; sửa sạch lỗi!</h2>
+            <p class="text-xs sm:text-sm text-slate-300">${activeDay.desc}.</p>
+          </div>
+          ${activeDay.key === "sat" ? `
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-sm font-extrabold text-white">Phiếu đăng ký khách sạn (Schreiben Teil 1 — Formular)</div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${state.formChecked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
+                  ${state.formChecked ? `Đã làm: ${formScore}/5 ô đúng` : 'Chưa chấm trong tuần'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">Ôn kỹ cách viết ngày tháng kiểu Đức (dd.mm.yyyy), số người (Personen) và kiểm tra chính tả từng chữ cái.</p>
+              <button type="button" onclick="openA1ReviewTarget('teil1')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">✏️ Mở lại Formular để ôn</button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${A1_WRITING_PROMPTS.map(item => {
+                const g = state.writingGrades && state.writingGrades[item.id];
+                const errs = g && g.errors ? g.errors : [];
+                const listenTxt = (g && g.improved) ? g.improved : item.model;
+                return `
+                  <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-sm font-extrabold text-white">${item.title}</div>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${g ? (g.passed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300') : 'bg-slate-800 text-slate-400'}">
+                        ${g ? `Điểm: ${g.total10}/10 (${errs.length} lỗi)` : 'Chưa chấm trong tuần'}
+                      </span>
+                    </div>
+                    ${errs.length > 0 ? `
+                      <ul class="space-y-1 text-xs text-slate-300 bg-slate-950 p-3 rounded-lg border border-rose-500/30">
+                        ${errs.slice(0, 5).map(e => `<li>• <strong class="text-rose-300">${escHtmlText(e.found)}</strong> → <strong class="text-emerald-300">${escHtmlText(e.fix)}</strong></li>`).join("")}
+                      </ul>
+                    ` : ''}
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="openA1ReviewTarget('teil2', '${item.id}')" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">✏️ Mở bài này để ôn &amp; viết lại</button>
+                      <button type="button" onclick="speakDE('${escJsAttr(listenTxt)}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-600/50 text-emerald-300 text-xs font-bold">🔊 Nghe bài chuẩn</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+
       return `
-        <div class="space-y-6">
+        <div class="space-y-5">
+          ${a1WeekBar}
+          ${a1WeekendRewritingMode && activeDay.mode === 'review' ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 font-bold">
+              <span>🔁 Bạn đang ôn lại bài trong lịch ${activeDay.label} (không cần viết đề mới).</span>
+              <button type="button" onclick="selectA1WritingDay('${activeDay.key}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[11px]">← Về danh sách ôn ${activeDay.label}</button>
+            </div>
+          ` : ''}
+          ${effectiveMode === "review" ? a1ReviewHtml : ""}
+          ${effectiveMode === "teil1" ? `
           <!-- Teil 1: Formular -->
           <div class="card-night rounded-2xl p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1498,7 +1639,9 @@
               <button type="button" onclick="resetFormular()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm">Làm lại</button>
             </div>
           </div>
+          ` : ""}
 
+          ${effectiveMode === "teil2" ? `
           <!-- Teil 2: Kurze Mitteilung (~30 words) -->
           <div class="card-night rounded-2xl p-6 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1660,6 +1803,7 @@
               </div>
             ` : ""}
           </div>
+          ` : ""}
         </div>
       `;
     }
@@ -3746,7 +3890,7 @@
     function checkFormular() { state.formChecked = true; saveState(); renderApp(); }
     function resetFormular() { state.formValues = {}; state.formChecked = false; saveState(); renderApp(); }
 
-    function selectWriting(id) { state.selectedWriting = id; saveState(); renderApp(); }
+    function selectWriting(id) { a1ManualPrompt = true; state.selectedWriting = id; saveState(); renderApp(); }
     function toggleWCheck(k) { state.writingChecks[k] = !state.writingChecks[k]; saveState(); renderApp(); }
     function toggleWModel(id) { state.showWritingModel[id] = !state.showWritingModel[id]; saveState(); renderApp(); }
     function updateWDraft(id, val) {
