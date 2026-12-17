@@ -1574,263 +1574,683 @@
       `;
     }
 
-    function analyzeA1Writing(p, rawText) {
+    function escHtmlText(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function matchCaseLike(src, target) {
+      if (!src || !target) return target;
+      if (/^[A-ZÄÖÜ]/.test(target)) return target; // target is a German noun (always capitalized)
+      if (/^[A-ZÄÖÜ]/.test(src)) return target[0].toUpperCase() + target.slice(1);
+      return target;
+    }
+
+    function buildWritingAnalysisCore(rawText, opts) {
       const text = (rawText || "").trim();
       const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-      const isFormal = p.id === "aw1";
-      const minWords = 25;
-      const maxWords = 45;
+      const isFormal = !!opts.isFormal;
+      const minWords = opts.minWords || 25;
+      const maxWords = opts.maxWords || 45;
+      const extraIssues = opts.extraIssues || [];
 
-      // 1. Check 3 required content points (4.0 pts max)
-      const pointRules = {
-        "aw1": [
-          { re: /(dresden|urlaub|reise|reisen|fahren|besuchen).*(august|sommer|woche|möchte|will|komme)|(august).*(dresden|urlaub|reise|fahren|besuchen)/i, suggest: "Im August möchte ich eine Woche Urlaub in Dresden machen." },
-          { re: /(hotel|hotels|zimmer|unterkunft|pension|übernacht).*(günstig|billig|preiswert|zentrum|mitte|information|tipp|empfehl|kostet)|(günstig|billig).*(hotel|zimmer)/i, suggest: "Können Sie mir bitte Informationen über ein günstiges Hotel im Zentrum schicken?" },
-          { re: /(sehenswürdigkeit|kultur|museum|museen|veranstaltung|programm|konzert|besichtigen|anschauen|tipps|was kann man)/i, suggest: "Außerdem möchte ich wissen, welche Sehenswürdigkeiten und Kulturprogramme es gibt." }
-        ],
-        "aw2": [
-          { re: /(danke|vielen dank|herzlichen dank|einladung)/i, suggest: "Vielen Dank für deine nette Einladung zu deinem Geburtstag!" },
-          { re: /(tut mir|leid|entschuldig|sorry|leider).*(nicht kommen|kann.*nicht|keine zeit|arbeit|krank|eltern|besuch|termin|weil|denn)|nicht kommen.*(weil|denn|arbeit|krank|eltern|besuch)/i, suggest: "Es tut mir sehr leid, aber am Samstag kann ich leider nicht kommen, weil ich arbeiten muss." },
-          { re: /(nächste woche|nächsten|treffen|kaffee|essen|trinken|zeit|wann|sehen|zusammen)/i, suggest: "Hast du nächste Woche Zeit? Dann gehen wir zusammen Kaffee trinken." }
-        ]
+      const spanIssues = [];
+      const globalErrors = [];
+
+      const hasOverlap = (s, e) => spanIssues.some(it => s < it.end && e > it.start);
+      const addSpan = (start, end, cat, fix, explain, weight = 0.45, source = "local") => {
+        if (start < 0 || end <= start || end > text.length) return false;
+        if (hasOverlap(start, end)) return false;
+        const wrong = text.slice(start, end);
+        if (wrong === fix) return false;
+        spanIssues.push({ start, end, wrong, fix, cat, explain, weight, source });
+        return true;
       };
 
-      const rules = pointRules[p.id] || [];
-      const pointResults = p.points.map((pt, i) => {
-        const rule = rules[i];
-        const ok = rule ? rule.re.test(text) : words >= minWords;
-        return { label: pt, ok, suggest: rule ? rule.suggest : "" };
+      // ------------------------------------------------------------------
+      // 1. MULTI-WORD PHRASE, CASE & GRAMMAR RULES (HIGHEST PRIORITY)
+      // ------------------------------------------------------------------
+      const phraseRules = [
+        {
+          re: /\bam\s+morgen\s+(aben|abent|abend)\b/gi,
+          cat: "Sai giới từ thời gian & chính tả",
+          fixFn: () => "morgen Abend",
+          explain: "Không dùng giới từ 'am' trước 'morgen' (ngày mai), và danh từ 'Abend' (buổi tối) phải viết đúng chính tả & viết hoa chữ cái đầu -> 'morgen Abend'.",
+          weight: 0.65
+        },
+        {
+          re: /\bam\s+(morgen|heute|gestern|übermorgen)\b(?!\s+(?:früh|spät))/gi,
+          cat: "Thừa giới từ 'am'",
+          fixFn: (m) => m[1].toLowerCase(),
+          explain: "Trong tiếng Đức KHÔNG dùng 'am' trước trạng từ thời gian 'heute / morgen / gestern / übermorgen' (chỉ dùng 'am' trước thứ trong tuần như 'am Samstag').",
+          weight: 0.5
+        },
+        {
+          re: /\b(Liebe|Viele|Schöne|Herzliche)\s+(grosse|große|grose|grusse|gruße|grüsse)\b,?/gi,
+          cat: "Sai chính tả lời kết thư",
+          fixFn: (m) => `${m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()} Grüße,`,
+          explain: "'grosse/große' nghĩa là 'to lớn', còn lời chào cuối thư phải viết là 'Grüße' (có dấu ü, chữ ß và viết hoa chữ G).",
+          weight: 0.65
+        },
+        {
+          re: /\bMit\s+freundlich(?:en)?\s+(grossen|großen|grosen|grussen|grußen|grüssen)\b/gi,
+          cat: "Sai chính tả lời kết thư",
+          fixFn: () => "Mit freundlichen Grüßen",
+          explain: "Lời kết thư trang trọng chuẩn là 'Mit freundlichen Grüßen' (có đuôi -en và chữ ü + ß).",
+          weight: 0.6
+        },
+        {
+          re: /\bMit\s+freundlich\s+Grüßen\b/gi,
+          cat: "Sai đuôi tính từ kết thư",
+          fixFn: () => "Mit freundlichen Grüßen",
+          explain: "'mit + Dativ số nhiều' -> tính từ phải chia đuôi '-en': 'Mit freundlichen Grüßen'.",
+          weight: 0.45
+        },
+        {
+          re: /\b(Ruf|Ruft|Rufen\s+Sie)\s+mir(\s+(?:bitte|kurz|mal|schnell|später))?\s+(an|zurück|zuruck)\b/gi,
+          cat: "Sai cách Akkusativ với động từ gọi điện",
+          fixFn: (m) => `${m[1]} mich${m[2] || ""} ${m[3].toLowerCase() === "zuruck" ? "zurück" : m[3].toLowerCase()}`,
+          explain: "Động từ 'anrufen' / 'zurückrufen' luôn đi với cách AKKUSATIV ('mich' = tôi), KHÔNG dùng Dativ ('mir'). Ngoài ra 'zurück' phải có dấu ü.",
+          weight: 0.65
+        },
+        {
+          re: /\b(rufe|rufst|ruft|rufen)\s+(dir|mir)\b([^.!?\n]{0,20}\b(?:an|zurück|zuruck)\b)/gi,
+          cat: "Sai cách Akkusativ với anrufen/zurückrufen",
+          fixFn: (m) => `${m[1]} ${m[2].toLowerCase() === "dir" ? "dich" : "mich"}${m[3].replace(/zuruck/gi, "zurück")}`,
+          explain: "'anrufen / zurückrufen' luôn nhận tân ngữ AKKUSATIV (mich / dich), không dùng Dativ (mir / dir).",
+          weight: 0.6
+        },
+        {
+          re: /\b(besuche|besuchst|besucht|treffe|triffst|trifft|frage|fragst|fragt)\s+(dir|mir)\b/gi,
+          cat: "Sai cách Akkusativ",
+          fixFn: (m) => `${m[1]} ${m[2].toLowerCase() === "dir" ? "dich" : "mich"}`,
+          explain: "Động từ này luôn đi với tân ngữ AKKUSATIV ('dich / mich'), không dùng Dativ ('dir / mir').",
+          weight: 0.5
+        },
+        {
+          re: /\b(gratuliere|gratulieren|helfe|helfen|danke|danken|gefällt)\s+(dich|mich)\b/gi,
+          cat: "Sai cách Dativ",
+          fixFn: (m) => `${m[1]} ${m[2].toLowerCase() === "dich" ? "dir" : "mir"}`,
+          explain: "Động từ này luôn đi với tân ngữ DATIV ('dir / mir'), không dùng Akkusativ ('dich / mich').",
+          weight: 0.55
+        },
+        {
+          re: /\bmit\s+(einen|mich|dich)\b/gi,
+          cat: "Sai cách sau giới từ 'mit'",
+          fixFn: (m) => {
+            const w = m[1].toLowerCase();
+            return "mit " + (w === "einen" ? "einem" : w === "mich" ? "mir" : "dir");
+          },
+          explain: "Giới từ 'mit' 100% đi với cách DATIV (mit einem / mit mir / mit dir).",
+          weight: 0.5
+        },
+        {
+          re: /\b(für|ohne)\s+(mir|dir|dem|einem|deiner)\b/gi,
+          cat: "Sai cách sau giới từ Akkusativ",
+          fixFn: (m) => {
+            const w = m[2].toLowerCase();
+            const map = { mir: "mich", dir: "dich", dem: "den", einem: "einen", deiner: "deine" };
+            return `${m[1]} ${map[w] || w}`;
+          },
+          explain: "Giới từ 'für' và 'ohne' 100% đi với cách AKKUSATIV (mich / dich / den / einen / deine).",
+          weight: 0.5
+        },
+        {
+          re: /\b(sehr\s+geehrter)\s+(frau)\b/gi,
+          cat: "Sai đuôi tính từ lời chào",
+          fixFn: () => "Sehr geehrte Frau",
+          explain: "'Frau' là giống cái nên dùng 'Sehr geehrte Frau' (không có -r).",
+          weight: 0.5
+        },
+        {
+          re: /\b(sehr\s+geehrte)\s+(herr)\b/gi,
+          cat: "Sai đuôi tính từ lời chào",
+          fixFn: () => "Sehr geehrter Herr",
+          explain: "'Herr' là giống đực nên phải có đuôi -r: 'Sehr geehrter Herr'.",
+          weight: 0.5
+        },
+        {
+          re: /\bliebe\s+(tom|jonas|lukas|max|tim|paul|peter)\b/gi,
+          cat: "Sai đuôi tính từ lời chào",
+          fixFn: (m) => `Lieber ${m[1][0].toUpperCase() + m[1].slice(1)}`,
+          explain: "Tên nam (giống đực) phải thêm đuôi '-r': 'Lieber ...'.",
+          weight: 0.45
+        },
+        {
+          re: /\b(es\s+tut\s+mir\s+(?:sehr\s+|total\s+|wirklich\s+)?(?:leid|laid)),\s+(ich\s+(?:kann|muss|habe|bin)|wir\s+(?:können|müssen))/gi,
+          cat: "Lỗi nối câu bằng dấu phẩy",
+          fixFn: (m) => `${m[1].replace(/laid/i, "leid")}, aber ${m[2]}`,
+          explain: "Hai mệnh đề chính không nối trực tiếp chỉ bằng dấu phẩy; cần thêm liên từ 'aber' (nhưng) hoặc tách câu bằng dấu '!'. Ngoài ra 'leid' viết với 'ei'.",
+          weight: 0.45
+        },
+        {
+          re: /\b(weil|dass|ob|wenn)\s+(ich|du|er|sie|es|wir|ihr|man)\s+(bin|bist|ist|sind|habe|hast|hat|haben|kann|kannst|können|muss|musst|müssen|will|möchte|gehe|komme|fahre|mache|arbeite|lerne)\b/gi,
+          cat: "Sai trật tự từ mệnh đề phụ",
+          fixFn: (m) => `${m[1]} ${m[2]} ... ${m[3]}`,
+          explain: "Sau liên từ phụ ('weil / dass / ob / wenn'), động từ chia bắt buộc phải đẩy xuống CUỐI mệnh đề phụ.",
+          weight: 0.65,
+          noAutoSplice: true
+        },
+        {
+          re: /\b(deshalb|trotzdem)\s+(ich|du|er|sie|wir)\s+([a-zäöüß]+)/gi,
+          cat: "Thiếu đảo ngữ sau liên từ",
+          fixFn: (m) => `${m[1]} ${m[3]} ${m[2]}`,
+          explain: "Sau 'deshalb / trotzdem' (vị trí 1), động từ chia phải đứng ngay vị trí 2 trước chủ ngữ.",
+          weight: 0.55
+        },
+        {
+          re: /\b(habe|hast|hat|haben)\s+([^.!?\n]{0,22})\b(gegangen|gekommen|gefahren|umgezogen|geblieben|geflogen)\b/gi,
+          cat: "Sai trợ động từ Perfekt",
+          fixFn: (m) => {
+            const aux = { habe: "bin", hast: "bist", hat: "ist", haben: "sind" }[m[1].toLowerCase()] || "bin";
+            return `${matchCaseLike(m[1], aux)} ${m[2]}${m[3]}`;
+          },
+          explain: "Động từ chỉ sự di chuyển / thay đổi trạng thái chia Perfekt với trợ động từ 'sein', không dùng 'haben'.",
+          weight: 0.55
+        },
+        {
+          re: /\b(ich\s+(?:bist|ist|sind|haben|hat|kannst|mussen|konnen)|wir\s+(?:bin|ist|habe|hat)|du\s+(?:bin|ist|sind|habe|haben))\b/gi,
+          cat: "Sai chia động từ theo chủ ngữ",
+          fixFn: (m) => m[0] + " (sửa chia động từ)",
+          explain: "Động từ tiếng Đức phải chia khớp với chủ ngữ (ich -e/bin/habe/kann/muss; du -st/bist/hast; wir/sie/Sie -en/sind/haben).",
+          weight: 0.65,
+          noAutoSplice: true
+        },
+        {
+          re: /\b(nicht\s+gehen)\b(?=[,.\n!?]|$)/gi,
+          cat: "Góp ý dùng từ tự nhiên hơn",
+          fixFn: () => "nicht kommen",
+          explain: "Khi hủy cuộc hẹn mà không ghi địa điểm ngay sau, người Đức dùng 'nicht kommen' (hoặc 'nicht mitgehen') thay vì 'nicht gehen'.",
+          weight: 0.25
+        }
+      ];
+
+      phraseRules.forEach(rule => {
+        rule.re.lastIndex = 0;
+        let m;
+        while ((m = rule.re.exec(text)) !== null) {
+          const fix = rule.fixFn(m);
+          const added = addSpan(m.index, m.index + m[0].length, rule.cat, fix, rule.explain, rule.weight, "local");
+          if (added && rule.noAutoSplice) {
+            spanIssues[spanIssues.length - 1].noAutoSplice = true;
+          }
+        }
       });
-      const hitPoints = pointResults.filter(x => x.ok).length;
-      const contentScore = Math.round((hitPoints / 3) * 4 * 10) / 10;
 
-      // 2. Form, Register (du vs. Sie), Greeting, Sign-off, Word Count (2.0 pts max)
-      const errors = [];
+      // ------------------------------------------------------------------
+      // 2. SINGLE-WORD TYPO, UMLAUT & ß DICTIONARY (CASE-PRESERVING)
+      // ------------------------------------------------------------------
+      const typoDict = {
+        "laid": ["leid", "Sai chính tả: cụm xin lỗi chuẩn là 'es tut mir leid' (viết với 'ei', không phải 'ai')."],
+        "heuter": ["heute", "Sai chính tả: 'hôm nay' trong tiếng Đức viết là 'heute' (không có chữ 'r')."],
+        "heut": ["heute", "Nên viết đầy đủ 'heute' (hôm nay) trong bài thi viết chuẩn Goethe."],
+        "konnen": ["können", "Thiếu dấu Umlaut 'ö': động từ 'có thể' viết là 'können'."],
+        "konnten": ["könnten", "Thiếu dấu Umlaut 'ö': câu nhờ vả lịch sự dùng 'könnten' (nếu kể quá khứ thì bỏ qua góp ý này)."],
+        "mochte": ["möchte", "Thiếu dấu Umlaut 'ö': 'muốn' lịch sự viết là 'möchte'."],
+        "mochten": ["möchten", "Thiếu dấu Umlaut 'ö': viết là 'möchten'."],
+        "mochtest": ["möchtest", "Thiếu dấu Umlaut 'ö': viết là 'möchtest'."],
+        "mussen": ["müssen", "Thiếu dấu Umlaut 'ü': động từ 'phải' viết là 'müssen'."],
+        "voher": ["vorher", "Thiếu chữ 'r': 'trước đó' viết là 'vorher' (gốc vor + her)."],
+        "zuruck": ["zurück", "Thiếu dấu Umlaut 'ü': 'quay lại / gọi lại' viết là 'zurück'."],
+        "zurueck": ["zurück", "Nên dùng chữ có dấu 'ü': 'zurück'."],
+        "aben": ["Abend", "Thiếu chữ 'd' và viết hoa danh từ: 'buổi tối' viết là 'Abend'."],
+        "abent": ["Abend", "Sai phụ âm cuối & viết hoa: 'buổi tối' viết là 'Abend'."],
+        "fur": ["für", "Thiếu dấu Umlaut 'ü': giới từ 'cho / vì' viết là 'für'."],
+        "uber": ["über", "Thiếu dấu Umlaut 'ü': giới từ 'về / trên' viết là 'über'."],
+        "spater": ["später", "Thiếu dấu Umlaut 'ä': 'muộn hơn / sau đó' viết là 'später'."],
+        "fruh": ["früh", "Thiếu dấu Umlaut 'ü': 'sớm' viết là 'früh'."],
+        "naturlich": ["natürlich", "Thiếu dấu Umlaut 'ü': 'tất nhiên' viết là 'natürlich'."],
+        "punktlich": ["pünktlich", "Thiếu dấu Umlaut 'ü': 'đúng giờ' viết là 'pünktlich'."],
+        "gluckwunsch": ["Glückwunsch", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Glückwunsch'."],
+        "prufung": ["Prüfung", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Prüfung'."],
+        "fuhrerschein": ["Führerschein", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Führerschein'."],
+        "nachste": ["nächste", "Thiếu dấu Umlaut 'ä': 'tiếp theo' viết là 'nächste'."],
+        "nachsten": ["nächsten", "Thiếu dấu Umlaut 'ä': viết là 'nächsten'."],
+        "nachster": ["nächster", "Thiếu dấu Umlaut 'ä': viết là 'nächster'."],
+        "gunstig": ["günstig", "Thiếu dấu Umlaut 'ü': 'giá rẻ / hợp lý' viết là 'günstig'."],
+        "gunstige": ["günstige", "Thiếu dấu Umlaut 'ü': viết là 'günstige'."],
+        "gunstiges": ["günstiges", "Thiếu dấu Umlaut 'ü': viết là 'günstiges'."],
+        "gunstigen": ["günstigen", "Thiếu dấu Umlaut 'ü': viết là 'günstigen'."],
+        "sehenswurdigkeiten": ["Sehenswürdigkeiten", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Sehenswürdigkeiten'."],
+        "getranke": ["Getränke", "Thiếu dấu Umlaut 'ä' và viết hoa danh từ: 'Getränke'."],
+        "ubungen": ["Übungen", "Thiếu dấu Umlaut 'Ü' và viết hoa danh từ: 'Übungen'."],
+        "offentlich": ["öffentlich", "Thiếu dấu Umlaut 'ö': viết là 'öffentlich'."],
+        "offentlichen": ["öffentlichen", "Thiếu dấu Umlaut 'ö': viết là 'öffentlichen'."],
+        "buro": ["Büro", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Büro'."],
+        "geschaft": ["Geschäft", "Thiếu dấu Umlaut 'ä' và viết hoa danh từ: 'Geschäft'."],
+        "strasse": ["Straße", "Sau nguyên âm dài 'a' viết 'ß' và viết hoa danh từ: 'Straße'."],
+        "heisse": ["heiße", "Sau nguyên âm đôi 'ei' viết 'ß': 'heiße'."],
+        "weiss": ["weiß", "Sau nguyên âm đôi 'ei' viết 'ß': 'weiß'."],
+        "grusse": ["Grüße", "Thiếu dấu Umlaut 'ü', chữ 'ß' và viết hoa danh từ: 'Grüße'."],
+        "gruße": ["Grüße", "Thiếu dấu Umlaut 'ü' và viết hoa danh từ: 'Grüße'."],
+        "grüsse": ["Grüße", "Sau nguyên âm dài 'ü' trong tiếng Đức chuẩn viết 'ß': 'Grüße'."],
+        "grussen": ["Grüßen", "Thiếu dấu Umlaut 'ü', chữ 'ß' và viết hoa: 'Grüßen'."],
+        "grüssen": ["Grüßen", "Viết chuẩn là 'Grüßen' (với ß)."],
+        "bestatigen": ["bestätigen", "Thiếu dấu Umlaut 'ä': 'xác nhận' viết là 'bestätigen'."],
+        "vieleicht": ["vielleicht", "Thiếu chữ 'l': 'có lẽ' viết với 2 chữ l -> 'vielleicht'."],
+        "vileicht": ["vielleicht", "Sai chính tả: viết là 'vielleicht'."],
+        "zusamen": ["zusammen", "Thiếu chữ 'm': 'cùng nhau' viết với 2 chữ m -> 'zusammen'."],
+        "geburstag": ["Geburtstag", "Thiếu chữ 't': 'sinh nhật' viết là 'Geburtstag'."],
+        "geburtag": ["Geburtstag", "Thiếu chữ 's': 'sinh nhật' viết là 'Geburtstag'."],
+        "enschuldigung": ["Entschuldigung", "Thiếu chữ 't': viết là 'Entschuldigung'."],
+        "interesiere": ["interessiere", "Thiếu chữ 's': viết với 2 chữ s -> 'interessiere'."],
+        "interessire": ["interessiere", "Thiếu chữ 'e' trong 'ie': viết là 'interessiere'."],
+        "schwimkurs": ["Schwimmkurs", "Thiếu chữ 'm': viết với 2 chữ m -> 'Schwimmkurs'."],
+        "wiel": ["weil", "Đảo ngược chữ cái 'ie/ei': 'bởi vì' viết là 'weil'."],
+        "mus": ["muss", "Động từ 'müssen' ngôi ich/er viết với 2 chữ s: 'muss'."],
+        "hause": ["Hause", "Danh từ 'Hause' trong 'zu Hause / nach Hause' luôn phải viết hoa chữ H."],
+        "ware": ["wäre", "Thiếu dấu Umlaut 'ä': Konjunktiv II của 'sein' viết là 'wäre'."],
+        "hatte": null // handled contextually with 'gern'
+      };
+
+      const wordRe = /\b[A-Za-zÄÖÜäöüß]+\b/g;
+      let wm;
+      while ((wm = wordRe.exec(text)) !== null) {
+        const rawW = wm[0];
+        const low = rawW.toLowerCase();
+        if (typoDict[low]) {
+          const [target, explain] = typoDict[low];
+          const fixed = matchCaseLike(rawW, target);
+          addSpan(wm.index, wm.index + rawW.length, "Lỗi chính tả / Thiếu dấu Umlaut", fixed, explain, 0.45, "local");
+        }
+      }
+
+      // Contextual 'hatte gern' -> 'hätte gern', 'wurde gern' -> 'würde gern'
+      const k2GernRe = /\b(hatte|wurde)\s+gern\b/gi;
+      let km;
+      while ((km = k2GernRe.exec(text)) !== null) {
+        const fixWord = km[1].toLowerCase() === "hatte" ? "hätte" : "würde";
+        addSpan(km.index, km.index + km[1].length, "Thiếu dấu Umlaut (Konjunktiv II)", matchCaseLike(km[1], fixWord), `Ước muốn/đề nghị lịch sự với 'gern' phải dùng Konjunktiv II có dấu Umlaut: '${fixWord} gern'.`, 0.45, "local");
+      }
+
+      // ------------------------------------------------------------------
+      // 3. PUNCTUATION ERRORS (SLASH INSTEAD OF ?, MISSING ?)
+      // ------------------------------------------------------------------
+      const slashQRe = /([A-Za-zÄÖÜäöüß]+)\/(?=\s|$)/g;
+      let sm;
+      while ((sm = slashQRe.exec(text)) !== null) {
+        addSpan(sm.index, sm.index + sm[0].length, "Sai dấu câu ('/' thay cho '?')", `${sm[1]}?`, "Bạn gõ nhầm dấu gạch chéo '/' thay cho dấu chấm hỏi '?' ở cuối câu hỏi.", 0.4, "local");
+      }
+
+      // ------------------------------------------------------------------
+      // 4. GERMAN NOUN CAPITALIZATION (GROßSCHREIBUNG) & FORMAL 'Sie'
+      // ------------------------------------------------------------------
+      const commonNouns = [
+        "termin", "arzttermin", "kino", "zeit", "uhr", "samstag", "sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag",
+        "wochenende", "kuchen", "salat", "kurs", "schwimmkurs", "prüfung", "führerschein", "grüße", "fieber", "pizza", "restaurant",
+        "glückwunsch", "abend", "tag", "preis", "geld", "dresden", "august", "urlaub", "hotel", "hotels", "zentrum", "informationen",
+        "sehenswürdigkeiten", "kultur", "museum", "woche", "geburtstag", "einladung", "party", "kaffee", "eltern", "zimmer", "stadt",
+        "freunde", "familie", "arbeit", "dank", "handtuch", "badehose", "name", "adresse", "nachmittag", "vormittag", "mittag", "nacht"
+      ];
+      commonNouns.forEach(n => {
+        const re = new RegExp(`(?<![A-ZÄÖÜa-zäöüß])\\b${n}\\b`, "g");
+        let nm;
+        while ((nm = re.exec(text)) !== null) {
+          addSpan(nm.index, nm.index + nm[0].length, "Viết hoa danh từ (Großschreibung)", n[0].toUpperCase() + n.slice(1), `Danh từ tiếng Đức '${n[0].toUpperCase() + n.slice(1)}' BẮT BUỘC phải viết hoa chữ cái đầu.`, 0.35, "local");
+        }
+      });
+
+      if (isFormal) {
+        const lowerSieRe = /\b(ihnen|sie)\b/g;
+        let lsm;
+        while ((lsm = lowerSieRe.exec(text)) !== null) {
+          const after = text.slice(lsm.index + lsm[0].length, lsm.index + lsm[0].length + 12);
+          if (lsm[1] === "sie" && /^\s+(ist|hat|kommt|war)\b/.test(after)) continue;
+          addSpan(lsm.index, lsm.index + lsm[0].length, "Viết hoa đại từ lịch sự", lsm[1][0].toUpperCase() + lsm[1].slice(1), "Trong Email trang trọng, đại từ lịch sự 'Sie / Ihnen / Ihr' LUÔN phải viết hoa ở mọi vị trí.", 0.45, "local");
+        }
+      }
+
+      // Wrong uppercase right after greeting comma
+      const afterCommaCap = /(?:hallo|liebe|lieber|sehr geehrte(?:r)?)\s+[A-ZÄÖÜa-zäöüß\s]{2,25},\s*\n*\s*(Ich|Im|Es|Vielen|Leider|Können|Könnten|Hast|Hättest|Wollen|Herzlichen|Wir)\b/;
+      const acMatch = text.match(afterCommaCap);
+      if (acMatch) {
+        const w = acMatch[1];
+        const wPos = text.indexOf(w, acMatch.index + acMatch[0].length - w.length - 1);
+        if (wPos >= 0) {
+          addSpan(wPos, wPos + w.length, "Chính tả sau dấu phẩy lời chào", w.toLowerCase(), "Theo quy tắc viết thư tiếng Đức, sau dấu phẩy lời chào ('Hallo Jonas,'), chữ đầu tiên viết THƯỜNG (trừ danh từ hoặc 'Sie').", 0.25, "local");
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 5. MERGE OPTIONAL LANGUAGETOOL MATCHES (NON-OVERLAPPING)
+      // ------------------------------------------------------------------
+      extraIssues.forEach(ext => {
+        addSpan(ext.start, ext.end, ext.cat, ext.fix, ext.explain, ext.weight || 0.4, "lt");
+      });
+
+      // ------------------------------------------------------------------
+      // 6. SPLIT INTO SENTENCES & CHECK MISSING QUESTION MARKS PER SENTENCE
+      // ------------------------------------------------------------------
+      const segments = [];
+      const lineRe = /[^\n]+/g;
+      let lm;
+      while ((lm = lineRe.exec(text)) !== null) {
+        const lineStr = lm[0];
+        const lineStart = lm.index;
+        // Split a single line further on sentence terminators (. ! ? /) followed by space + letter
+        const subRe = /[^.!?/]+(?:[.!?/]+|$)/g;
+        let subM;
+        while ((subM = subRe.exec(lineStr)) !== null) {
+          const rawSeg = subM[0];
+          const trimmed = rawSeg.trim();
+          if (!trimmed) continue;
+          const leadSpaces = rawSeg.indexOf(trimmed);
+          const segStart = lineStart + subM.index + leadSpaces;
+          const segEnd = segStart + trimmed.length;
+          segments.push({ start: segStart, end: segEnd, raw: trimmed });
+        }
+      }
+
+      const questionStarterRe = /^(können|konnen|könnten|konnten|wollen|hättest|hattest|hast|kann|kannst|wann|wo|wie|was|welche|welcher|welches|feierst|gehen|kommst|passt|möchtest|mochtest|darf|gibt\s+es)\b/i;
+      segments.forEach(seg => {
+        if (questionStarterRe.test(seg.raw) && !/[?\/]$/.test(seg.raw)) {
+          // Find the last word of this sentence to attach missing '?'
+          const lastWordMatch = seg.raw.match(/([A-Za-zÄÖÜäöüß]+)[.,;]?$/);
+          if (lastWordMatch) {
+            const lwStart = seg.end - lastWordMatch[0].length;
+            const lwEnd = seg.end;
+            const existing = spanIssues.find(it => it.start === lwStart && it.end === lwEnd);
+            if (existing) {
+              if (!existing.fix.endsWith("?")) existing.fix = existing.fix.replace(/[.,;]$/, "") + "?";
+              existing.explain += " Đồng thời câu hỏi này còn thiếu dấu chấm hỏi '?' ở cuối.";
+            } else {
+              addSpan(lwStart, lwEnd, "Thiếu dấu chấm hỏi (?)", `${lastWordMatch[1]}?`, `Câu "${seg.raw}" là câu hỏi trực tiếp nên cần kết thúc bằng dấu chấm hỏi '?'.`, 0.35, "local");
+            }
+          }
+        }
+      });
+
+      spanIssues.sort((a, b) => a.start - b.start);
+
+      // ------------------------------------------------------------------
+      // 7. BUILD FULL AUTO-CORRECTED DRAFT ('improved')
+      // ------------------------------------------------------------------
+      let improved = text;
+      for (let i = spanIssues.length - 1; i >= 0; i--) {
+        const it = spanIssues[i];
+        if (it.noAutoSplice || !it.fix) continue;
+        improved = improved.slice(0, it.start) + it.fix + improved.slice(it.end);
+      }
+
+      // ------------------------------------------------------------------
+      // 8. BUILD SENTENCE-BY-SENTENCE BREAKDOWN
+      // ------------------------------------------------------------------
+      const sentenceBreakdown = segments.map((seg, idx) => {
+        const segIssues = spanIssues.filter(it => it.start >= seg.start && it.end <= seg.end);
+        let segFixed = seg.raw;
+        for (let i = segIssues.length - 1; i >= 0; i--) {
+          const it = segIssues[i];
+          if (it.noAutoSplice || !it.fix) continue;
+          const relStart = it.start - seg.start;
+          const relEnd = it.end - seg.start;
+          segFixed = segFixed.slice(0, relStart) + it.fix + segFixed.slice(relEnd);
+        }
+        // Label type (Greeting / Signoff / Sentence)
+        let role = `Câu ${idx + 1}`;
+        if (idx === 0 && /^(hallo|liebe|lieber|hi|sehr\s+geehrte)/i.test(seg.raw)) role = "Lời chào mở đầu";
+        else if (idx >= segments.length - 2 && /^(liebe|viele|mit\s+freundlich|bis\s+bald|dein|deine)/i.test(seg.raw)) role = "Lời kết thư";
+        else if (idx === segments.length - 1 && seg.raw.split(/\s+/).length <= 2 && !/[.!?]/.test(seg.raw)) role = "Chữ ký";
+        return {
+          role,
+          start: seg.start,
+          end: seg.end,
+          raw: seg.raw,
+          fixed: segFixed,
+          issues: segIssues
+        };
+      });
+
+      // ------------------------------------------------------------------
+      // 9. FORM / REGISTER / WORD COUNT CHECKS (2.0 pts max)
+      // ------------------------------------------------------------------
       let formScore = 2.0;
-
       const hasInformalGreeting = /^(hallo|liebe|lieber|hi)\b/i.test(text);
       const hasFormalGreeting = /sehr geehrte\s+(damen und herren|(?:r)?\s*(?:frau|herr))|sehr geehrter\s+herr/i.test(text);
-      const hasInformalSignoff = /(liebe grüße|viele grüße|bis bald|dein|deine|lg\b)/i.test(text);
-      const hasFormalSignoff = /(mit freundlichen grüßen|freundliche grüße|viele grüße)/i.test(text);
+      const hasInformalSignoff = /(liebe\s+grüße|viele\s+grüße|bis\s+bald|dein|deine|lg\b)/i.test(text);
+      const hasFormalSignoff = /(mit\s+freundlichen\s+grüßen|freundliche\s+grüße|viele\s+grüße)/i.test(text);
+      const hasApproxSignoff = /(liebe|viele|mit\s+freundlich).*(grüße|grüsse|grusse|gruße|grosse|große)/i.test(text);
 
       if (isFormal) {
         if (!hasFormalGreeting) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Bố cục & Xưng hô",
             found: "Thiếu lời chào trang trọng (Anrede)",
-            fix: "Sehr geehrte Damen und Herren,",
-            explain: "Email trang trọng gửi phòng thông tin du lịch (không rõ tên người nhận) phải mở đầu bằng 'Sehr geehrte Damen und Herren,'."
+            fix: opts.formalGreetingHint || "Sehr geehrte Damen und Herren,",
+            explain: "Email trang trọng bắt buộc mở đầu bằng 'Sehr geehrte Frau ...,' / 'Sehr geehrter Herr ...,' hoặc 'Sehr geehrte Damen und Herren,'."
           });
         }
-        if (!hasFormalSignoff) {
+        if (!hasFormalSignoff && !hasApproxSignoff) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Bố cục & Xưng hô",
             found: "Thiếu lời kết thư trang trọng (Grußformel)",
             fix: "Mit freundlichen Grüßen\n[Tên của bạn]",
-            explain: "Email trang trọng phải kết thúc bằng 'Mit freundlichen Grüßen' kèm họ tên của bạn ở dòng dưới."
+            explain: "Email trang trọng phải kết thúc bằng 'Mit freundlichen Grüßen' kèm tên bạn."
           });
         }
         if (/\b(du|dich|dir|dein|deine|deinen|hallo)\b/i.test(text)) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Sai ngôi xưng hô",
             found: "Dùng 'du / dich / dir / Hallo' trong Email trang trọng",
-            fix: "Đổi sang ngôi 'Sie / Ihnen / Ihr' và mở đầu 'Sehr geehrte Damen und Herren,'",
-            explain: "Đề 1 gửi cơ quan/phòng du lịch nên bắt buộc dùng ngôi lịch sự 'Sie' (Siezen), không dùng 'du' hay 'Hallo'."
+            fix: "Đổi sang ngôi 'Sie / Ihnen / Ihr' và mở đầu 'Sehr geehrte(r)...'",
+            explain: "Đề bài yêu cầu văn phong trang trọng (Siezen), không dùng 'du' hay 'Hallo'."
           });
         }
       } else {
         if (!hasInformalGreeting) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Bố cục & Xưng hô",
             found: "Thiếu lời chào mở đầu thân mật",
-            fix: "Lieber Tom, hoặc Hallo Tom,",
-            explain: "Thư gửi bạn thân cần mở đầu bằng 'Lieber Tom,' hoặc 'Hallo Tom,'."
+            fix: opts.informalGreetingHint || "Hallo Jonas,",
+            explain: "Tin nhắn/thư gửi bạn thân cần mở đầu bằng 'Hallo [Tên],' hoặc 'Liebe(r) [Tên],'."
           });
         }
-        if (!hasInformalSignoff) {
+        if (!hasInformalSignoff && !hasApproxSignoff) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Bố cục & Xưng hô",
             found: "Thiếu lời kết thân mật",
             fix: "Liebe Grüße,\n[Tên của bạn]",
-            explain: "Kết thúc thư cho bạn bè bằng 'Liebe Grüße,' hoặc 'Bis bald,' kèm tên bạn."
+            explain: "Kết thúc tin nhắn/thư cho bạn bè bằng 'Liebe Grüße,' hoặc 'Bis bald,' kèm tên bạn."
           });
         }
         if (/sehr geehrte/i.test(text)) {
           formScore -= 0.5;
-          errors.push({
+          globalErrors.push({
             cat: "Sai ngôi xưng hô",
             found: "Dùng 'Sehr geehrte...' với bạn thân",
-            fix: "Đổi thành 'Lieber Tom,' hoặc 'Hallo Tom,'",
-            explain: "Đề 2 viết cho bạn thân (Tom) nên phải dùng văn phong thân mật (duzen), không dùng lời chào hành chính."
+            fix: opts.informalGreetingHint || "Hallo [Tên],",
+            explain: "Viết cho bạn thân nên dùng văn phong thân mật (duzen), không dùng lời chào hành chính."
           });
         }
       }
 
       if (words < minWords) {
         formScore -= 0.5;
-        errors.push({
+        globalErrors.push({
           cat: "Độ dài bài viết",
-          found: `Bài viết mới có ${words} từ (quá ngắn so với mục tiêu ${minWords}–${maxWords} từ)`,
-          fix: `Bổ sung thêm ${minWords - words}–${minWords - words + 6} từ để trả lời trọn vẹn 3 ý đề bài.`,
-          explain: "Bài viết A1 cần khoảng 30 từ (tối thiểu ~25 từ) để đủ ý và đạt điểm tối đa phần Schreiben Teil 2."
+          found: `Bài viết mới có ${words} từ (quá ngắn so với chuẩn ${minWords}–${maxWords} từ)`,
+          fix: `Bổ sung thêm ${minWords - words}–${minWords - words + 6} từ để diễn đạt trọn vẹn 3 ý đề bài.`,
+          explain: "Viết thiếu số từ tối thiểu dễ làm bài sơ sài, mất điểm cả phần Nội dung lẫn Từ vựng."
         });
       }
       formScore = Math.max(0, Math.round(formScore * 10) / 10);
 
-      // 3. Grammar & Orthography Error Detection (4.0 pts max)
-      let gramPenalty = 0;
-      const addErr = (cat, found, fix, explain, weight = 0.5) => {
-        gramPenalty += weight;
-        errors.push({ cat, found, fix, explain });
-      };
+      // ------------------------------------------------------------------
+      // 10. COMPUTE REALISTIC GRAMMAR SCORE & COMBINED ERRORS LIST
+      // ------------------------------------------------------------------
+      const gramPenalty = spanIssues.reduce((sum, it) => sum + (it.weight || 0.4), 0);
+      const grammarScore = words < 8 ? 0 : Math.max(0, Math.round((4.0 - gramPenalty) * 10) / 10);
 
-      // Rule A: Verb position after weil / dass / ob / wenn
-      const subOrderRe = /\b(weil|dass|ob|wenn)\s+(ich|du|er|sie|es|wir|ihr|man|der\s+\w+|die\s+\w+|das\s+\w+)\s+(bin|bist|ist|sind|habe|hast|hat|haben|kann|kannst|können|muss|musst|müssen|will|möchte|gehe|komme|fahre|mache|arbeite|lerne)\b/gi;
-      let m;
-      while ((m = subOrderRe.exec(text)) !== null) {
-        addErr(
-          "Trật tự từ mệnh đề phụ",
-          `"${m[0]} ..."`,
-          `Đẩy động từ chia "${m[3]}" xuống CUỐI mệnh đề phụ (ví dụ: "${m[1]} ${m[2]} ... ${m[3]}")`,
-          `Sau liên từ phụ '${m[1]}', động từ chia bắt buộc đứng ở vị trí cuối cùng của mệnh đề.`
-        );
-      }
-
-      // Rule B: Gender agreement in greeting
-      if (/sehr geehrter\s+frau/i.test(text)) {
-        addErr("Sai đuôi tính từ lời chào", '"Sehr geehrter Frau"', '"Sehr geehrte Frau"', "'Frau' là giống cái nên dùng 'Sehr geehrte Frau' (không có -r).");
-      }
-      if (/sehr geehrte\s+herr\b/i.test(text)) {
-        addErr("Sai đuôi tính từ lời chào", '"Sehr geehrte Herr"', '"Sehr geehrter Herr"', "'Herr' là giống đực nên phải thêm -r: 'Sehr geehrter Herr'.");
-      }
-      if (/\bliebe\s+tom\b/i.test(text)) {
-        addErr("Sai đuôi tính từ lời chào", '"Liebe Tom"', '"Lieber Tom"', "Tom là tên nam (giống đực) nên phải dùng 'Lieber Tom,' (có đuôi -r).");
-      }
-
-      // Rule C: Capitalization right after greeting comma
-      const afterCommaCap = /(?:hallo|liebe|lieber|sehr geehrte(?:r)?)\s+[A-ZÄÖÜa-zäöüß\s]{2,25},\s*\n*\s*(Ich|Im|Es|Vielen|Leider|Können|Könnten|Hast|Hättest|Wollen|Wir)\b/;
-      const acMatch = text.match(afterCommaCap);
-      if (acMatch) {
-        const w = acMatch[1];
-        addErr(
-          "Chính tả sau dấu phẩy lời chào",
-          `Viết hoa "${w}" ngay sau dấu phẩy lời chào`,
-          `Viết thường "${w.toLowerCase()}" (trừ danh từ hoặc đại từ "Sie")`,
-          "Trong quy tắc viết thư tiếng Đức, sau dấu phẩy của lời chào (Lieber Tom, / Sehr geehrte Damen und Herren,), chữ đầu tiên của đoạn mở đầu viết THƯỜNG.",
-          0.3
-        );
-      }
-
-      // Rule D: Lowercase 'sie / ihnen' in formal email
-      if (isFormal) {
-        const lowerSie = text.match(/\b(ihnen|sie)\b/);
-        if (lowerSie && !/\bsie\s+(ist|hat|kommt|war)\b/.test(text)) {
-          addErr(
-            "Viết hoa đại từ lịch sự",
-            `Viết thường "${lowerSie[1]}" trong Email trang trọng`,
-            `Viết hoa thành "${lowerSie[1][0].toUpperCase() + lowerSie[1].slice(1)}"`,
-            "Trong tiếng Đức, đại từ lịch sự 'Sie / Ihnen / Ihr' (Quý vị) LUÔN phải viết hoa ở mọi vị trí trong câu."
-          );
-        }
-      }
-
-      // Rule E: Common lowercase German nouns
-      const commonNouns = ["dresden", "august", "urlaub", "hotel", "hotels", "zentrum", "informationen", "sehenswürdigkeiten", "kultur", "museum", "woche", "samstag", "sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "wochenende", "geburtstag", "einladung", "party", "kaffee", "eltern", "zeit", "uhr", "grüße", "grüsse", "dank", "zimmer", "preis", "stadt", "abend", "tag", "termin", "freunde", "familie", "arbeit"];
-      const lowerNounsFound = [];
-      commonNouns.forEach(n => {
-        const re = new RegExp(`(?<![A-ZÄÖÜa-zäöüß])\\b${n}\\b`);
-        if (re.test(text)) lowerNounsFound.push(n);
-      });
-      if (lowerNounsFound.length > 0) {
-        const sample = lowerNounsFound.slice(0, 4);
-        addErr(
-          "Viết hoa danh từ (Großschreibung)",
-          `Chưa viết hoa danh từ: ${sample.map(x => `"${x}"`).join(", ")}`,
-          `Sửa thành: ${sample.map(x => `"${x[0].toUpperCase() + x.slice(1)}"`).join(", ")}`,
-          "Tất cả danh từ trong tiếng Đức (tên thành phố, tháng, ngày trong tuần, Hotel, Urlaub, Einladung, Zeit, Grüße...) đều BẮT BUỘC viết hoa chữ cái đầu."
-        );
-      }
-
-      // Rule F: Verb + Dativ errors
-      const dativErr = text.match(/\b(gratuliere|gratulieren|helfe|helfen|danke|danken)\s+(dich|mich)\b/i);
-      if (dativErr) {
-        const fixPron = dativErr[2].toLowerCase() === "dich" ? "dir" : "mir";
-        addErr("Sai cách Dativ", `"${dativErr[0]}"`, `"${dativErr[1]} ${fixPron}"`, `Động từ '${dativErr[1]}' luôn đi với tân ngữ Dativ (${fixPron}), không dùng Akkusativ (${dativErr[2]}).`);
-      }
-
-      // Rule G: mit + Akk / für + Dat
-      const mitErr = text.match(/\bmit\s+(den\s+\w+(?!n\b)|einen|mich|dich)\b/i);
-      if (mitErr) {
-        addErr("Sai cách sau giới từ 'mit'", `"${mitErr[0]}"`, "Dùng Dativ: mit dem / mit einem / mit mir / mit dir", "Giới từ 'mit' 100% đi với cách Dativ.");
-      }
-      const fuerErr = text.match(/\bfür\s+(mir|dir|dem|einem|deiner)\b/i);
-      if (fuerErr) {
-        addErr("Sai cách sau giới từ 'für'", `"${fuerErr[0]}"`, "Dùng Akkusativ: für mich / für dich / für deine Einladung", "Giới từ 'für' 100% đi với cách Akkusativ.");
-      }
-
-      // Rule H: Perfekt haben vs sein
-      const perfErr = text.match(/\b(habe|hast|hat|haben)\s+[^.!?]{0,25}\b(gegangen|gekommen|gefahren|umgezogen|geblieben|geflogen)\b/i);
-      if (perfErr) {
-        addErr("Sai trợ động từ Perfekt", `"${perfErr[0]}"`, `Đổi '${perfErr[1]}' sang 'bin / bist / ist / sind' + ${perfErr[2]}`, `Động từ chỉ sự di chuyển ('${perfErr[2]}') chia Perfekt với trợ động từ 'sein', không dùng 'haben'.`);
-      }
-
-      // Rule I: deshalb / trotzdem without inversion
-      const invErr = text.match(/\b(deshalb|trotzdem)\s+(ich|du|er|sie|wir)\s+([a-zäöüß]+)/i);
-      if (invErr) {
-        addErr("Thiếu đảo ngữ sau liên từ", `"${invErr[0]}"`, `"${invErr[1]} ${invErr[3]} ${invErr[2]}"`, `Sau '${invErr[1]}' (vị trí 1), động từ chia phải đứng ngay vị trí 2 trước chủ ngữ.`);
-      }
-
-      // Rule J: Basic subject-verb conjugation
-      const conjErr = text.match(/\b(ich\s+(bist|ist|sind|haben|hat|kannst|mussen|konnen)|wir\s+(bin|ist|habe|hat)|du\s+(bin|ist|sind|habe|haben))\b/i);
-      if (conjErr) {
-        addErr("Sai chia động từ theo chủ ngữ", `"${conjErr[0]}"`, "Kiểm tra lại bảng chia động từ (ich bin/habe/kann/muss; du bist/hast/kannst; wir sind/haben)", "Động từ tiếng Đức phải chia khớp với chủ ngữ (ich -e, du -st, er/sie/es -t, wir/sie/Sie -en).");
-      }
-
-      // Rule K: Common spelling mistakes in sign-offs
-      if (/mit\s+freundlich\s+grüß/i.test(text)) {
-        addErr("Sai đuôi tính từ kết thư", '"Mit freundlich Grüßen"', '"Mit freundlichen Grüßen"', "'mit + Dativ số nhiều' -> tính từ phải có đuôi '-en': 'Mit freundlichen Grüßen'.");
-      }
-      if (/\bgrüsse\b/i.test(text)) {
-        addErr("Chính tả chữ ß", '"Grüsse"', '"Grüße"', "Sau nguyên âm dài 'ü' trong tiếng Đức chuẩn viết 'ß': 'Grüße'.", 0.25);
-      }
-
-      // Rule L: Question mark check
-      const hasQuestionWord = /\b(wann|wie viel|welche|hast du|hättest du|wollen wir|können sie|könnten sie|gibt es|was kann)\b/i.test(text);
-      if (hasQuestionWord && !text.includes("?")) {
-        addErr("Thiếu dấu chấm hỏi (?)", "Có câu hỏi trong bài nhưng chưa đặt dấu '?'", "Thêm dấu '?' vào cuối câu hỏi trực tiếp.", "Câu hỏi trực tiếp trong tiếng Đức cần kết thúc bằng dấu chấm hỏi '?'.", 0.3);
-      }
-
-      const grammarScore = words < 8 ? 0 : Math.max(0.5, Math.round((4.0 - gramPenalty) * 10) / 10);
-      const total10 = Math.min(10, Math.round((contentScore + formScore + grammarScore) * 10) / 10);
-      const passed = total10 >= 6.0;
-
-      // Build auto-fixed preview text for mechanical fixes
-      let improved = text;
-      improved = improved.replace(/sehr geehrter\s+frau/gi, "Sehr geehrte Frau");
-      improved = improved.replace(/sehr geehrte\s+herr\b/gi, "Sehr geehrter Herr");
-      improved = improved.replace(/\bliebe\s+tom\b/gi, "Lieber Tom");
-      improved = improved.replace(/mit\s+freundlich\s+grüßen/gi, "Mit freundlichen Grüßen");
-      improved = improved.replace(/\bgrüsse\b/gi, "Grüße");
-      commonNouns.forEach(n => {
-        const re = new RegExp(`(?<![A-ZÄÖÜa-zäöüß])\\b${n}\\b`, "g");
-        improved = improved.replace(re, n[0].toUpperCase() + n.slice(1));
-      });
+      const allErrors = [
+        ...spanIssues.map(it => ({
+          cat: it.cat,
+          found: `"${it.wrong}"`,
+          fix: `"${it.fix}"`,
+          explain: it.explain
+        })),
+        ...globalErrors
+      ];
 
       return {
+        text,
         words,
-        contentScore,
         formScore,
         grammarScore,
+        spanIssues,
+        globalErrors,
+        errors: allErrors,
+        sentenceBreakdown,
+        improved
+      };
+    }
+
+    function renderHighlightedSegment(rawStr, baseOffset, issues, darkMode = false) {
+      if (!issues || issues.length === 0) return escHtmlText(rawStr);
+      let out = "";
+      let cursor = 0;
+      const sorted = [...issues].sort((a, b) => a.start - b.start);
+      sorted.forEach(it => {
+        const s = Math.max(cursor, it.start - baseOffset);
+        const e = Math.min(rawStr.length, it.end - baseOffset);
+        if (s > cursor) out += escHtmlText(rawStr.slice(cursor, s));
+        if (e > s) {
+          const wrongHtml = escHtmlText(rawStr.slice(s, e));
+          const fixHtml = escHtmlText(it.fix);
+          const wrapCls = darkMode
+            ? "inline-flex flex-wrap items-baseline gap-1 px-1 py-0.5 mx-0.5 rounded bg-rose-500/25 border-b-2 border-rose-400 text-rose-200 font-bold"
+            : "inline-flex flex-wrap items-baseline gap-1 px-1 py-0.5 mx-0.5 rounded bg-rose-100 border-b-2 border-rose-500 text-rose-900 font-bold";
+          const fixCls = darkMode
+            ? "text-[11px] font-extrabold text-emerald-300 bg-emerald-500/25 px-1 rounded"
+            : "text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-1 rounded";
+          out += `<span class="${wrapCls}" title="${escHtmlText(it.explain)}"><span class="line-through decoration-rose-500/80">${wrongHtml}</span><span class="${fixCls}">→ ${fixHtml}</span></span>`;
+          cursor = e;
+        }
+      });
+      if (cursor < rawStr.length) out += escHtmlText(rawStr.slice(cursor));
+      return out;
+    }
+
+    async function fetchLanguageToolExtraIssues(text, existingSpans) {
+      const controller = new AbortController();
+      const timerId = setTimeout(() => controller.abort(), 4500);
+      try {
+        const params = new URLSearchParams();
+        params.append("language", "de-DE");
+        params.append("text", text);
+        const resp = await fetch("https://api.languagetool.org/v2/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
+          signal: controller.signal
+        });
+        clearTimeout(timerId);
+        if (!resp.ok) return [];
+        const data = await resp.json();
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        const lines = text.split("\n");
+        const lastLine = (lines[lines.length - 1] || "").trim();
+        const ignoreNames = new Set(["huong", "minh", "huy", "lan", "nam", "anh", "linh", "trang", "tuan", "duc", "jonas", "laura", "weber", "becker", "tom", "lisa", "lukas", "anna"]);
+        const catMap = {
+          TYPOS: "Lỗi chính tả (Kiểm tra sâu)",
+          CASING: "Lỗi viết hoa / viết thường",
+          GRAMMAR: "Lỗi ngữ pháp tiếng Đức",
+          PUNCTUATION: "Lỗi dấu câu",
+          CONFUSED_WORDS: "Nhầm từ dễ lẫn",
+          COMPOUNDING: "Lỗi ghép từ tiếng Đức",
+          MISC: "Góp ý chính tả & ngữ pháp"
+        };
+        const out = [];
+        for (const m of matches) {
+          const start = m.offset;
+          const end = m.offset + m.length;
+          const wrong = text.slice(start, end);
+          const low = wrong.trim().toLowerCase();
+          if (!low || ignoreNames.has(low)) continue;
+          // Ignore 1-word Vietnamese signature on the final line
+          if (lastLine && wrong.trim() === lastLine && lastLine.split(/\s+/).length <= 2) continue;
+          // Skip if already covered by local engine
+          if (existingSpans.some(it => start < it.end && end > it.start)) continue;
+          const catId = (m.rule && m.rule.category && m.rule.category.id) || "MISC";
+          if (catId === "STYLE" || catId === "REDUNDANCY") continue;
+          const topFix = m.replacements && m.replacements[0] ? m.replacements[0].value : "";
+          if (!topFix || topFix === wrong) continue;
+          const viCat = catMap[catId] || "Lỗi chính tả & ngữ pháp (Kiểm tra sâu)";
+          const msg = m.shortMessage || m.message || "Cần kiểm tra lại cách viết từ này trong tiếng Đức.";
+          out.push({
+            start,
+            end,
+            cat: viCat,
+            fix: topFix,
+            explain: `${msg} → Gợi ý sửa chuẩn: "${topFix}".`,
+            weight: catId === "TYPOS" || catId === "GRAMMAR" ? 0.45 : 0.3
+          });
+        }
+        return out;
+      } catch (e) {
+        clearTimeout(timerId);
+        return [];
+      }
+    }
+    function analyzeA1Writing(p, rawText, extraIssues = []) {
+      const text = (rawText || "").trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const isFormal = p.id === "aw1";
+
+      const pointRules = {
+        "aw1": [
+          { re: /(dresden|urlaub|reise|reisen|fahren|besuchen).*(august|sommer|woche|möchte|mochte|will|komme)|(august).*(dresden|urlaub|reise|fahren|besuchen)/i, suggest: "Im August möchte ich eine Woche Urlaub in Dresden machen." },
+          { re: /(hotel|hotels|zimmer|unterkunft|pension|übernacht).*(günstig|gunstig|billig|preiswert|zentrum|mitte|information|tipp|empfehl|kostet)|(günstig|gunstig|billig).*(hotel|zimmer)/i, suggest: "Können Sie mir bitte Informationen über ein günstiges Hotel im Zentrum schicken?" },
+          { re: /(sehenswürdigkeit|sehenswurdigkeit|kultur|museum|museen|veranstaltung|programm|konzert|besichtigen|anschauen|tipps|was kann man)/i, suggest: "Außerdem möchte ich wissen, welche Sehenswürdigkeiten und Kulturprogramme es gibt." }
+        ],
+        "aw2": [
+          { re: /(danke|vielen dank|herzlichen dank|einladung)/i, suggest: "Vielen Dank für deine nette Einladung zu deinem Geburtstag!" },
+          { re: /(tut mir|leid|laid|entschuldig|sorry|leider).*(nicht kommen|nicht gehen|kann.*nicht|keine zeit|arbeit|krank|eltern|besuch|termin|weil|denn)|nicht kommen.*(weil|denn|arbeit|krank|eltern|besuch)/i, suggest: "Es tut mir sehr leid, aber am Samstag kann ich leider nicht kommen, weil ich arbeiten muss." },
+          { re: /(nächste woche|nachste woche|nächsten|nachsten|treffen|kaffee|essen|trinken|zeit|wann|sehen|zusammen)/i, suggest: "Hast du nächste Woche Zeit? Dann gehen wir zusammen Kaffee trinken." }
+        ]
+      };
+
+      const rules = pointRules[p.id] || [];
+      const pointResults = p.points.map((pt, i) => {
+        const rule = rules[i];
+        const ok = rule ? rule.re.test(text) : words >= 25;
+        return { label: pt, ok, suggest: rule ? rule.suggest : "" };
+      });
+      const hitPoints = pointResults.filter(x => x.ok).length;
+      const contentScore = Math.round((hitPoints / 3) * 4 * 10) / 10;
+
+      const core = buildWritingAnalysisCore(text, {
+        isFormal,
+        minWords: 25,
+        maxWords: 45,
+        formalGreetingHint: "Sehr geehrte Damen und Herren,",
+        informalGreetingHint: "Lieber Tom,",
+        extraIssues
+      });
+
+      const total10 = Math.min(10, Math.round((contentScore + core.formScore + core.grammarScore) * 10) / 10);
+      const passed = total10 >= 6.0;
+
+      return {
+        text: core.text,
+        words: core.words,
+        contentScore,
+        formScore: core.formScore,
+        grammarScore: core.grammarScore,
         total10,
         passed,
         pointResults,
-        errors,
-        improved,
+        spanIssues: core.spanIssues,
+        sentenceBreakdown: core.sentenceBreakdown,
+        errors: core.errors,
+        improved: core.improved,
+        deepChecked: extraIssues.length > 0,
         gradedAt: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       };
     }
@@ -1838,14 +2258,21 @@
     function renderA1WritingGradeReport(p, g) {
       const badgeCls = g.passed ? "bg-emerald-500 text-slate-950" : "bg-rose-500 text-white";
       const boxCls = g.passed ? "border-emerald-500/50 bg-emerald-950/25" : "border-rose-500/50 bg-rose-950/25";
+      const rawText = g.text || (state.writingDrafts[p.id] || "").trim();
+      const spanIssues = g.spanIssues || [];
+      const sentences = g.sentenceBreakdown || [];
+      const highlightedDoc = renderHighlightedSegment(rawText, 0, spanIssues, true);
+
       return `
-        <div class="p-5 rounded-2xl border-2 ${boxCls} space-y-4 animate-fade">
+        <div class="p-5 rounded-2xl border-2 ${boxCls} space-y-5 animate-fade">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
             <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">KẾT QUẢ CHẤM TỰ ĐỘNG CHUẨN GOETHE A1 · LÚC ${g.gradedAt}</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                KẾT QUẢ CHẤM TỰ ĐỘNG CHUẨN GOETHE A1 · LÚC ${g.gradedAt} ${g.deepChecking ? '· 🔍 Đang soi sâu chính tả...' : g.deepChecked ? '· ✓ Đã soi sâu tiếng Đức' : ''}
+              </div>
               <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <span class="text-2xl font-extrabold text-white">${g.total10} / 10 điểm</span>
-                <span class="text-xs font-bold text-slate-300">(Thang điểm Schreiben Teil 2: ${g.total10}/10 · ${g.words} từ)</span>
+                <span class="text-xs font-bold text-slate-300">(Thang điểm Schreiben Teil 2: ${g.total10}/10 · ${g.words} từ · ${g.errors.length} lỗi/góp ý)</span>
               </div>
             </div>
             <span class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${badgeCls}">
@@ -1859,17 +2286,70 @@
               <div class="text-lg font-extrabold text-sky-400">${g.contentScore} / 4.0</div>
             </div>
             <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
-              <div class="text-[11px] font-bold text-slate-400">2. Bố cục & Xưng hô</div>
+              <div class="text-[11px] font-bold text-slate-400">2. Bố cục &amp; Xưng hô</div>
               <div class="text-lg font-extrabold text-amber-400">${g.formScore} / 2.0</div>
             </div>
             <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
-              <div class="text-[11px] font-bold text-slate-400">3. Ngữ pháp & Chính tả</div>
-              <div class="text-lg font-extrabold text-emerald-400">${g.grammarScore} / 4.0</div>
+              <div class="text-[11px] font-bold text-slate-400">3. Ngữ pháp &amp; Chính tả</div>
+              <div class="text-lg font-extrabold ${g.grammarScore >= 2.5 ? 'text-emerald-400' : 'text-rose-400'}">${g.grammarScore} / 4.0</div>
             </div>
           </div>
 
+          <!-- Highlighted Inline Errors -->
           <div class="space-y-2">
-            <div class="text-xs font-extrabold text-slate-200 uppercase">Kiểm tra 3 ý bắt buộc của đề bài:</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-white uppercase">1. Soi lỗi trực tiếp trên bài viết của bạn (${spanIssues.length} từ/cụm cần sửa):</div>
+              <span class="text-[11px] text-slate-400">Đỏ gạch ngang = từ sai · Xanh = sửa chuẩn</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 whitespace-pre-line leading-8 font-medium">${highlightedDoc}</div>
+          </div>
+
+          <!-- Sentence-by-Sentence Breakdown -->
+          ${sentences.length > 0 ? `
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold text-white uppercase">2. Phân tích &amp; sửa chi tiết từng câu (${sentences.length} phần):</div>
+              <div class="space-y-2.5">
+                ${sentences.map(s => {
+                  const ok = s.issues.length === 0;
+                  const segHighlight = renderHighlightedSegment(s.raw, s.start, s.issues, true);
+                  return `
+                    <div class="p-3.5 rounded-xl bg-slate-900 border ${ok ? 'border-emerald-700/60' : 'border-rose-500/45'} space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${s.role}</span>
+                          <span class="text-xs font-bold ${ok ? 'text-emerald-300' : 'text-rose-300'}">${ok ? '✅ Chuẩn chính tả & ngữ pháp' : `❌ Phát hiện ${s.issues.length} lỗi cần sửa`}</span>
+                        </div>
+                        ${!ok && s.fixed ? `
+                          <button type="button" onclick="speakDE('${escJsAttr(s.fixed)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-600/50 text-emerald-300 text-[11px] font-bold">
+                            🔊 Nghe câu chuẩn
+                          </button>
+                        ` : ''}
+                      </div>
+                      <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-slate-400 text-[11px] uppercase mr-1">Bạn viết:</strong> ${segHighlight}
+                      </div>
+                      ${!ok ? `
+                        <div class="p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-700/60 text-xs sm:text-sm text-emerald-200 font-bold">
+                          <span class="text-[11px] uppercase text-emerald-400 mr-1">✅ Sửa chuẩn:</span> ${escHtmlText(s.fixed)}
+                        </div>
+                        <ul class="space-y-1 pl-1">
+                          ${s.issues.map(it => `
+                            <li class="text-xs text-slate-300 leading-relaxed">
+                              • <span class="font-bold text-rose-300">"${escHtmlText(it.wrong)}"</span> → <span class="font-bold text-emerald-300">"${escHtmlText(it.fix)}"</span>
+                              <span class="text-slate-400">(${it.cat})</span>: ${it.explain}
+                            </li>
+                          `).join("")}
+                        </ul>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-200 uppercase">3. Kiểm tra 3 ý bắt buộc của đề bài:</div>
             ${g.pointResults.map((pr, idx) => `
               <div class="p-3 rounded-xl border text-xs sm:text-sm ${pr.ok ? 'bg-emerald-950/40 border-emerald-700/60 text-emerald-200' : 'bg-amber-950/35 border-amber-600/60 text-amber-200'}">
                 <div class="font-bold flex items-start gap-2">
@@ -1887,40 +2367,42 @@
           </div>
 
           <div class="space-y-2">
-            <div class="text-xs font-extrabold text-rose-300 uppercase">Phân tích lỗi sai & Cách sửa (${g.errors.length} góp ý):</div>
+            <div class="text-xs font-extrabold text-rose-300 uppercase">4. Tổng hợp tất cả lỗi cần khắc phục (${g.errors.length} mục):</div>
             ${g.errors.length === 0 ? `
               <div class="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-600/60 text-xs sm:text-sm font-bold text-emerald-200">
-                🎉 Không phát hiện lỗi ngữ pháp, chính tả hay xưng hô cơ bản nào! Bạn hãy đối chiếu thêm với Bài mẫu (Musterlösung) để học thêm cách diễn đạt tự nhiên hơn nhé.
+                🎉 Không phát hiện lỗi ngữ pháp, chính tả hay xưng hô nào! Bạn hãy đối chiếu thêm với Bài mẫu (Musterlösung) nhé.
               </div>
             ` : `
               <div class="space-y-2">
                 ${g.errors.map((err, idx) => `
-                  <div class="p-3.5 rounded-xl bg-slate-900 border border-rose-500/40 text-xs sm:text-sm space-y-1">
+                  <div class="p-3 rounded-xl bg-slate-900 border border-rose-500/40 text-xs space-y-1">
                     <div class="flex items-center gap-2">
                       <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">${idx + 1}. ${err.cat}</span>
                     </div>
-                    <div class="text-rose-300"><strong>❌ Phát hiện:</strong> ${err.found}</div>
-                    <div class="text-emerald-300"><strong>✅ Cách sửa:</strong> ${err.fix}</div>
-                    <div class="text-slate-300 text-xs"><strong>💡 Lý do:</strong> ${err.explain}</div>
+                    <div class="text-rose-300"><strong>❌ Phát hiện:</strong> ${escHtmlText(err.found)}</div>
+                    <div class="text-emerald-300"><strong>✅ Cách sửa:</strong> ${escHtmlText(err.fix)}</div>
+                    <div class="text-slate-300"><strong>💡 Lý do:</strong> ${err.explain}</div>
                   </div>
                 `).join("")}
               </div>
             `}
           </div>
 
-          ${g.improved && g.improved !== (state.writingDrafts[p.id] || "").trim() ? `
-            <div class="p-3.5 rounded-xl bg-slate-900 border border-sky-500/40 space-y-2">
+          ${g.improved && g.improved !== rawText ? `
+            <div class="p-4 rounded-xl bg-slate-900 border border-sky-500/50 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-sky-300">Bản nháp sau khi tự động sửa chính tả & viết hoa danh từ:</span>
-                <button type="button" onclick="applyImprovedA1Writing('${escJsAttr(p.id)}')" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Áp dụng bản sửa này vào khung viết</button>
+                <span class="text-xs font-extrabold text-sky-300">5. Bản hoàn chỉnh sau khi sửa toàn bộ lỗi trong bài của bạn:</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="speakDE('${escJsAttr(g.improved)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-500/40 text-sky-300 text-xs font-bold">🔊 Nghe cả bài chuẩn</button>
+                  <button type="button" onclick="applyImprovedA1Writing('${escJsAttr(p.id)}')" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">Áp dụng bản sửa này vào khung viết</button>
+                </div>
               </div>
-              <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line bg-slate-950 p-3 rounded-lg border border-slate-800">${g.improved}</p>
+              <p class="text-xs sm:text-sm text-slate-100 whitespace-pre-line bg-slate-950 p-3.5 rounded-lg border border-slate-800 font-medium leading-relaxed">${escHtmlText(g.improved)}</p>
             </div>
           ` : ""}
         </div>
       `;
     }
-
     function renderSprechen() {
       const part = state.sprechenPart;
       let body = "";
@@ -2531,12 +3013,23 @@
         showToast("Bạn hãy viết bài tiếng Đức vào ô trên trước khi bấm Nộp bài nhé!", "warn");
         return;
       }
-      const grade = analyzeA1Writing(p, text);
+      const grade = analyzeA1Writing(p, text, []);
+      grade.deepChecking = true;
       if (!state.writingGrades) state.writingGrades = {};
       state.writingGrades[pId] = grade;
       saveState();
       renderApp();
-      showToast(`Đã chấm xong: ${grade.total10}/10 điểm (${grade.passed ? 'Đạt chuẩn A1' : 'Cần sửa lỗi'})!`, grade.passed ? "success" : "warn");
+      showToast(`Đã chấm xong: ${grade.total10}/10 điểm (${grade.errors.length} lỗi/góp ý)!`, grade.passed ? "success" : "warn");
+
+      fetchLanguageToolExtraIssues(text, grade.spanIssues || []).then(extra => {
+        if ((state.writingDrafts[pId] || "").trim() !== text) return;
+        const upgraded = analyzeA1Writing(p, text, extra);
+        upgraded.deepChecking = false;
+        upgraded.deepChecked = true;
+        state.writingGrades[pId] = upgraded;
+        saveState();
+        renderApp();
+      });
     }
 
     function clearA1WritingDraftAndGrade(pId) {
