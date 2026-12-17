@@ -1538,6 +1538,87 @@
               </div>
             </div>
 
+            <!-- Photo Upload for Handwritten Paper Essay (Dark Mode) -->
+            ${(() => {
+              const ph = writingPhotos[p.id];
+              const hasKey = !!getGeminiOcrKey();
+              return `
+                <div class="p-4 rounded-2xl bg-slate-900 border border-sky-500/35 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
+                        <i data-lucide="camera" class="w-4 h-4 text-sky-400"></i> Tải ảnh chụp bài viết ngoài giấy để chấm tự động
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-0.5">Chụp bài viết tay trên giấy tải lên (hoặc dán ảnh <kbd class="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-slate-200">Ctrl+V</kbd>) — web sẽ tự đọc chữ tiếng Đức và chấm lỗi từng câu.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <label class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn ảnh bài viết
+                        <input type="file" accept="image/*" class="hidden" onchange="handleWritingPhotoUpload('${escJsAttr(p.id)}', this)" />
+                      </label>
+                      <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i> Chụp Camera
+                        <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleWritingPhotoUpload('${escJsAttr(p.id)}', this)" />
+                      </label>
+                    </div>
+                  </div>
+
+                  ${ph ? `
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row gap-3 items-start">
+                      <img src="${ph.dataUrl}" alt="Ảnh bài viết giấy" class="w-full sm:w-44 max-h-52 object-contain rounded-lg border border-slate-800 bg-slate-900 shrink-0" />
+                      <div class="flex-1 min-w-0 space-y-2.5 w-full">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-bold text-slate-300 truncate">📄 ${escHtmlText(ph.fileName)}</span>
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${hasKey ? 'bg-violet-500/20 text-violet-300' : 'bg-sky-500/20 text-sky-300'}">
+                            ${hasKey ? '✨ AI Gemini Vision' : 'OCR Tiếng Đức (Miễn phí)'}
+                          </span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                          <button type="button" ${ph.scanning ? 'disabled' : ''} onclick="ocrAndGradeWritingPhoto('${escJsAttr(p.id)}', true)"
+                            class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                            <i data-lucide="scan-text" class="w-4 h-4"></i> ${ph.scanning ? 'Đang đọc chữ từ ảnh...' : 'Đọc chữ từ ảnh & Chấm điểm ngay'}
+                          </button>
+                          <button type="button" ${ph.scanning ? 'disabled' : ''} onclick="rotateWritingPhoto('${escJsAttr(p.id)}')"
+                            class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+                            ↻ Xoay 90°
+                          </button>
+                          <button type="button" ${ph.scanning ? 'disabled' : ''} onclick="removeWritingPhoto('${escJsAttr(p.id)}')"
+                            class="px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition">
+                            ✕ Bỏ ảnh
+                          </button>
+                        </div>
+                        ${ph.scanning || ph.statusText ? `
+                          <div class="space-y-1">
+                            <div id="ocr-lbl-${p.id}" class="text-xs font-semibold ${ph.scanning ? 'text-sky-300' : 'text-emerald-300'}">${escHtmlText(ph.statusText)}</div>
+                            ${ph.scanning ? `
+                              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div id="ocr-bar-${p.id}" class="h-full bg-sky-400 transition-all duration-300" style="width:${ph.progress || 15}%"></div>
+                              </div>
+                            ` : ''}
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  <details class="text-[11px] text-slate-400">
+                    <summary class="cursor-pointer font-bold text-sky-300 hover:underline select-none">
+                      ✨ Tùy chọn nâng cao: ${hasKey ? 'Đã bật AI Gemini Vision đọc chữ viết tay siêu chuẩn ✓' : 'Bật AI đọc chữ viết tay khó đọc (dán Gemini API Key miễn phí)'}
+                    </summary>
+                    <div class="mt-2 p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                      <p class="leading-relaxed">Bộ OCR mặc định chạy hoàn toàn miễn phí ngay trên máy. Nếu chữ viết tay nối nét/nghiêng, bạn có thể dán <strong>Gemini API Key miễn phí</strong> (lấy tại aistudio.google.com, chỉ lưu riêng trong trình duyệt của bạn) để AI đọc chính xác ~99% chữ viết tay.</p>
+                      <div class="flex flex-wrap gap-2">
+                        <input id="a1-gemini-key-input" type="password" value="${hasKey ? escHtmlText(getGeminiOcrKey()) : ''}" placeholder="Dán Gemini API Key (AIza...) vào đây"
+                          class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-sky-400" />
+                        <button type="button" onclick="saveGeminiOcrKey('a1-gemini-key-input')" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs">Lưu Key</button>
+                        ${hasKey ? `<button type="button" onclick="clearGeminiOcrKey()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs">Xóa Key</button>` : ''}
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              `;
+            })()}
+
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-300">Bài viết của bạn:</span>
@@ -1573,6 +1654,268 @@
         </div>
       `;
     }
+
+    // =========================================================================
+    // HANDWRITING PHOTO UPLOAD & GERMAN OCR MODULE (In-memory preview, zero localStorage bloat)
+    // =========================================================================
+    const GEMINI_OCR_KEY_STORAGE = "german_hub_gemini_ocr_key_v1";
+    const writingPhotos = {};
+    let tesseractLoadPromise = null;
+
+    function getGeminiOcrKey() {
+      try { return (localStorage.getItem(GEMINI_OCR_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function saveGeminiOcrKey(inputId) {
+      const inp = document.getElementById(inputId);
+      const val = inp ? inp.value.trim() : "";
+      if (!val) {
+        showToast("Hãy dán Gemini API Key trước khi bấm Lưu Key nhé!", "warn");
+        return;
+      }
+      try { localStorage.setItem(GEMINI_OCR_KEY_STORAGE, val); } catch (e) {}
+      renderApp();
+      showToast("Đã lưu Gemini API Key! Từ giờ chế độ AI đọc chữ viết tay siêu chuẩn đã sẵn sàng.", "success");
+    }
+
+    function clearGeminiOcrKey() {
+      try { localStorage.removeItem(GEMINI_OCR_KEY_STORAGE); } catch (e) {}
+      renderApp();
+      showToast("Đã xóa Gemini API Key — quay về chế độ đọc chữ miễn phí tích hợp sẵn.");
+    }
+
+    function ensureTesseractLoaded() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (tesseractLoadPromise) return tesseractLoadPromise;
+      tesseractLoadPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        s.async = true;
+        s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("Tesseract init failed"));
+        s.onerror = () => { tesseractLoadPromise = null; reject(new Error("Không tải được bộ nhận dạng chữ OCR (kiểm tra kết nối mạng).")); };
+        document.head.appendChild(s);
+      });
+      return tesseractLoadPromise;
+    }
+
+    function loadImageFileToWritingPhoto(pId, file) {
+      if (!file || !file.type || !file.type.startsWith("image/")) {
+        showToast("Vui lòng chọn file ảnh hợp lệ (JPG, PNG, WEBP...).", "warn");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+          writingPhotos[pId] = {
+            dataUrl,
+            mimeType: "image/jpeg",
+            fileName: file.name || "bai-viet-giay.jpg",
+            scanning: false,
+            progress: 0,
+            statusText: ""
+          };
+          renderApp();
+          showToast("Đã tải ảnh bài viết! Bấm 'Đọc chữ từ ảnh & Chấm điểm ngay' để chấm.", "success");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleWritingPhotoUpload(pId, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (file) loadImageFileToWritingPhoto(pId, file);
+      if (inputEl) inputEl.value = "";
+    }
+
+    function rotateWritingPhoto(pId) {
+      const ph = writingPhotos[pId];
+      if (!ph || ph.scanning) return;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.height;
+        canvas.height = img.width;
+        const ctx = canvas.getContext("2d");
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(img, -img.width / 2, -img.height / 2);
+        ph.dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        renderApp();
+      };
+      img.src = ph.dataUrl;
+    }
+
+    function removeWritingPhoto(pId) {
+      delete writingPhotos[pId];
+      renderApp();
+    }
+
+    function preprocessImageForOcr(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          try {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = imgData.data;
+            const contrast = 1.35;
+            const intercept = 128 * (1 - contrast);
+            for (let i = 0; i < d.length; i += 4) {
+              let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              gray = Math.max(0, Math.min(255, gray * contrast + intercept));
+              d[i] = d[i + 1] = d[i + 2] = gray;
+            }
+            ctx.putImageData(imgData, 0, 0);
+          } catch (e) {}
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function transcribeWithGeminiVision(dataUrl, apiKey) {
+      const base64 = dataUrl.split(",")[1] || "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{
+          parts: [
+            {
+              text: "Transcribe the handwritten or printed German text in this image EXACTLY as written, line by line. CRITICAL: Preserve ALL spelling mistakes, missing umlauts (like Konnen, zuruck, fur, laid), wrong capitalization, and wrong punctuation verbatim. Do NOT correct or improve the German. Return ONLY the raw transcribed German text without markdown fences or explanations."
+            },
+            { inline_data: { mime_type: "image/jpeg", data: base64 } }
+          ]
+        }]
+      };
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!resp.ok) throw new Error("Gemini API lỗi (" + resp.status + ")");
+      const json = await resp.json();
+      const txt = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts
+        ? json.candidates[0].content.parts.map(pt => pt.text || "").join("").trim()
+        : "";
+      if (!txt) throw new Error("AI không tìm thấy chữ trong ảnh.");
+      return txt;
+    }
+
+    async function ocrAndGradeWritingPhoto(pId, isA1 = false) {
+      const ph = writingPhotos[pId];
+      if (!ph || ph.scanning) return;
+      ph.scanning = true;
+      ph.progress = 10;
+      ph.statusText = "Đang chuẩn bị ảnh bài viết...";
+      renderApp();
+
+      const updateStatus = (pct, msg) => {
+        ph.progress = pct;
+        ph.statusText = msg;
+        const bar = document.getElementById(`ocr-bar-${pId}`);
+        const lbl = document.getElementById(`ocr-lbl-${pId}`);
+        if (bar) bar.style.width = `${pct}%`;
+        if (lbl) lbl.textContent = msg;
+      };
+
+      try {
+        let extractedText = "";
+        const geminiKey = getGeminiOcrKey();
+
+        if (geminiKey) {
+          try {
+            updateStatus(35, "✨ Đang dùng AI Gemini Vision đọc chữ viết tay tiếng Đức...");
+            extractedText = await transcribeWithGeminiVision(ph.dataUrl, geminiKey);
+            updateStatus(95, "✓ AI đã đọc xong! Đang chấm điểm chi tiết...");
+          } catch (aiErr) {
+            updateStatus(25, "AI Key gặp lỗi, tự động chuyển sang bộ đọc chữ tích hợp sẵn...");
+            extractedText = "";
+          }
+        }
+
+        if (!extractedText) {
+          updateStatus(20, "Đang tải bộ nhận dạng tiếng Đức (chỉ tải lần đầu)...");
+          const Tesseract = await ensureTesseractLoaded();
+          updateStatus(35, "Đang xử lý độ nét ảnh chụp giấy...");
+          const processed = await preprocessImageForOcr(ph.dataUrl);
+          const result = await Tesseract.recognize(processed, "deu", {
+            logger: (m) => {
+              if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+                const pct = Math.min(92, Math.round(40 + m.progress * 52));
+                updateStatus(pct, `Đang đọc chữ tiếng Đức từ ảnh... ${Math.round(m.progress * 100)}%`);
+              } else if (m && m.status === "loading language traineddata") {
+                updateStatus(30, "Đang tải từ điển nhận dạng tiếng Đức (deu)...");
+              }
+            }
+          });
+          extractedText = (result && result.data && result.data.text ? result.data.text : "")
+            .replace(/\r\n/g, "\n")
+            .replace(/[ \t]+\n/g, "\n")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+        }
+
+        ph.scanning = false;
+        ph.progress = 100;
+
+        if (!extractedText) {
+          ph.statusText = "Không đọc được chữ rõ từ ảnh. Hãy thử xoay ảnh thẳng hoặc chụp sáng hơn nhé!";
+          renderApp();
+          showToast("Không nhận diện được chữ trong ảnh. Hãy thử chụp rõ nét hơn hoặc xoay ảnh thẳng!", "warn");
+          return;
+        }
+
+        ph.statusText = "✓ Đã chuyển chữ từ ảnh vào khung viết và chấm điểm xong!";
+        state.writingDrafts[pId] = extractedText;
+        saveState();
+        if (isA1) submitAndGradeA1Writing(pId);
+        else submitAndGradeWriting(pId);
+        showToast("✓ Đã đọc chữ từ ảnh & chấm điểm! Hãy xem lại khung viết nếu chữ viết tay cần chỉnh nhẹ.", "success");
+      } catch (err) {
+        ph.scanning = false;
+        ph.statusText = "Lỗi đọc ảnh: " + (err && err.message ? err.message : "Thử lại sau");
+        renderApp();
+        showToast("Không đọc được ảnh: " + (err && err.message ? err.message : "vui lòng thử lại."), "warn");
+      }
+    }
+
+    // Allow Ctrl+V pasting screenshots/photos directly when in Writing tab
+    document.addEventListener("paste", (ev) => {
+      if (state.activeTab !== "schreiben") return;
+      const items = ev.clipboardData && ev.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            ev.preventDefault();
+            loadImageFileToWritingPhoto(state.selectedWriting, file);
+            break;
+          }
+        }
+      }
+    });
 
     function escHtmlText(str) {
       return String(str ?? "")
