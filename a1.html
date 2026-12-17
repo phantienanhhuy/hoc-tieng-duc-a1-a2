@@ -357,6 +357,7 @@
     ];
 
     const FORMULAR_EXERCISE = {
+      scenarioDe: "Ihre Freundin **Lan Tran** (geboren am 14.05.1999, wohnt in der **Hauptstraße 45, 10115 Berlin**) möchte ein Hotelzimmer buchen. Sie reist mit ihrem Mann und einem kleinen Kind (**insgesamt 3 Personen**). Sie kommen am **10.07.** an und bleiben **4 Nächte**. Frau Tran möchte mit **Kreditkarte** bezahlen. Helfen Sie Ihrer Freundin und schreiben Sie die fünf fehlenden Informationen in das Formular.",
       scenario: "Bạn điền phiếu đăng ký đặt phòng khách sạn giúp bạn của mình là chị **Lan Tran** (sinh ngày 14.05.1999, sống tại đường **Hauptstraße 45, 10115 Berlin**). Chị ấy muốn đi du lịch cùng chồng và 1 con nhỏ (**tổng cộng 3 người**), đến nhận phòng vào ngày **10.07.** và ở lại **4 đêm**. Chị ấy muốn thanh toán bằng **thẻ tín dụng (Kreditkarte)**.",
       fields: [
         { id: "f1", label: "1. Familienname / Vorname (Họ và tên)", expected: ["lan tran", "tran lan", "tran, lan"], hint: "Lan Tran" },
@@ -371,6 +372,13 @@
       {
         id: "aw1",
         title: "Đề 1: Viết Email hỏi thông tin du lịch thành phố Dresden (Trang trọng – Sie)",
+        scenarioDe: "Sie möchten im August Urlaub in Dresden machen. Schreiben Sie eine E-Mail an die Touristeninformation in Dresden:",
+        pointsDe: [
+          "Warum schreiben Sie? (Urlaub im August in Dresden)",
+          "Fragen Sie nach günstigen Hotels im Zentrum.",
+          "Fragen Sie nach Sehenswürdigkeiten und Kulturprogrammen."
+        ],
+        examHintDe: "Schreiben Sie circa 30 Wörter. Schreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie Anrede und Gruß nicht.",
         scenario: "Bạn muốn đi du lịch Dresden vào tháng 8. Hãy viết một Email (~30 từ) gửi phòng thông tin du lịch (Touristeninformation Dresden):",
         points: [
           "Nói lý do viết thư (bạn muốn đi du lịch Dresden vào tháng 8).",
@@ -390,6 +398,13 @@
       {
         id: "aw2",
         title: "Đề 2: Viết thư từ chối lời mời sinh nhật bạn thân (Thân mật – du)",
+        scenarioDe: "Ihr Freund Tom hat Sie zu seiner Geburtstagsparty am Samstag eingeladen, aber Sie können leider nicht kommen. Schreiben Sie an Tom:",
+        pointsDe: [
+          "Bedanken Sie sich für die Einladung.",
+          "Entschuldigen Sie sich und schreiben Sie, warum Sie nicht kommen können.",
+          "Schlagen Sie ein Treffen nächste Woche vor."
+        ],
+        examHintDe: "Schreiben Sie circa 30 Wörter. Schreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie Anrede und Gruß nicht.",
         scenario: "Bạn của bạn tên là Tom mời bạn đến dự tiệc sinh nhật vào thứ Bảy tuần này, nhưng bạn không đi được. Hãy viết cho Tom (~30 từ):",
         points: [
           "Cảm ơn lời mời của Tom.",
@@ -1650,7 +1665,17 @@
               </div>
               ${state.formChecked ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Kết quả: ${formScore}/5 ô đúng</span>` : ''}
             </div>
-            <p class="text-sm text-slate-300 bg-slate-900 p-4 rounded-xl border border-slate-800 leading-relaxed">${FORMULAR_EXERCISE.scenario.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
+            <div class="p-4 rounded-xl bg-slate-900 border border-amber-500/35 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">🇩🇪 Aufgabe (Đề bài tiếng Đức chuẩn phòng thi Goethe A1):</span>
+                <button type="button" onclick="speakDE('${escJsAttr((FORMULAR_EXERCISE.scenarioDe || '').replace(/\*\*/g, ''))}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 text-xs font-bold">🔊 Nghe đọc đề tiếng Đức</button>
+              </div>
+              <p class="text-sm text-white leading-relaxed">${(FORMULAR_EXERCISE.scenarioDe || FORMULAR_EXERCISE.scenario).replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
+              <details open class="rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-xs text-slate-300">
+                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Bản dịch tiếng Việt đề bài (bấm để ẩn khi tự luyện đọc hiểu)</summary>
+                <p class="mt-1.5 pt-1.5 border-t border-slate-800 leading-relaxed">${FORMULAR_EXERCISE.scenario.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
+              </details>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${formRows}</div>
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="checkFormular()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm">Chấm điểm Formular</button>
@@ -1674,20 +1699,34 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-              <p class="text-sm text-slate-200">${p.scenario}</p>
-              <div class="space-y-1.5 pt-1">
-                ${p.points.map((pt, i) => {
+            <div class="p-4 rounded-xl bg-slate-900 border border-sky-500/35 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">🇩🇪 Aufgabe (Đề bài tiếng Đức chuẩn phòng thi Goethe A1):</span>
+                ${p.scenarioDe ? `<button type="button" onclick="speakDE('${escJsAttr(p.scenarioDe + ' ' + (p.pointsDe || []).join(' '))}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-500/40 text-sky-300 text-xs font-bold">🔊 Nghe đọc đề tiếng Đức</button>` : ''}
+              </div>
+              <p class="text-sm sm:text-[15px] text-white font-semibold leading-relaxed">${escHtmlText(p.scenarioDe || p.scenario)}</p>
+              <div class="space-y-2 pt-1">
+                ${(p.pointsDe || p.points).map((ptDe, i) => {
                   const k = `${p.id}-${i}`;
                   const ck = !!state.writingChecks[k];
                   return `
-                    <label class="flex items-start gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer">
-                      <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleWCheck('${k}')" class="mt-0.5 accent-amber-500" />
-                      <span class="${ck ? 'line-through text-slate-500' : ''}">${pt}</span>
+                    <label class="flex items-start gap-2.5 text-sm text-slate-100 cursor-pointer">
+                      <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleWCheck('${k}')" class="mt-1 accent-amber-500" />
+                      <span class="${ck ? 'line-through text-slate-500' : ''}">• ${escHtmlText(ptDe)}</span>
                     </label>
                   `;
                 }).join("")}
               </div>
+              ${p.examHintDe ? `<div class="pt-2 border-t border-slate-800 text-xs italic text-slate-400">${escHtmlText(p.examHintDe)}</div>` : ''}
+              <details open class="rounded-lg bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300">
+                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Bản dịch tiếng Việt đề bài (bấm để ẩn khi muốn tự luyện đọc hiểu tiếng Đức)</summary>
+                <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5 leading-relaxed">
+                  <p class="text-slate-200">${escHtmlText(p.scenario)}</p>
+                  <ul class="list-disc pl-5 space-y-1 text-slate-300">
+                    ${p.points.map(ptVi => `<li>${escHtmlText(ptVi)}</li>`).join("")}
+                  </ul>
+                </div>
+              </details>
             </div>
 
             <div>
