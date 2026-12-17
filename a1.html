@@ -447,11 +447,11 @@
         { topic: "Urlaub", word: "Sommer", q: "Wohin fährst du im Sommer?", a: "Im Sommer fahre ich gern ans Meer." }
       ],
       teil3Cards: [
-        { icon: "🪟", title: "Cửa sổ (Das Fenster)", req: "Entschuldigung, könnten Sie bitte das Fenster öffnen? Es ist sehr warm hier.", res: "Ja, natürlich! Kein Problem." },
-        { icon: "🖊️", title: "Cây bút (Der Kugelschreiber)", req: "Kannst du mir bitte deinen Kugelschreiber geben? Ich muss etwas schreiben.", res: "Ja, gern! Hier, bitte schön." },
-        { icon: "🚭", title: "Cấm hút thuốc (Nicht rauchen)", req: "Entschuldigung, rauchen Sie hier bitte nicht! Das ist verboten.", res: "Oh, tut mir leid! Ich mache die Zigarette sofort aus." },
-        { icon: "📷", title: "Máy ảnh (Foto machen)", req: "Könnten Sie bitte ein Foto von uns machen?", res: "Ja, sehr gern! Bitte lächeln!" },
-        { icon: "☕", title: "Cà phê (Kaffee)", req: "Möchtest du eine Tasse Kaffee trinken?", res: "Ja, danke! Mit ein bisschen Milch, bitte." }
+        { icon: "🪟", wordDe: "Das Fenster", title: "Cửa sổ", taskDe: "Bitten Sie Ihren Partner / Ihre Partnerin, das Fenster zu öffnen.", taskVi: "Nhờ bạn thi mở giúp cửa sổ.", req: "Entschuldigung, könnten Sie bitte das Fenster öffnen? Es ist sehr warm hier.", reqVi: "Xin lỗi, bạn có thể vui lòng mở cửa sổ giúp tôi không? Ở đây nóng quá.", res: "Ja, natürlich! Kein Problem.", resVi: "Vâng, tất nhiên rồi! Không vấn đề gì." },
+        { icon: "🖊️", wordDe: "Der Kugelschreiber", title: "Cây bút bi", taskDe: "Bitten Sie Ihren Partner / Ihre Partnerin um einen Kugelschreiber.", taskVi: "Mượn bạn thi một cây bút bi.", req: "Kannst du mir bitte deinen Kugelschreiber geben? Ich muss etwas schreiben.", reqVi: "Cậu cho mình mượn cây bút bi của cậu một chút nhé? Mình cần ghi vài thứ.", res: "Ja, gern! Hier, bitte schön.", resVi: "Ừ, sẵn lòng thôi! Của cậu đây." },
+        { icon: "🚭", wordDe: "Nicht rauchen", title: "Cấm hút thuốc", taskDe: "Sagen Sie Ihrem Partner / Ihrer Partnerin höflich, hier nicht zu rauchen.", taskVi: "Nhắc lịch sự bạn thi không hút thuốc ở đây.", req: "Entschuldigung, rauchen Sie hier bitte nicht! Das ist verboten.", reqVi: "Xin lỗi, xin vui lòng đừng hút thuốc ở đây! Ở đây cấm hút thuốc.", res: "Oh, tut mir leid! Ich mache die Zigarette sofort aus.", resVi: "Ồ, tôi xin lỗi! Tôi dập thuốc ngay đây." },
+        { icon: "📷", wordDe: "Foto machen", title: "Chụp ảnh", taskDe: "Bitten Sie jemanden höflich, ein Foto von Ihnen zu machen.", taskVi: "Nhờ ai đó lịch sự chụp giúp một tấm ảnh.", req: "Könnten Sie bitte ein Foto von uns machen?", reqVi: "Bạn có thể vui lòng chụp giúp chúng tôi một tấm ảnh được không?", res: "Ja, sehr gern! Bitte lächeln!", resVi: "Vâng, rất sẵn lòng! Cười lên nào!" },
+        { icon: "☕", wordDe: "Eine Tasse Kaffee", title: "Một tách cà phê", taskDe: "Bieten Sie Ihrem Partner / Ihrer Partnerin eine Tasse Kaffee an.", taskVi: "Mời bạn thi một tách cà phê.", req: "Möchtest du eine Tasse Kaffee trinken?", reqVi: "Cậu có muốn uống một tách cà phê không?", res: "Ja, danke! Mit ein bisschen Milch, bitte.", resVi: "Có, cảm ơn cậu! Cho mình thêm chút sữa nhé." }
       ]
     };
 
@@ -3430,18 +3430,44 @@
         `;
       } else {
         const c = A1_SPEAKING.teil3Cards[state.card3Idx % A1_SPEAKING.teil3Cards.length];
+        const examInstrDe = "Aufgabe: Nehmen Sie eine Karte und formulieren Sie eine Bitte. Ihr Partner / Ihre Partnerin antwortet auf Ihre Bitte.";
         body = `
-          <div class="max-w-2xl mx-auto card-night rounded-2xl p-6 space-y-4 text-center">
-            <div class="text-xs font-bold uppercase text-amber-300">Sprechen Teil 3 – Đưa ra lời nhờ vả / Đề nghị theo thẻ hình (6 điểm)</div>
-            <div class="text-5xl py-2">${c.icon}</div>
-            <div class="text-xl font-extrabold text-white">${c.title}</div>
+          <div class="max-w-2xl mx-auto card-night rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase text-amber-300">🇩🇪 Đề thi mẫu Goethe A1 · Sprechen Teil 3 (Bitten formulieren · 6 điểm)</div>
+              <button type="button" onclick="speakDE('${escJsAttr(examInstrDe + ' ' + (c.taskDe || ''))}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 text-xs font-bold">🔊 Nghe đề tiếng Đức</button>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-amber-500/35 text-left space-y-2">
+              <div class="text-[11px] font-extrabold uppercase text-sky-400">Aufgabe (Đề bài tiếng Đức chuẩn phòng thi):</div>
+              <p class="text-sm text-white font-semibold">${examInstrDe}</p>
+              <p class="text-sm text-amber-300 font-bold">• ${escHtmlText(c.taskDe || '')}</p>
+            </div>
+            <div class="text-center py-2 space-y-1">
+              <div class="text-5xl">${c.icon}</div>
+              <div class="text-2xl font-extrabold text-white">${escHtmlText(c.wordDe || c.title)}</div>
+            </div>
+            <details open class="rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300 text-left">
+              <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Bản dịch tiếng Việt đề bài &amp; thẻ hình (bấm để ẩn khi tự luyện đọc hiểu)</summary>
+              <div class="mt-2 pt-2 border-t border-slate-800 space-y-1">
+                <div><strong>Yêu cầu chung:</strong> Bốc 1 thẻ hình và đặt một câu nhờ vả / đề nghị lịch sự; bạn thi sẽ phản hồi lại.</div>
+                <div><strong>Thẻ này:</strong> ${escHtmlText(c.title)} — ${escHtmlText(c.taskVi || '')}</div>
+              </div>
+            </details>
             <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-left space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div><span class="text-[11px] font-bold text-amber-400 uppercase">Lời nhờ vả / Đề nghị (Bitte):</span><div class="text-sm font-bold text-white mt-0.5">${c.req}</div></div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-0.5">
+                  <span class="text-[11px] font-bold text-amber-400 uppercase">Lời nhờ vả / Đề nghị mẫu (Bitte):</span>
+                  <div class="text-sm font-bold text-white">${escHtmlText(c.req)}</div>
+                  ${c.reqVi ? `<div class="text-xs text-slate-400 italic">↳ Dịch: ${escHtmlText(c.reqVi)}</div>` : ''}
+                </div>
                 <button type="button" onclick="speakDE('${escJsAttr(c.req)}')" class="p-2 rounded-lg bg-slate-800 text-amber-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
-                <div><span class="text-[11px] font-bold text-emerald-400 uppercase">Phản hồi tự nhiên (Reaktion):</span><div class="text-sm text-slate-200 mt-0.5">${c.res}</div></div>
+              <div class="flex items-start justify-between gap-2 pt-2 border-t border-slate-800">
+                <div class="space-y-0.5">
+                  <span class="text-[11px] font-bold text-emerald-400 uppercase">Phản hồi tự nhiên (Reaktion):</span>
+                  <div class="text-sm text-slate-200">${escHtmlText(c.res)}</div>
+                  ${c.resVi ? `<div class="text-xs text-slate-400 italic">↳ Dịch: ${escHtmlText(c.resVi)}</div>` : ''}
+                </div>
                 <button type="button" onclick="speakDE('${escJsAttr(c.res)}')" class="p-2 rounded-lg bg-slate-800 text-emerald-300 shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
               </div>
             </div>

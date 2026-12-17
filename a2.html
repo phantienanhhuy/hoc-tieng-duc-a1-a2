@@ -3736,38 +3736,68 @@
       teil3: [
         {
           id: "sp3-1",
+          titleDe: "Überraschungsparty für eine Freundin planen",
           title: "Một người bạn chung vừa thi đậu A2 – Hãy lập kế hoạch tổ chức tiệc nhỏ!",
+          taskDe: "Ihre gemeinsame Freundin Mai hat gerade die A2-Prüfung bestanden. Sie und Ihr Partner / Ihre Partnerin möchten zusammen eine kleine Party für sie planen. Finden Sie einen gemeinsamen Termin und besprechen Sie: Was kaufen Sie als Geschenk? Wer bringt Essen und Getränke mit?",
+          taskVi: "Người bạn chung của hai bạn là Mai vừa thi đậu kỳ thi A2. Bạn và bạn thi muốn cùng nhau lên kế hoạch tổ chức một bữa tiệc nhỏ cho Mai. Hãy tìm một khung giờ chung cả hai đều rảnh và bàn bạc: Mua quà gì? Ai mang đồ ăn và đồ uống?",
+          examHintDe: "Sprechen Sie circa 5 Minuten. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge Ihres Partners / Ihrer Partnerin und einigen Sie sich.",
           slots: [
-            { time: "Thứ 7 – 10:00", a: "Mua đồ ăn ở siêu thị", b: "Đi học thêm" },
-            { time: "Thứ 7 – 15:00", a: "Rảnh (Frei)", b: "Rảnh (Frei)" },
-            { time: "Thứ 7 – 19:00", a: "Ăn tối với gia đình", b: "Rảnh (Frei)" },
-            { time: "Chủ Nhật – 14:00", a: "Rảnh (Frei)", b: "Đi đá bóng" }
+            { timeDe: "Samstag, 10:00 Uhr", aDe: "im Supermarkt einkaufen", bDe: "Nachhilfe / Unterricht", timeVi: "Thứ 7 – 10:00", aVi: "Đi siêu thị mua đồ", bVi: "Đi học thêm" },
+            { timeDe: "Samstag, 15:00 Uhr", aDe: "frei", bDe: "frei", timeVi: "Thứ 7 – 15:00", aVi: "Rảnh", bVi: "Rảnh" },
+            { timeDe: "Samstag, 19:00 Uhr", aDe: "Abendessen mit der Familie", bDe: "frei", timeVi: "Thứ 7 – 19:00", aVi: "Ăn tối với gia đình", bVi: "Rảnh" },
+            { timeDe: "Sonntag, 14:00 Uhr", aDe: "frei", bDe: "Fußball spielen", timeVi: "Chủ Nhật – 14:00", aVi: "Rảnh", bVi: "Đi đá bóng" }
           ],
           dialogue: [
-            { speaker: "Bạn A", text: "Hallo! Unsere Freundin Mai hat die A2-Prüfung bestanden. Wollen wir am Samstag eine kleine Party für sie machen?" },
-            { speaker: "Bạn B", text: "Ja, das ist eine super Idee! Wann hast du Zeit? Wie wäre es am Samstag um 10 Uhr?" },
-            { speaker: "Bạn A", text: "Um 10 Uhr kann ich leider nicht, da muss ich einkaufen. Passt es dir um 15 Uhr?" },
-            { speaker: "Bạn B", text: "Ja, am Samstag um 15 Uhr habe ich Zeit! Was sollen wir als Geschenk kaufen?" },
-            { speaker: "Bạn A", text: "Ich schlage vor, wir kaufen ein schönes deutsches Buch und Blumen. Ich bringe auch einen Kuchen mit." },
-            { speaker: "Bạn B", text: "Einverstanden! Dann bringe ich Getränke mit. Wir sehen uns am Samstag um 15 Uhr!" }
+            { speaker: "Kandidat A", text: "Hallo! Unsere Freundin Mai hat die A2-Prüfung bestanden. Wollen wir am Samstag eine kleine Party für sie machen?", vi: "Chào cậu! Bạn Mai của tụi mình vừa đậu kỳ thi A2 rồi. Thứ Bảy tụi mình tổ chức một bữa tiệc nhỏ cho bạn ấy nhé?" },
+            { speaker: "Kandidat B", text: "Ja, das ist eine super Idee! Wann hast du Zeit? Wie wäre es am Samstag um 10 Uhr?", vi: "Ừ, ý tưởng tuyệt vời đấy! Cậu rảnh khi nào? Thứ Bảy lúc 10 giờ thì sao?" },
+            { speaker: "Kandidat A", text: "Um 10 Uhr kann ich leider nicht, da muss ich im Supermarkt einkaufen. Passt es dir um 15 Uhr?", vi: "Tiếc quá, 10 giờ mình không được vì phải đi siêu thị. 15 giờ có hợp với cậu không?" },
+            { speaker: "Kandidat B", text: "Ja, am Samstag um 15 Uhr habe ich Zeit! Was sollen wir als Geschenk kaufen?", vi: "Được đấy, Thứ Bảy lúc 15 giờ mình rảnh! Tụi mình nên mua gì làm quà nhỉ?" },
+            { speaker: "Kandidat A", text: "Ich schlage vor, wir kaufen ein schönes deutsches Buch und Blumen. Ich bringe auch einen Kuchen mit.", vi: "Mình đề xuất tụi mình mua một cuốn sách tiếng Đức đẹp và hoa. Mình sẽ mang thêm một chiếc bánh ngọt nữa." },
+            { speaker: "Kandidat B", text: "Einverstanden! Dann bringe ich Getränke mit. Wir sehen uns am Samstag um 15 Uhr!", vi: "Đồng ý! Vậy mình sẽ mang đồ uống nhé. Hẹn gặp cậu Thứ Bảy lúc 15 giờ!" }
           ]
         },
         {
           id: "sp3-2",
+          titleDe: "Einen gemeinsamen Ausflug am Wochenende planen",
           title: "Cuối tuần này cả hai muốn đi dã ngoại (Ausflug) – Lên kế hoạch chung!",
+          taskDe: "Am Sonntag soll das Wetter sehr schön werden. Sie und Ihr Partner / Ihre Partnerin möchten zusammen einen Ausflug an den See machen. Finden Sie eine gemeinsame Abfahrtszeit und planen Sie zusammen: Wie fahren Sie dorthin? Was machen Sie mit dem Mittagessen?",
+          taskVi: "Chủ Nhật này dự báo thời tiết sẽ rất đẹp. Bạn và bạn thi muốn cùng nhau đi dã ngoại ra hồ. Hãy thống nhất giờ khởi hành chung và lên kế hoạch: Đi bằng phương tiện gì? Bữa trưa ăn gì / ở đâu?",
+          examHintDe: "Sprechen Sie circa 5 Minuten. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge Ihres Partners / Ihrer Partnerin und einigen Sie sich.",
           slots: [
-            { time: "Chủ Nhật – 08:00", a: "Rảnh (Frei)", b: "Ngủ nướng" },
-            { time: "Chủ Nhật – 09:30", a: "Rảnh (Frei)", b: "Rảnh (Frei)" },
-            { time: "Phương tiện", a: "Đi tàu (Zug)", b: "Đi xe đạp (Fahrrad)" },
-            { time: "Đồ ăn trưa", a: "Tự làm bánh mì", b: "Ăn ở nhà hàng" }
+            { timeDe: "Sonntag, 08:00 Uhr", aDe: "frei", bDe: "lange schlafen", timeVi: "Chủ Nhật – 08:00", aVi: "Rảnh", bVi: "Ngủ nướng" },
+            { timeDe: "Sonntag, 09:30 Uhr", aDe: "frei", bDe: "frei", timeVi: "Chủ Nhật – 09:30", aVi: "Rảnh", bVi: "Rảnh" },
+            { timeDe: "Verkehrsmittel", aDe: "mit dem Zug fahren", bDe: "mit dem Fahrrad fahren", timeVi: "Phương tiện", aVi: "Đi tàu hỏa", bVi: "Đi xe đạp" },
+            { timeDe: "Mittagessen", aDe: "Sandwiches selbst machen", bDe: "im Restaurant essen", timeVi: "Bữa trưa", aVi: "Tự làm bánh mì", bVi: "Ăn ở nhà hàng" }
           ],
           dialogue: [
-            { speaker: "Bạn A", text: "Am Sonntag soll das Wetter super werden. Hast du Lust, einen Ausflug an den See zu machen?" },
-            { speaker: "Bạn B", text: "Gern! Wann sollen wir losfahren? Vielleicht um 9:30 Uhr?" },
-            { speaker: "Bạn A", text: "Perfekt, 9:30 Uhr passt mir sehr gut! Fahren wir mit dem Zug oder mit dem Fahrrad?" },
-            { speaker: "Bạn B", text: "Ich finde, mit dem Zug ist es besser, weil der Weg ziemlich weit ist." },
-            { speaker: "Bạn A", text: "Stimmt! Sollen wir Sandwiches und Obst mitnehmen oder im Restaurant essen?" },
-            { speaker: "Bạn B", text: "Lass uns ein Picknick machen, das ist gemütlicher und günstiger. Ich mache die Sandwiches!" }
+            { speaker: "Kandidat A", text: "Am Sonntag soll das Wetter super werden. Hast du Lust, einen Ausflug an den See zu machen?", vi: "Chủ Nhật này thời tiết sẽ siêu đẹp đấy. Cậu có muốn đi dã ngoại ra hồ không?" },
+            { speaker: "Kandidat B", text: "Gern! Wann sollen wir losfahren? Um 8 Uhr schlafe ich noch. Vielleicht um 9:30 Uhr?", vi: "Thích quá! Mấy giờ tụi mình xuất phát? 8 giờ mình vẫn còn ngủ. Khoảng 9:30 thì sao?" },
+            { speaker: "Kandidat A", text: "Perfekt, 9:30 Uhr passt mir sehr gut! Fahren wir mit dem Zug oder mit dem Fahrrad?", vi: "Tuyệt vời, 9:30 rất hợp với mình! Tụi mình đi tàu hay đi xe đạp?" },
+            { speaker: "Kandidat B", text: "Ich finde, mit dem Zug ist es besser, weil der Weg ziemlich weit ist.", vi: "Mình thấy đi tàu tốt hơn vì đường khá xa." },
+            { speaker: "Kandidat A", text: "Stimmt! Sollen wir Sandwiches und Obst mitnehmen oder im Restaurant essen?", vi: "Đúng đó! Tụi mình mang theo bánh mì kẹp và trái cây hay ăn ở nhà hàng?" },
+            { speaker: "Kandidat B", text: "Lass uns ein Picknick machen, das ist gemütlicher und günstiger. Ich mache die Sandwiches!", vi: "Tụi mình làm bữa picnic đi, vừa ấm cúng vừa rẻ hơn. Mình sẽ làm bánh mì kẹp nhé!" }
+          ]
+        },
+        {
+          id: "sp3-3",
+          titleDe: "Einen kranken Freund im Krankenhaus besuchen",
+          title: "Thăm người bạn chung bị ốm đang nằm viện – Lên lịch hẹn & mua quà!",
+          taskDe: "Ihr gemeinsamer Freund Lukas hatte einen Fahrradunfall und liegt im Krankenhaus. Sie und Ihr Partner / Ihre Partnerin möchten ihn zusammen besuchen. Finden Sie einen gemeinsamen Termin und planen Sie: Wie fahren Sie ins Krankenhaus? Was bringen Sie Lukas mit?",
+          taskVi: "Người bạn chung của hai bạn là Lukas bị tai nạn xe đạp và đang nằm viện. Bạn và bạn thi muốn cùng nhau đi thăm bạn ấy. Hãy tìm khung giờ chung phù hợp và bàn bạc: Đi đến bệnh viện bằng cách nào? Mang quà gì cho Lukas?",
+          examHintDe: "Sprechen Sie circa 5 Minuten. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge Ihres Partners / Ihrer Partnerin und einigen Sie sich.",
+          slots: [
+            { timeDe: "Freitag, 14:00 Uhr", aDe: "arbeiten im Büro", bDe: "frei", timeVi: "Thứ 6 – 14:00", aVi: "Làm việc ở văn phòng", bVi: "Rảnh" },
+            { timeDe: "Freitag, 17:30 Uhr", aDe: "frei", bDe: "frei", timeVi: "Thứ 6 – 17:30", aVi: "Rảnh", bVi: "Rảnh" },
+            { timeDe: "Samstag, 11:00 Uhr", aDe: "frei", bDe: "Arzttermin", timeVi: "Thứ 7 – 11:00", aVi: "Rảnh", bVi: "Có lịch khám bác sĩ" },
+            { timeDe: "Geschenk & Fahrt", aDe: "Obst & Zeitschriften · Bus", bDe: "Schokolade · Auto", timeVi: "Quà & Đi lại", aVi: "Trái cây & tạp chí · Xe buýt", bVi: "Sô-cô-la · Ô tô" }
+          ],
+          dialogue: [
+            { speaker: "Kandidat A", text: "Hast du schon gehört? Lukas liegt im Krankenhaus. Wollen wir ihn zusammen besuchen?", vi: "Cậu nghe tin chưa? Lukas đang nằm viện đấy. Tụi mình cùng đi thăm cậu ấy nhé?" },
+            { speaker: "Kandidat B", text: "Oh nein, der Arme! Ja, unbedingt. Hast du am Freitag um 14 Uhr Zeit?", vi: "Ôi không, tội nghiệp cậu ấy! Nhất định phải đi rồi. Thứ 6 lúc 14 giờ cậu rảnh không?" },
+            { speaker: "Kandidat A", text: "Leider nicht, da muss ich noch im Büro arbeiten. Geht es bei dir am Freitag um 17:30 Uhr?", vi: "Tiếc quá không được, lúc đó mình còn làm ở văn phòng. Thứ 6 lúc 17:30 có tiện cho cậu không?" },
+            { speaker: "Kandidat B", text: "Ja, um 17:30 Uhr bin ich frei! Ich kann uns mit dem Auto hinfahren.", vi: "Ừ, 17:30 mình rảnh! Mình có thể lái ô tô chở tụi mình tới đó." },
+            { speaker: "Kandidat A", text: "Super, danke! Was sollen wir Lukas mitbringen? Vielleicht frisches Obst und eine Zeitschrift?", vi: "Tuyệt quá, cảm ơn cậu! Tụi mình nên mang gì cho Lukas? Có lẽ trái cây tươi và một cuốn tạp chí nhé?" },
+            { speaker: "Kandidat B", text: "Gute Idee! Ich kaufe das Obst und du bringst die Zeitschrift mit. Bis Freitag um 17:30 Uhr!", vi: "Ý hay đấy! Mình mua trái cây còn cậu mang tạp chí nhé. Hẹn Thứ 6 lúc 17:30!" }
           ]
         }
       ]
@@ -8249,33 +8279,95 @@
         content = `
           <div class="space-y-5">
             <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950">
-              <strong>Luật thi Sprechen Teil 3 (~5 phút):</strong> Lập kế hoạch chung (Gemeinsam etwas planen). Hai thí sinh nhìn bảng lịch của mình, đưa ra đề xuất (Vorschlag), từ chối lịch bận, đề xuất giờ mới và thống nhất kế hoạch.
+              <strong>Luật thi Sprechen Teil 3 (~5 phút):</strong> Lập kế hoạch chung (<em>Gemeinsam etwas planen</em>). Đề bài và bảng lịch bên dưới được trình bày <strong>bằng tiếng Đức chuẩn phòng thi Goethe A2</strong>, có nút nghe phát âm và bản dịch tiếng Việt thu gọn ngay phía dưới để bạn tự luyện đọc hiểu!
             </div>
-            <div class="space-y-5">
-              ${SPEAKING_DATA.teil3.map(sc => `
-                <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
-                  <h3 class="text-base font-extrabold text-slate-900">${sc.title}</h3>
-                  <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-xs sm:text-sm text-left">
-                      <thead class="bg-slate-50 border-b border-slate-200">
-                        <tr><th class="p-2.5">Khung giờ / Mục</th><th class="p-2.5 text-blue-800">Lịch của Bạn A</th><th class="p-2.5 text-rose-800">Lịch của Bạn B</th></tr>
-                      </thead>
-                      <tbody>
-                        ${sc.slots.map(sl => `
-                          <tr class="border-b border-slate-100">
-                            <td class="p-2.5 font-bold text-slate-800">${sl.time}</td>
-                            <td class="p-2.5">${sl.a}</td>
-                            <td class="p-2.5">${sl.b}</td>
-                          </tr>
-                        `).join("")}
-                      </tbody>
-                    </table>
+            <div class="space-y-6">
+              ${SPEAKING_DATA.teil3.map((sc, idx) => `
+                <div class="p-5 sm:p-6 rounded-2xl bg-white border-2 border-rose-200 shadow-xs space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">🇩🇪 Đề thi mẫu Goethe-Zertifikat A2 · Sprechen Teil 3 (Đề ${idx + 1})</div>
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escHtmlText(sc.titleDe || sc.title)}</h3>
+                    </div>
+                    <button type="button" onclick="speakGerman('${escJsAttr(sc.taskDe || '')}')"
+                      class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc đề tiếng Đức
+                    </button>
                   </div>
+
+                  <!-- Official German Exam Task + Terminkalender -->
+                  <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-900">Aufgabe (Đề bài &amp; Bảng lịch tiếng Đức chuẩn phòng thi):</div>
+                    <p class="text-sm sm:text-[15px] text-slate-900 font-semibold leading-relaxed">${escHtmlText(sc.taskDe || sc.title)}</p>
+                    <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+                      <table class="w-full text-xs sm:text-sm text-left">
+                        <thead class="bg-slate-100/80 border-b border-slate-200">
+                          <tr>
+                            <th class="p-2.5 font-extrabold text-slate-800">Uhrzeit / Punkt</th>
+                            <th class="p-2.5 font-extrabold text-blue-900">Kandidat/in A</th>
+                            <th class="p-2.5 font-extrabold text-rose-800">Kandidat/in B</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${sc.slots.map(sl => `
+                            <tr class="border-b border-slate-100">
+                              <td class="p-2.5 font-bold text-slate-900">${escHtmlText(sl.timeDe || sl.time)}</td>
+                              <td class="p-2.5 ${sl.aDe === 'frei' ? 'font-extrabold text-emerald-700' : 'text-slate-800'}">${escHtmlText(sl.aDe || sl.a)}</td>
+                              <td class="p-2.5 ${sl.bDe === 'frei' ? 'font-extrabold text-emerald-700' : 'text-slate-800'}">${escHtmlText(sl.bDe || sl.b)}</td>
+                            </tr>
+                          `).join("")}
+                        </tbody>
+                      </table>
+                    </div>
+                    ${sc.examHintDe ? `<div class="text-xs italic font-semibold text-slate-600">${escHtmlText(sc.examHintDe)}</div>` : ''}
+                  </div>
+
+                  <!-- Collapsible Vietnamese Translation of Exam Prompt & Calendar -->
+                  <details open class="rounded-xl bg-amber-50/70 border border-amber-200 px-4 py-3 text-xs sm:text-sm text-slate-800 space-y-2">
+                    <summary class="cursor-pointer font-extrabold text-amber-900 select-none hover:underline">
+                      🇻🇳 Bản dịch tiếng Việt đề bài &amp; bảng lịch (bấm để ẩn khi muốn tự luyện đọc hiểu tiếng Đức)
+                    </summary>
+                    <div class="mt-2 pt-2 border-t border-amber-200/70 space-y-2.5">
+                      <p class="font-bold text-slate-900">${escHtmlText(sc.title)}</p>
+                      <p class="text-slate-700 leading-relaxed">${escHtmlText(sc.taskVi || '')}</p>
+                      <div class="overflow-x-auto bg-white/90 border border-amber-200 rounded-lg">
+                        <table class="w-full text-xs text-left">
+                          <thead class="bg-amber-100/60 border-b border-amber-200">
+                            <tr>
+                              <th class="p-2 font-bold text-slate-800">Khung giờ / Mục</th>
+                              <th class="p-2 font-bold text-blue-900">Lịch Bạn A</th>
+                              <th class="p-2 font-bold text-rose-800">Lịch Bạn B</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${sc.slots.map(sl => `
+                              <tr class="border-b border-amber-100">
+                                <td class="p-2 font-semibold text-slate-800">${escHtmlText(sl.timeVi || sl.time)}</td>
+                                <td class="p-2 text-slate-700">${escHtmlText(sl.aVi || sl.a)}</td>
+                                <td class="p-2 text-slate-700">${escHtmlText(sl.bVi || sl.b)}</td>
+                              </tr>
+                            `).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Sample Dialogue with Vietnamese Translation & Audio -->
                   <div class="space-y-2">
-                    <div class="text-xs font-bold text-slate-500 uppercase">Hội thoại mẫu chuẩn A2 (Bấm biểu tượng loa để nghe & nhại lại):</div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-xs font-extrabold text-slate-600 uppercase">Hội thoại mẫu chuẩn A2 (có dịch nghĩa &amp; nghe phát âm):</div>
+                      <button type="button" onclick="speakGerman('${escJsAttr(sc.dialogue.map(l => l.text).join(' '))}')"
+                        class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                        <i data-lucide="volume-2" class="w-3 h-3"></i> Nghe cả đoạn hội thoại
+                      </button>
+                    </div>
                     ${sc.dialogue.map(line => `
-                      <div class="flex items-start justify-between gap-3 p-3 rounded-xl ${line.speaker === 'Bạn A' ? 'bg-blue-50/70 border border-blue-100' : 'bg-rose-50/70 border border-rose-100'}">
-                        <div class="text-sm"><strong class="${line.speaker === 'Bạn A' ? 'text-blue-900' : 'text-rose-900'}">${line.speaker}:</strong> ${line.text}</div>
+                      <div class="flex items-start justify-between gap-3 p-3 rounded-xl ${line.speaker.includes('A') ? 'bg-blue-50/70 border border-blue-100' : 'bg-rose-50/70 border border-rose-100'}">
+                        <div class="space-y-0.5">
+                          <div class="text-sm text-slate-900"><strong class="${line.speaker.includes('A') ? 'text-blue-900' : 'text-rose-900'}">${line.speaker}:</strong> ${escHtmlText(line.text)}</div>
+                          ${line.vi ? `<div class="text-xs text-slate-600 italic">↳ Dịch: ${escHtmlText(line.vi)}</div>` : ''}
+                        </div>
                         <button type="button" onclick="speakGerman('${escJsAttr(line.text)}')" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">
                           <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                         </button>
