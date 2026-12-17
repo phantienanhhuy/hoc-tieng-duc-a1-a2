@@ -1458,11 +1458,11 @@
     }
 
     const A1_WRITING_WEEK_PLAN = [
-      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "teil1", teilTag: "Teil 1 (Formular)", desc: "Hôm nay chỉ làm 1 bài Teil 1 — Điền biểu mẫu (5 điểm dễ ăn nhất)" },
-      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "teil2", teilTag: "Teil 2 (Thư #1)", promptId: "aw1", desc: "Hôm nay chỉ viết 1 bài Teil 2 — Email hỏi thông tin du lịch Dresden (~30 từ)" },
-      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "teil1", teilTag: "Teil 1 (Formular)", desc: "Hôm nay chỉ làm 1 bài Teil 1 — Luyện điền biểu mẫu chuẩn không sai chính tả" },
-      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "teil2", teilTag: "Teil 2 (Thư #2)", promptId: "aw2", desc: "Hôm nay chỉ viết 1 bài Teil 2 — Tin nhắn từ chối sinh nhật bạn thân (~30 từ)" },
-      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "teil2", teilTag: "Teil 2 (Tự chọn)", promptId: "aw1", desc: "Hôm nay chỉ viết 1 bài Teil 2 (~30 từ) rồi chấm tự động & sửa lỗi" },
+      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Email du lịch Dresden ~30 từ)" },
+      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw2", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tin nhắn từ chối sinh nhật ~30 từ)" },
+      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Email trang trọng ~30 từ)" },
+      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw2", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tin nhắn thân mật ~30 từ)" },
+      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tự chọn đề & chấm tự động)" },
       { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", desc: "KHÔNG viết đề mới — ôn lại Formular & cách điền ngày tháng, số người, địa chỉ" },
       { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", desc: "KHÔNG viết đề mới — ôn lại các bài viết Teil 2 đã chấm & nghe lại bài chuẩn" }
     ];
@@ -1475,6 +1475,7 @@
     let selectedA1WritingDay = getTodayA1WritingWeekKey();
     let a1WeekendRewritingMode = "";
     let a1ManualPrompt = false;
+    let selectedA1SubTeil = "teil1";
 
     function selectA1WritingDay(dayKey) {
       const plan = A1_WRITING_WEEK_PLAN.find(d => d.key === dayKey);
@@ -1482,10 +1483,15 @@
       selectedA1WritingDay = dayKey;
       a1WeekendRewritingMode = "";
       a1ManualPrompt = false;
-      if (plan.mode === "teil2" && plan.promptId) {
+      if (plan.mode === "both" && plan.promptId) {
         state.selectedWriting = plan.promptId;
         saveState();
       }
+      renderApp();
+    }
+
+    function selectA1SubTeil(sub) {
+      selectedA1SubTeil = sub === "teil2" ? "teil2" : "teil1";
       renderApp();
     }
 
@@ -1502,8 +1508,8 @@
     function renderSchreiben() {
       const todayKey = getTodayA1WritingWeekKey();
       const activeDay = A1_WRITING_WEEK_PLAN.find(d => d.key === selectedA1WritingDay) || A1_WRITING_WEEK_PLAN[0];
-      const effectiveMode = activeDay.mode === "review" ? (a1WeekendRewritingMode || "review") : activeDay.mode;
-      if (effectiveMode === "teil2" && activeDay.promptId && !a1ManualPrompt) {
+      const effectiveMode = activeDay.mode === "review" ? (a1WeekendRewritingMode || "review") : selectedA1SubTeil;
+      if (activeDay.mode === "both" && activeDay.promptId && !a1ManualPrompt) {
         state.selectedWriting = activeDay.promptId;
       }
       const p = A1_WRITING_PROMPTS.find(x => x.id === state.selectedWriting) || A1_WRITING_PROMPTS[0];
@@ -1532,8 +1538,8 @@
         <div class="card-night rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Lịch luyện Viết A1 (Mỗi ngày 1 Teil · Cuối tuần ôn lại)</div>
-              <p class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-200">Thứ 2 – Thứ 6:</strong> Mỗi ngày chỉ làm <strong class="text-white">đúng 1 Teil</strong> (Teil 1 Formular hoặc Teil 2 Viết thư ~30 từ). <strong class="text-amber-300">Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại!</p>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Lịch luyện Viết A1 (Mỗi ngày 2 Teil · Cuối tuần ôn lại)</div>
+              <p class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-200">Thứ 2 – Thứ 6:</strong> Mỗi ngày làm <strong class="text-white">đúng 2 Teil</strong> (Teil 1 Formular + Teil 2 Viết thư ~30 từ). <strong class="text-amber-300">Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại!</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
               ${activeDay.label}: ${activeDay.teilTag}
@@ -1560,6 +1566,18 @@
               `;
             }).join("")}
           </div>
+          ${activeDay.mode === "both" ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="selectA1SubTeil('teil1')"
+                class="p-2.5 rounded-xl border text-left transition ${effectiveMode === 'teil1' ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-amber-400'}">
+                <div class="text-xs font-extrabold">Bài 1/2 · Teil 1 (Điền biểu mẫu Formular) ${state.formChecked ? `· ✓ ${formScore}/5` : ''}</div>
+              </button>
+              <button type="button" onclick="selectA1SubTeil('teil2')"
+                class="p-2.5 rounded-xl border text-left transition ${effectiveMode === 'teil2' ? 'bg-sky-500 text-slate-950 border-sky-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-sky-400'}">
+                <div class="text-xs font-extrabold">Bài 2/2 · Teil 2 (Viết thư ngắn ~30 từ) ${state.writingGrades && state.writingGrades[p.id] ? `· ✓ ${state.writingGrades[p.id].total10}/10` : ''}</div>
+              </button>
+            </div>
+          ` : ''}
         </div>
       `;
 

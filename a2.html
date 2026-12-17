@@ -1416,7 +1416,7 @@
       { id: "slot-3", time: "09:30 – 09:45", startMin: 570, endMin: 585, durationMin: 15, isBreak: true, title: "Nghỉ giải lao sáng (Nghe nhạc / Vận động)", skill: "Pause", color: "amber", actionLabel: "Mở Radio / Nhạc Đức giải lao", actionTab: "schedule", actionSub: "break_sites", detail: "Rời màn hình, uống nước, đi lại 15 phút và bật nhẹ Deutschlandfunk Nova hoặc Easy German để não thư giãn." },
       { id: "slot-4", time: "09:45 – 11:30", startMin: 585, endMin: 690, durationMin: 105, isBreak: false, title: "Luyện Nghe chuyên sâu & Chép chính tả", skill: "Hören (Chủ động)", color: "emerald", actionLabel: "Vào phòng luyện Nghe", actionTab: "hoeren_lesen", actionSub: "hoeren", detail: "Làm toàn bộ bài Hören trong KB & ÜB. Nghe 2 lần không nhìn lời thoại -> làm bài -> nghe lần 3 chép chính tả (Diktat) đoạn khó -> đối chiếu Transkript." },
       { id: "slot-5", time: "11:30 – 13:30", startMin: 690, endMin: 810, durationMin: 120, isBreak: true, title: "Ăn trưa & Ngủ trưa tái tạo năng lượng", skill: "Pause", color: "amber", actionLabel: "Nghe nhẹ thư giãn", actionTab: "schedule", actionSub: "break_sites", detail: "Nghỉ hoàn toàn khỏi việc học (ngủ trưa 30–45 phút) để buổi chiều đủ tỉnh táo luyện viết và nói." },
-      { id: "slot-6", time: "13:30 – 15:00", startMin: 810, endMin: 900, durationMin: 90, isBreak: false, title: "Übungsbuch (ÜB) & Luyện Viết (1 Teil/ngày)", skill: "Übung & Schreiben", color: "violet", actionLabel: "Vào phòng luyện Viết", actionTab: "schreiben", actionSub: "", detail: "Làm sạch bài tập ngữ pháp trong Übungsbuch. Phần Viết (Thứ 2–Thứ 6): mỗi ngày chỉ viết ĐÚNG 1 Teil (xen kẽ Teil 1 SMS hoặc Teil 2 E-Mail, ~15–20 phút) rồi bấm Chấm tự động và sửa lỗi. Thứ 7 & Chủ Nhật: KHÔNG viết đề mới, chỉ ôn lại!" },
+      { id: "slot-6", time: "13:30 – 15:00", startMin: 810, endMin: 900, durationMin: 90, isBreak: false, title: "Übungsbuch (ÜB) & Luyện Viết (2 Teil/ngày)", skill: "Übung & Schreiben", color: "violet", actionLabel: "Vào phòng luyện Viết", actionTab: "schreiben", actionSub: "", detail: "Làm sạch bài tập ngữ pháp trong Übungsbuch. Phần Viết (Thứ 2–Thứ 6): mỗi ngày viết ĐÚNG 2 bài (1 Teil 1 SMS + 1 Teil 2 E-Mail, ~30 phút) rồi bấm Chấm tự động và sửa lỗi. Thứ 7 & Chủ Nhật: KHÔNG viết đề mới, chỉ ôn lại!" },
       { id: "slot-7", time: "15:00 – 15:15", startMin: 900, endMin: 915, durationMin: 15, isBreak: true, title: "Nghỉ giải lao chiều (Nghe Podcast/Nhạc)", skill: "Pause", color: "amber", actionLabel: "Mở web nghe giải lao", actionTab: "schedule", actionSub: "break_sites", detail: "Thư giãn mắt, pha trà và nghe 1 đoạn ngắn Slow German hoặc nhạc Pop Đức nhẹ nhàng." },
       { id: "slot-8", time: "15:15 – 16:30", startMin: 915, endMin: 990, durationMin: 75, isBreak: false, title: "Luyện Nói phản xạ 3 phần thi A2", skill: "Sprechen", color: "rose", actionLabel: "Vào phòng luyện Nói", actionTab: "sprechen", actionSub: "teil1", detail: "Đặt 4 câu hỏi theo thẻ (Teil 1), tự thuyết trình 3 phút theo sơ đồ (Teil 2), tự đóng vai lập kế hoạch (Teil 3). Ghi âm điện thoại và nghe lại sửa phát âm." },
       { id: "slot-9", time: "16:30 – 17:00", startMin: 990, endMin: 1020, durationMin: 30, isBreak: false, title: "Tổng kết ngày, Ôn xen kẽ & Sổ lỗi sai", skill: "Review", color: "slate", actionLabel: "Mở Ôn xen kẽ & Sổ lỗi sai", actionTab: "curriculum", actionSub: "interleaved", detail: "Làm 1 lượt bài kiểm tra xen kẽ từ vựng/ngữ pháp các chương trước, xem lại Sổ lỗi sai tự động lưu trong ngày và đánh dấu hoàn thành." }
@@ -3523,17 +3523,101 @@
         ],
         model: "Sehr geehrte Frau Klein,\n\nes tut mir sehr leid, aber ich kann morgen leider nicht zum Deutschkurs kommen, weil ich plötzlich krank geworden bin. Könnten Sie mir bitte kurz schreiben, welche Hausaufgaben wir bis nächste Woche machen müssen? Ich möchte gern zu Hause weiterlernen.\n\nVielen Dank und mit freundlichen Grüßen\nMinh Nguyen",
         modelVi: "Kính gửi cô Klein, em rất xin lỗi nhưng ngày mai em không thể đến lớp tiếng Đức được vì em đột nhiên bị ốm. Cô có thể vui lòng nhắn giúp em biết bài tập về nhà cần làm cho tuần sau là gì không ạ? Em muốn tự học tiếp ở nhà. Em cảm ơn cô nhiều và trân trọng kính chào, Minh Nguyen."
+      },
+      {
+        id: "t1-4",
+        teil: "Teil 1: SMS / Tin nhắn ngắn (20–30 từ)",
+        title: "Báo bạn đến muộn cuộc hẹn ở quán cà phê",
+        scenario: "Bạn có hẹn uống cà phê với bạn thân tên là Anna lúc 15:00, nhưng bạn bị trễ tàu/kẹt xe nên sẽ đến muộn khoảng 30 phút. Hãy viết tin nhắn cho Anna:",
+        points: [
+          "Xin lỗi vì sẽ đến muộn và giải thích lý do (dùng weil).",
+          "Báo rõ mấy giờ bạn sẽ tới quán cà phê.",
+          "Hỏi xem Anna có thể đợi bạn được không."
+        ],
+        minWords: 20, maxWords: 40,
+        redemittel: [
+          "Hallo Anna,",
+          "es tut mir sehr leid, aber ich komme leider 30 Minuten später, weil...",
+          "Mein Zug hat leider Verspätung / Ich stehe im Stau.",
+          "Ich bin um 15:30 Uhr im Café.",
+          "Kannst du bitte kurz auf mich warten? Bis gleich!"
+        ],
+        model: "Hallo Anna,\nes tut mir sehr leid, aber ich komme heute leider 30 Minuten später, weil mein Zug Verspätung hat. Ich bin um 15:30 Uhr im Café. Kannst du bitte auf mich warten?\nBis gleich!\nMinh",
+        modelVi: "Chào Anna, mình rất xin lỗi nhưng hôm nay mình đến muộn 30 phút vì tàu của mình bị trễ. Mình sẽ có mặt ở quán cà phê lúc 15:30. Cậu chờ mình một chút được không? Gặp lại ngay nhé! Minh."
+      },
+      {
+        id: "t2-4",
+        teil: "Teil 2: E-Mail trang trọng / bán trang trọng (30–40 từ)",
+        title: "Hỏi thông tin & đặt phòng khách sạn cho kỳ nghỉ",
+        scenario: "Bạn muốn đặt 1 phòng đơn tại khách sạn „Hotel am Park“ ở Berlin cho cuối tuần tới. Hãy viết Email cho khách sạn:",
+        points: [
+          "Nói rõ bạn muốn đặt loại phòng nào và vào ngày nào.",
+          "Hỏi giá phòng mỗi đêm và đã bao gồm bữa sáng (Frühstück) chưa.",
+          "Hỏi giờ nhận phòng (Check-in) hoặc chỗ đậu xe (Parkplatz)."
+        ],
+        minWords: 30, maxWords: 55,
+        redemittel: [
+          "Sehr geehrte Damen und Herren,",
+          "ich möchte gern ein Einzelzimmer für nächstes Wochenende reservieren.",
+          "Könnten Sie mir bitte schreiben, wie viel eine Nacht mit Frühstück kostet?",
+          "Außerdem möchte ich fragen, ab wann der Check-in möglich ist.",
+          "Vielen Dank im Voraus! Mit freundlichen Grüßen,"
+        ],
+        model: "Sehr geehrte Damen und Herren,\n\nich möchte gern vom 12. bis 14. Juni ein Einzelzimmer in Ihrem Hotel reservieren. Könnten Sie mir bitte schreiben, ob noch ein Zimmer frei ist und wie viel eine Nacht inklusive Frühstück kostet? Außerdem möchte ich fragen, ab wie viel Uhr man einchecken kann.\n\nVielen Dank im Voraus!\nMit freundlichen Grüßen\nMinh Nguyen",
+        modelVi: "Kính gửi Quý khách sạn, tôi muốn đặt một phòng đơn tại khách sạn từ ngày 12 đến ngày 14 tháng 6. Quý khách sạn có thể vui lòng cho tôi biết còn phòng trống không và giá một đêm bao gồm bữa sáng là bao nhiêu không ạ? Ngoài ra tôi muốn hỏi từ mấy giờ có thể nhận phòng. Xin cảm ơn trước! Trân trọng, Minh Nguyen."
+      },
+      {
+        id: "t1-5",
+        teil: "Teil 1: SMS / Tin nhắn ngắn (20–30 từ)",
+        title: "Nhờ bạn giúp chuyển nhà cuối tuần & mời ăn pizza",
+        scenario: "Thứ Bảy này bạn chuyển nhà và có nhiều đồ nặng. Hãy viết tin nhắn nhờ người bạn tên là Tim giúp đỡ:",
+        points: [
+          "Hỏi xem Thứ Bảy này Tim có rảnh không.",
+          "Nhờ Tim giúp bạn chuyển nhà (ghi rõ mấy giờ).",
+          "Đề nghị mua pizza và đồ uống cảm ơn sau khi xong việc."
+        ],
+        minWords: 20, maxWords: 40,
+        redemittel: [
+          "Hallo Tim,",
+          "hast du am Samstag um 10 Uhr Zeit?",
+          "Ich ziehe um und habe viele schwere Kartons.",
+          "Könntest du mir bitte beim Umzug helfen?",
+          "Danach lade ich dich gern auf Pizza und Getränke ein! Liebe Grüße,"
+        ],
+        model: "Hallo Tim,\nhast du am Samstag um 10 Uhr Zeit? Ich ziehe um und brauche Hilfe. Könntest du mir bitte beim Umzug helfen? Danach bestelle ich für uns Pizza und Getränke!\nLiebe Grüße,\nMinh",
+        modelVi: "Chào Tim, thứ Bảy lúc 10 giờ cậu có rảnh không? Mình chuyển nhà và cần giúp đỡ. Cậu có thể giúp mình chuyển nhà không? Sau đó mình sẽ đặt pizza và đồ uống cho tụi mình! Thân mến, Minh."
+      },
+      {
+        id: "t2-5",
+        teil: "Teil 2: E-Mail trang trọng / bán trang trọng (30–40 từ)",
+        title: "Xác nhận lịch hẹn phỏng vấn thực tập / việc làm",
+        scenario: "Ông Wagner (công ty TechGmbH) vừa gửi thư mời bạn đến phỏng vấn vào Thứ Hai lúc 14:00. Hãy viết Email trả lời ông Wagner:",
+        points: [
+          "Cảm ơn lời mời phỏng vấn của ông Wagner.",
+          "Xác nhận bạn sẽ đến đúng hẹn vào Thứ Hai lúc 14:00.",
+          "Hỏi xem bạn cần mang theo hồ sơ giấy tờ gì (Unterlagen) hoặc số phòng."
+        ],
+        minWords: 30, maxWords: 55,
+        redemittel: [
+          "Sehr geehrter Herr Wagner,",
+          "vielen Dank für Ihre freundliche Einladung zum Vorstellungsgespräch.",
+          "Ich bestätige gern den Termin am Montag um 14:00 Uhr.",
+          "Könnten Sie mir bitte kurz schreiben, welche Unterlagen ich mitbringen soll?",
+          "Ich freue mich auf unser Gespräch. Mit freundlichen Grüßen,"
+        ],
+        model: "Sehr geehrter Herr Wagner,\n\nvielen Dank für Ihre freundliche Einladung zum Vorstellungsgespräch! Ich bestätige hiermit gern den Termin am Montag um 14:00 Uhr und komme pünktlich. Könnten Sie mir bitte kurz mitteilen, welche Unterlagen ich mitbringen soll?\n\nIch freue mich auf das Gespräch.\nMit freundlichen Grüßen\nMinh Nguyen",
+        modelVi: "Kính gửi ông Wagner, cảm ơn ông về lời mời phỏng vấn rất lịch sự! Tôi xin xác nhận lịch hẹn vào Thứ Hai lúc 14:00 và sẽ đến đúng giờ. Ông có thể vui lòng cho tôi biết tôi cần mang theo những giấy tờ nào không ạ? Tôi rất mong chờ buổi trao đổi. Trân trọng, Minh Nguyen."
       }
     ];
 
     const WRITING_WEEK_PLAN = [
-      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "write", teilTag: "Teil 1 (SMS)", promptId: "t1-1", desc: "Chỉ viết 1 bài SMS ngắn (20–30 từ)" },
-      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "write", teilTag: "Teil 2 (E-Mail)", promptId: "t2-1", desc: "Chỉ viết 1 bài E-Mail (30–40 từ)" },
-      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "write", teilTag: "Teil 1 (SMS)", promptId: "t1-2", desc: "Chỉ viết 1 bài SMS ngắn (20–30 từ)" },
-      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "write", teilTag: "Teil 2 (E-Mail)", promptId: "t2-2", desc: "Chỉ viết 1 bài E-Mail (30–40 từ)" },
-      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "write", teilTag: "Teil 1 (SMS)", promptId: "t1-3", desc: "Chỉ viết 1 bài SMS ngắn (20–30 từ)" },
-      { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", teilFilter: "t1-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 1 (SMS) & sửa sạch lỗi trong tuần" },
-      { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", teilFilter: "t2-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 2 (E-Mail) & Redemittel trong tuần" }
+      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-1", "t2-1"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
+      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-2", "t2-2"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
+      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-3", "t2-3"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
+      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-4", "t2-4"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
+      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-5", "t2-5"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
+      { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", teilFilter: "t1-", desc: "KHÔNG viết đề mới — ôn lại toàn bộ các bài Teil 1 (SMS) đã viết & sửa sạch lỗi trong tuần" },
+      { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", teilFilter: "t2-", desc: "KHÔNG viết đề mới — ôn lại toàn bộ các bài Teil 2 (E-Mail) & Redemittel trong tuần" }
     ];
 
     function getTodayWritingWeekKey() {
@@ -6074,9 +6158,11 @@
       selectedWritingWeekKey = dayKey;
       writingWeekendRewriting = false;
       writingManualPrompt = false;
-      if (plan.mode === "write" && plan.promptId) {
-        state.selectedWriting = plan.promptId;
-        saveState();
+      if (plan.mode === "write" && Array.isArray(plan.promptIds) && plan.promptIds.length) {
+        if (!plan.promptIds.includes(state.selectedWriting)) {
+          state.selectedWriting = plan.promptIds[0];
+          saveState();
+        }
       }
       renderApp();
     }
@@ -6093,8 +6179,10 @@
       const todayKey = getTodayWritingWeekKey();
       const activeDay = WRITING_WEEK_PLAN.find(d => d.key === selectedWritingWeekKey) || WRITING_WEEK_PLAN[0];
       const isWeekendReviewView = activeDay.mode === "review" && !writingWeekendRewriting;
-      if (!isWeekendReviewView && activeDay.mode === "write" && activeDay.promptId && !writingManualPrompt) {
-        state.selectedWriting = activeDay.promptId;
+      if (!isWeekendReviewView && activeDay.mode === "write" && Array.isArray(activeDay.promptIds) && !writingManualPrompt) {
+        if (!activeDay.promptIds.includes(state.selectedWriting)) {
+          state.selectedWriting = activeDay.promptIds[0];
+        }
       }
       const p = WRITING_PROMPTS.find(x => x.id === state.selectedWriting) || WRITING_PROMPTS[0];
       const draft = state.writingDrafts[p.id] || "";
@@ -6106,8 +6194,8 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Lịch luyện Viết chuẩn (1 Teil / ngày · Cuối tuần ôn lại)</div>
-              <p class="text-xs text-slate-600 mt-0.5"><strong>Thứ 2 – Thứ 6:</strong> Mỗi ngày chỉ viết <strong>đúng 1 Teil</strong> (xen kẽ Teil 1 SMS &amp; Teil 2 E-Mail). <strong>Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại &amp; sửa sạch lỗi trong tuần!</p>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Lịch luyện Viết chuẩn (2 Teil / ngày · Cuối tuần ôn lại)</div>
+              <p class="text-xs text-slate-600 mt-0.5"><strong>Thứ 2 – Thứ 6:</strong> Mỗi ngày viết <strong>đúng 2 Teil</strong> (1 bài Teil 1 SMS + 1 bài Teil 2 E-Mail). <strong>Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại &amp; sửa sạch lỗi trong tuần!</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-100 text-amber-900' : 'bg-violet-100 text-violet-900'}">
               ${activeDay.label}: ${activeDay.teilTag}
@@ -6117,7 +6205,9 @@
             ${WRITING_WEEK_PLAN.map(d => {
               const isSelected = d.key === activeDay.key;
               const isToday = d.key === todayKey;
-              const graded = d.promptId && state.writingGrades && state.writingGrades[d.promptId];
+              const doneCount = Array.isArray(d.promptIds)
+                ? d.promptIds.filter(pid => state.writingGrades && state.writingGrades[pid]).length
+                : 0;
               const isReview = d.mode === "review";
               return `
                 <button type="button" onclick="selectWritingWeekDay('${d.key}')"
@@ -6131,7 +6221,7 @@
                   <div class="text-[11px] font-bold mt-1 ${isSelected ? (isReview ? 'text-amber-100' : 'text-amber-300') : (isReview ? 'text-amber-800' : 'text-violet-700')}">
                     ${isReview ? '🔁 ' : '✍️ '}${d.teilTag}
                   </div>
-                  ${graded ? `<div class="text-[10px] font-bold mt-0.5 ${isSelected ? 'text-emerald-200' : 'text-emerald-700'}">✓ ${graded.total10}/10 điểm</div>` : ''}
+                  ${!isReview ? `<div class="text-[10px] font-bold mt-0.5 ${isSelected ? (doneCount === 2 ? 'text-emerald-200' : 'text-blue-200') : (doneCount === 2 ? 'text-emerald-700' : 'text-slate-500')}">${doneCount === 2 ? '✓ Đủ 2/2 bài' : `Đã chấm: ${doneCount}/2`}</div>` : ''}
                 </button>
               `;
             }).join("")}
@@ -6207,9 +6297,13 @@
       ` : "";
 
       const promptDayBadge = (id) => {
-        const slot = WRITING_WEEK_PLAN.find(d => d.promptId === id);
-        return slot ? `${slot.short} · ` : 'Đề mở rộng · ';
+        const slot = WRITING_WEEK_PLAN.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+        return slot ? `${slot.short} · ` : '';
       };
+
+      const dayPairPrompts = activeDay.mode === "write" && Array.isArray(activeDay.promptIds)
+        ? activeDay.promptIds.map(id => WRITING_PROMPTS.find(x => x.id === id)).filter(Boolean)
+        : [];
 
       return `
         <div class="space-y-5">
@@ -6218,20 +6312,20 @@
             <!-- Prompt Selector -->
             <div class="lg:col-span-4 space-y-2.5">
               <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <h2 class="text-sm font-extrabold text-slate-900 mb-1">Kho đề Viết A2 (1 Teil / ngày)</h2>
-                <p class="text-[11px] text-slate-500 mb-3">Mỗi ngày chỉ cần hoàn thành 1 bài đúng lịch phía trên. Thứ 7 &amp; CN bấm ô màu vàng để ôn lại.</p>
+                <h2 class="text-sm font-extrabold text-slate-900 mb-1">Kho đề Viết A2 (2 Teil / ngày)</h2>
+                <p class="text-[11px] text-slate-500 mb-3">Thứ 2–Thứ 6: mỗi ngày viết đúng 2 bài (1 Teil 1 + 1 Teil 2). Thứ 7 &amp; CN bấm ô màu vàng để ôn lại.</p>
                 <div class="space-y-2">
                   ${WRITING_PROMPTS.map(item => {
                     const isActive = !isWeekendReviewView && item.id === p.id;
                     const g = state.writingGrades && state.writingGrades[item.id];
                     return `
                       <button type="button" onclick="selectWriting('${item.id}')"
-                        class="w-full text-left p-3.5 rounded-xl border transition ${isActive ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
+                        class="w-full text-left p-3 rounded-xl border transition ${isActive ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
                         <div class="flex items-center justify-between gap-2">
                           <div class="text-[11px] font-bold ${isActive ? 'text-amber-300' : 'text-violet-700'}">${promptDayBadge(item.id)}${item.id.startsWith('t1-') ? 'Teil 1 (SMS)' : 'Teil 2 (E-Mail)'}</div>
                           ${g ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isActive ? 'bg-white/20 text-emerald-200' : 'bg-emerald-100 text-emerald-800'}">${g.total10}/10</span>` : ''}
                         </div>
-                        <div class="text-xs sm:text-sm font-bold mt-0.5">${item.title}</div>
+                        <div class="text-xs font-bold mt-0.5">${item.title}</div>
                       </button>
                     `;
                   }).join("")}
@@ -6247,11 +6341,27 @@
                   <span>🔁 Bạn đang ôn &amp; viết lại bài trong lịch ${activeDay.label} (không cần viết đề mới).</span>
                   <button type="button" onclick="selectWritingWeekDay('${activeDay.key}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[11px]">← Về danh sách ôn ${activeDay.label}</button>
                 </div>
-              ` : `
-                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-blue-950 font-bold">
-                  <span>✍️ Nhiệm vụ hôm nay: Chỉ tập trung viết <strong>ĐÚNG 1 bài ${p.id.startsWith('t1-') ? 'Teil 1 (SMS)' : 'Teil 2 (E-Mail)'}</strong> này (~15–20 phút) rồi bấm Chấm tự động!</span>
+              ` : dayPairPrompts.length === 2 ? `
+                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+                  <div class="text-xs font-extrabold text-blue-950">✍️ Nhiệm vụ ${activeDay.label}: Viết ĐÚNG 2 bài (1 Teil 1 SMS + 1 Teil 2 E-Mail · ~30 phút)</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${dayPairPrompts.map((dp, idx) => {
+                      const activeCard = dp.id === p.id;
+                      const dg = state.writingGrades && state.writingGrades[dp.id];
+                      return `
+                        <button type="button" onclick="selectWriting('${dp.id}')"
+                          class="p-2.5 rounded-xl border text-left transition ${activeCard ? 'bg-blue-900 text-white border-blue-900 shadow-xs' : 'bg-white text-slate-800 border-blue-200 hover:border-blue-400'}">
+                          <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-extrabold ${activeCard ? 'text-amber-300' : 'text-violet-700'}">Bài ${idx + 1}/2 · ${dp.id.startsWith('t1-') ? 'Teil 1 (SMS)' : 'Teil 2 (E-Mail)'}</span>
+                            ${dg ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${activeCard ? 'bg-white/20 text-emerald-200' : 'bg-emerald-100 text-emerald-800'}">✓ ${dg.total10}/10</span>` : ''}
+                          </div>
+                          <div class="text-xs font-bold mt-0.5 truncate">${dp.title}</div>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
                 </div>
-              `}
+              ` : ''}
               <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200 space-y-2">
               <div class="text-xs font-extrabold text-violet-800 uppercase">${p.teil}</div>
               <h3 class="text-lg font-extrabold text-slate-900">${p.title}</h3>
@@ -7739,6 +7849,26 @@
           { re: /(tut mir|leid|laid|entschuldig|leider|nicht.*kommen|fehlen|morgen|deutschkurs|kurs|unterricht)/i, suggest: "es tut mir sehr leid, aber ich kann morgen leider nicht zum Deutschkurs kommen." },
           { re: /(weil|denn|krank|fieber|kopfschmerzen|arzt|termin|familie)/i, suggest: "...weil ich plötzlich krank geworden bin." },
           { re: /(hausaufgaben|aufgabe|übung|lernen|machen|nächste|nachste)/i, suggest: "Könnten Sie mir bitte kurz schreiben, welche Hausaufgaben wir machen müssen?" }
+        ],
+        "t1-4": [
+          { re: /(tut mir|leid|laid|entschuldig|später|spater|verspätung|verspatung|stau|zug|bus|weil)/i, suggest: "es tut mir sehr leid, aber ich komme leider 30 Minuten später, weil mein Zug Verspätung hat." },
+          { re: /(uhr|15|16|minuten|café|cafe|da|komme|bin)/i, suggest: "Ich bin um 15:30 Uhr im Café." },
+          { re: /(warten|wartest|kannst du|kurz|auf mich)/i, suggest: "Kannst du bitte kurz auf mich warten?" }
+        ],
+        "t2-4": [
+          { re: /(einzelzimmer|doppelzimmer|zimmer|reservieren|buchen|hotel|wochenende|juni|juli|august|tag|nacht|nächte)/i, suggest: "ich möchte gern für nächstes Wochenende ein Einzelzimmer in Ihrem Hotel reservieren." },
+          { re: /(kostet|preis|euro|frühstück|fruhstuck|inklusive)/i, suggest: "Könnten Sie mir bitte schreiben, wie viel eine Nacht mit Frühstück kostet?" },
+          { re: /(check-in|einchecken|uhr|wann|ankommen|parkplatz|auto)/i, suggest: "Außerdem möchte ich fragen, ab wie viel Uhr der Check-in möglich ist." }
+        ],
+        "t1-5": [
+          { re: /(samstag|sonntag|wochenende|zeit|uhr)/i, suggest: "hast du am Samstag um 10 Uhr Zeit?" },
+          { re: /(umzug|umziehen|ziehe um|helfen|hilfe|kartons|möbel|mobel)/i, suggest: "Könntest du mir bitte beim Umzug helfen?" },
+          { re: /(pizza|essen|getränke|getranke|einladen|lade.*ein|danke|bestelle)/i, suggest: "Danach lade ich dich gern auf Pizza und Getränke ein!" }
+        ],
+        "t2-5": [
+          { re: /(danke|vielen dank|einladung|vorstellungsgespräch|gespräch|gesprach)/i, suggest: "vielen Dank für Ihre freundliche Einladung zum Vorstellungsgespräch!" },
+          { re: /(bestätige|bestatige|montag|14|uhr|termin|komme|pünktlich|punktlich)/i, suggest: "Ich bestätige gern den Termin am Montag um 14:00 Uhr." },
+          { re: /(unterlagen|dokumente|lebenslauf|zeugnis|mitbringen|raum|zimmer|adresse)/i, suggest: "Könnten Sie mir bitte kurz schreiben, welche Unterlagen ich mitbringen soll?" }
         ]
       };
 
@@ -8708,7 +8838,7 @@
 
     function selectWriting(id) {
       state.selectedWriting = id;
-      const slot = WRITING_WEEK_PLAN.find(d => d.promptId === id);
+      const slot = WRITING_WEEK_PLAN.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
       if (slot) {
         selectedWritingWeekKey = slot.key;
         writingWeekendRewriting = false;
