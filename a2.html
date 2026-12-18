@@ -3831,8 +3831,860 @@
            }
 };
 
-    function getChapterExercisePack(chId) {
-      return CHAPTER_EXERCISES[chId] || null;
+    const CHAPTER_EXERCISES_PART2 = {
+      "1": {
+        mcq: [
+          {
+            id: "ch1-p2-m1",
+            type: "Phần 2 · Từ vựng Nhà hàng & Đặt bàn",
+            q: "Wir sind vier Personen und möchten für Samstagabend einen Tisch ___.",
+            options: ["reservieren", "absagen", "umziehen", "abschließen"],
+            correct: 0,
+            explanation: "'einen Tisch reservieren' = đặt bàn trước tại nhà hàng.",
+            trap: "'absagen' là hủy hẹn, không phải đặt bàn."
+          },
+          {
+            id: "ch1-p2-m2",
+            type: "Phần 2 · Mệnh đề phụ với weil (2 động từ)",
+            q: "Ich muss unsere Verabredung leider absagen, weil ich heute Abend länger ___ ___.",
+            options: ["arbeiten muss", "muss arbeiten", "gearbeitet muss", "arbeite müssen"],
+            correct: 0,
+            explanation: "Trong mệnh đề phụ với 'weil', khi có Modalverb thì động từ nguyên mẫu ('arbeiten') đứng trước động từ chia ('muss') ở cuối câu.",
+            trap: "Tuyệt đối không viết 'weil ich muss arbeiten' — động từ chia luôn đứng cuối cùng!"
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch1-p2-e1",
+            type: "Phần 2 · Sửa lỗi Thanh toán nhà hàng",
+            wrongSentence: "Der Kellner fragt: Möchten Sie zusammen oder allein bezahlen?",
+            faultyPart: "allein bezahlen",
+            options: [
+              "Der Kellner fragt: Möchten Sie zusammen oder getrennt bezahlen?",
+              "Der Kellner fragt: Möchten Sie zusammen oder ledig bezahlen?",
+              "Der Kellner fragt: Möchten Sie zusammen oder gemütlich bezahlen?"
+            ],
+            correct: 0,
+            explanation: "Cặp từ cố định khi tính tiền ở nhà hàng Đức là 'zusammen oder getrennt bezahlen' (trả chung hay trả riêng).",
+            trap: "Không dịch 'trả riêng' thành 'allein' — phải dùng 'getrennt'!"
+          },
+          {
+            id: "ch1-p2-e2",
+            type: "Phần 2 · Sửa lỗi Hẹn gặp & Lý do",
+            wrongSentence: "Es tut mir leid für meine Verspätung, weil mein Bus ist zu spät gekommen.",
+            faultyPart: "weil mein Bus ist zu spät gekommen",
+            options: [
+              "Es tut mir leid für meine Verspätung, weil mein Bus zu spät gekommen ist.",
+              "Es tut mir leid für meine Verspätung, weil ist mein Bus zu spät gekommen.",
+              "Es tut mir leid für meine Verspätung, denn mein Bus zu spät gekommen ist."
+            ],
+            correct: 0,
+            explanation: "Với thì Perfekt trong mệnh đề 'weil', trợ động từ chia ('ist') phải đẩy xuống sau cùng sau Partizip II ('gekommen ist').",
+            trap: "Nhớ thứ tự cuối mệnh đề phụ Perfekt: ... + Partizip II + haben/sein."
+          }
+        ],
+        fill: [
+          {
+            id: "ch1-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng nhà hàng",
+            prompt: "Điền danh từ (thực đơn): Entschuldigung, könnten Sie uns bitte die ___ bringen? (Speisekarte / Rechnung)",
+            answers: ["Speisekarte"],
+            displayAnswer: "Speisekarte",
+            explanation: "'die Speisekarte' = thực đơn; 'die Rechnung' = hóa đơn tính tiền."
+          },
+          {
+            id: "ch1-p2-f2",
+            type: "Phần 2 · Tự điền Động từ hủy hẹn",
+            prompt: "Điền động từ nguyên mẫu (hủy hẹn): Ich bin leider krank und muss das Treffen am Freitag ___. (absagen / zusagen)",
+            answers: ["absagen"],
+            displayAnswer: "absagen",
+            explanation: "'absagen' = hủy hẹn/từ chối lời mời; trái nghĩa là 'zusagen' (nhận lời)."
+          }
+        ]
+      },
+      "2": {
+        mcq: [
+          {
+            id: "ch2-p2-m1",
+            type: "Phần 2 · Từ vựng Đại học & Học nghề",
+            q: "Im Praktikum sammeln junge Menschen ihre erste praktische ___ im Betrieb.",
+            options: ["Erfahrung", "Vorlesung", "Mensa", "Note"],
+            correct: 0,
+            explanation: "'Erfahrung sammeln' = tích lũy kinh nghiệm (cụm từ rất hay gặp trong Lesen/Schreiben A2).",
+            trap: "'die Vorlesung' là bài giảng ở đại học, không phải kinh nghiệm tại doanh nghiệp."
+          },
+          {
+            id: "ch2-p2-m2",
+            type: "Phần 2 · Động từ thi cử",
+            q: "Er hat fleißig für die Prüfung gelernt und hat sie zum Glück ___.",
+            options: ["bestanden", "durchgefallen", "verdient", "unterrichtet"],
+            correct: 0,
+            explanation: "'eine Prüfung bestehen' (hat bestanden) = thi đỗ kỳ thi; trái nghĩa là 'durchfallen' (ist durchgefallen).",
+            trap: "Lưu ý trợ động từ: 'hat bestanden' (haben) nhưng 'ist durchgefallen' (sein)!"
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch2-p2-e1",
+            type: "Phần 2 · Sửa lỗi Cách diễn đạt ý kiến",
+            wrongSentence: "Nach meine Meinung ist eine Ausbildung sehr sinnvoll.",
+            faultyPart: "Nach meine Meinung",
+            options: [
+              "Meiner Meinung nach ist eine Ausbildung sehr sinnvoll.",
+              "Meinem Meinung nach ist eine Ausbildung sehr sinnvoll.",
+              "In meine Meinung ist eine Ausbildung sehr sinnvoll."
+            ],
+            correct: 0,
+            explanation: "Cụm chuẩn ăn điểm Sprechen & Schreiben A2: 'Meiner Meinung nach + Động từ (vị trí 2)...' (die Meinung ở Dativ -> Meiner Meinung nach).",
+            trap: "Không dịch từng chữ 'Nach meine Meinung' — luôn dùng 'Meiner Meinung nach' + đảo ngữ!"
+          },
+          {
+            id: "ch2-p2-e2",
+            type: "Phần 2 · Sửa lỗi Động từ phản thân quyết định",
+            wrongSentence: "Ich habe mich für ein duales Studium entscheiden.",
+            faultyPart: "entscheiden",
+            options: [
+              "Ich habe mich für ein duales Studium entschieden.",
+              "Ich bin mich für ein duales Studium entschieden.",
+              "Ich habe mir für ein duales Studium entschieden."
+            ],
+            correct: 0,
+            explanation: "Partizip II của 'sich entscheiden' là 'entschieden' (không có ge- vì tiền tố ent- không tách) và đi với 'haben + sich (Akk)'.",
+            trap: "Đừng nhầm nguyên mẫu 'entscheiden' (-ei-) với Partizip II 'entschieden' (-ie-)!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch2-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng học nghề",
+            prompt: "Điền động từ (kiếm tiền): Als Azubi ___ man schon ab dem ersten Jahr eigenes Geld. (verdient / besteht)",
+            answers: ["verdient"],
+            displayAnswer: "verdient",
+            explanation: "'Geld verdienen' = kiếm tiền; ngôi 'man' chia số ít -> 'verdient'."
+          },
+          {
+            id: "ch2-p2-f2",
+            type: "Phần 2 · Tự điền Trợ động từ thi trượt",
+            prompt: "Điền trợ động từ (hat / ist): Leider ___ er bei der Fahrprüfung durchgefallen.",
+            answers: ["ist"],
+            displayAnswer: "ist",
+            explanation: "'durchfallen' (thi trượt) luôn chia Perfekt với trợ động từ 'sein' -> 'ist durchgefallen'."
+          }
+        ]
+      },
+      "3": {
+        mcq: [
+          {
+            id: "ch3-p2-m1",
+            type: "Phần 2 · Từ vựng Internet & Bảo mật",
+            q: "Mein ___ ist fast leer, hast du vielleicht ein Ladegerät für mein Handy?",
+            options: ["Akku", "Anhang", "Kommentar", "Link"],
+            correct: 0,
+            explanation: "'der Akku ist leer' = pin đã hết.",
+            trap: "'der Anhang' là tệp đính kèm trong email."
+          },
+          {
+            id: "ch3-p2-m2",
+            type: "Phần 2 · So sánh hơn & So sánh bằng",
+            q: "Online-Banking ist zwar ___ als der Weg zur Bank, aber man muss auf die Sicherheit achten.",
+            options: ["praktischer", "am praktischsten", "so praktisch", "mehr praktisch"],
+            correct: 0,
+            explanation: "Có từ 'als' (hơn) nên dùng dạng so sánh hơn Komparativ: 'praktisch' -> 'praktischer als'.",
+            trap: "Tiếng Đức không dùng 'mehr + Adj' như tiếng Anh ('more practical') — phải thêm đuôi '-er'!"
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch3-p2-e1",
+            type: "Phần 2 · Sửa lỗi Mệnh đề dass",
+            wrongSentence: "Ich glaube, dass viele Jugendliche nutzen ihr Handy zu oft.",
+            faultyPart: "nutzen ihr Handy zu oft",
+            options: [
+              "Ich glaube, dass viele Jugendliche ihr Handy zu oft nutzen.",
+              "Ich glaube, dass nutzen viele Jugendliche ihr Handy zu oft.",
+              "Ich glaube, weil viele Jugendliche ihr Handy zu oft nutzen."
+            ],
+            correct: 0,
+            explanation: "Sau liên từ 'dass', động từ chia ('nutzen') bắt buộc đứng ở cuối mệnh đề phụ.",
+            trap: "Không giữ động từ ở vị trí 2 sau 'dass'!"
+          },
+          {
+            id: "ch3-p2-e2",
+            type: "Phần 2 · Sửa lỗi Xóa / Tải file",
+            wrongSentence: "Ich habe die wichtige E-Mail aus Versehen geklickt und jetzt ist sie weg.",
+            faultyPart: "geklickt",
+            options: [
+              "Ich habe die wichtige E-Mail aus Versehen gelöscht und jetzt ist sie weg.",
+              "Ich habe die wichtige E-Mail aus Versehen gespeichert und jetzt ist sie weg.",
+              "Ich habe die wichtige E-Mail aus Versehen verglichen und jetzt ist sie weg."
+            ],
+            correct: 0,
+            explanation: "'löschen' (hat gelöscht) = xóa bỏ; 'aus Versehen löschen' = lỡ tay xóa mất.",
+            trap: "'speichern' là lưu lại, trái nghĩa với 'löschen' (xóa đi)."
+          }
+        ],
+        fill: [
+          {
+            id: "ch3-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng diễn đàn",
+            prompt: "Điền tính từ (miễn phí): In diesem Café gibt es ___ WLAN für alle Gäste. (kostenloses / gefährliches)",
+            answers: ["kostenloses"],
+            displayAnswer: "kostenloses",
+            explanation: "'kostenlos' = miễn phí; 'das WLAN' (trung) không có mạo từ -> 'kostenloses WLAN'."
+          },
+          {
+            id: "ch3-p2-f2",
+            type: "Phần 2 · Tự điền So sánh với als / wie",
+            prompt: "Điền 'als' hoặc 'wie': Ein Tablet ist heute fast genauso teuer ___ ein kleiner Laptop.",
+            answers: ["wie"],
+            displayAnswer: "wie",
+            explanation: "So sánh ngang bằng ('genauso ... wie') luôn dùng 'wie', không dùng 'als'."
+          }
+        ]
+      },
+      "4": {
+        mcq: [
+          {
+            id: "ch4-p2-m1",
+            type: "Phần 2 · Cảm xúc & Lời mời",
+            q: "Sie war sehr ___, weil ihr bester Freund nicht zu ihrer Feier gekommen ist.",
+            options: ["enttäuscht", "stolz", "herzlich", "zufrieden"],
+            correct: 0,
+            explanation: "'enttäuscht' = thất vọng (khớp ngữ cảnh bạn thân không tới dự tiệc).",
+            trap: "'zufrieden' là hài lòng, trái nghĩa với 'enttäuscht'."
+          },
+          {
+            id: "ch4-p2-m2",
+            type: "Phần 2 · Động từ đi với Dativ (gefallen / gehören)",
+            q: "Wem ___ diese schicke Tasche hier? – Ich glaube, sie gehört ___.",
+            options: ["gehört ... mir", "gehört ... mich", "gefallen ... mir", "dankt ... mich"],
+            correct: 0,
+            explanation: "'gehören + Dativ' (thuộc về ai); ngôi 'ich' ở Dativ là 'mir'.",
+            trap: "Không dùng 'mich' sau 'gehören', 'gefallen', 'danken', 'gratulieren'."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch4-p2-e1",
+            type: "Phần 2 · Sửa lỗi Mệnh đề obwohl đứng đầu câu",
+            wrongSentence: "Obwohl ich war müde, habe ich die Hochzeit lange mitgefeiert.",
+            faultyPart: "Obwohl ich war müde",
+            options: [
+              "Obwohl ich müde war, habe ich die Hochzeit lange mitgefeiert.",
+              "Obwohl war ich müde, habe ich die Hochzeit lange mitgefeiert.",
+              "Obwohl ich müde war, ich habe die Hochzeit lange mitgefeiert."
+            ],
+            correct: 0,
+            explanation: "'Obwohl' đẩy động từ chia ('war') xuống cuối vế 1, và vế chính sau dấu phẩy bắt đầu bằng động từ chia ('habe').",
+            trap: "Nhớ công thức Verb – Komma – Verb: '... war, habe ich ...'."
+          },
+          {
+            id: "ch4-p2-e2",
+            type: "Phần 2 · Sửa lỗi Mang theo quà đến tiệc",
+            wrongSentence: "Vielen Dank für deine Einladung! Soll ich einen Kuchen mitbringe?",
+            faultyPart: "mitbringe",
+            options: [
+              "Vielen Dank für deine Einladung! Soll ich einen Kuchen mitbringen?",
+              "Vielen Dank für deine Einladung! Soll ich einen Kuchen mitgebracht?",
+              "Vielen Dank für deine Einladung! Soll ich einen Kuchen bringe mit?"
+            ],
+            correct: 0,
+            explanation: "Sau Modalverb 'Soll', động từ tách 'mitbringen' giữ nguyên mẫu không tách ở cuối câu.",
+            trap: "Có Modalverb thì động từ ở cuối câu luôn là Infinitiv nguyên mẫu."
+          }
+        ],
+        fill: [
+          {
+            id: "ch4-p2-f1",
+            type: "Phần 2 · Tự điền Cảm ơn + Dativ",
+            prompt: "Điền đại từ Dativ của 'du': Ich danke ___ herzlich für das wunderbare Geschenk!",
+            answers: ["dir"],
+            displayAnswer: "dir",
+            explanation: "'danken + Dativ' -> ngôi 'du' chuyển thành 'dir'."
+          },
+          {
+            id: "ch4-p2-f2",
+            type: "Phần 2 · Tự điền Từ vựng lễ kỷ niệm",
+            prompt: "Điền danh từ (vị khách): Zur Geburtstagsfeier am Samstag kommen etwa dreißig ___. (Gäste / Geschenke)",
+            answers: ["Gäste"],
+            displayAnswer: "Gäste",
+            explanation: "'der Gast' -> số nhiều 'die Gäste' (các vị khách)."
+          }
+        ]
+      },
+      "5": {
+        mcq: [
+          {
+            id: "ch5-p2-m1",
+            type: "Phần 2 · Từ vựng Ngân hàng & Tiền bạc",
+            q: "Ich habe kein Bargeld mehr dabei. Ich muss schnell am Geldautomaten 50 Euro ___.",
+            options: ["abheben", "überweisen", "eröffnen", "ausfüllen"],
+            correct: 0,
+            explanation: "'Geld am Geldautomaten abheben' = rút tiền tại cây ATM.",
+            trap: "'überweisen' là chuyển khoản, 'eröffnen' là mở tài khoản."
+          },
+          {
+            id: "ch5-p2-m2",
+            type: "Phần 2 · Giao dịch tại Bưu điện",
+            q: "Entschuldigung, an welchem ___ kann ich dieses Paket abholen?",
+            options: ["Schalter", "Rathaus", "Stadtteil", "Lärm"],
+            correct: 0,
+            explanation: "'am Schalter' = tại quầy giao dịch (bưu điện, ngân hàng, nhà ga).",
+            trap: "Giới từ đi với 'Schalter' là 'an' (+ Dat -> am Schalter)."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch5-p2-e1",
+            type: "Phần 2 · Sửa lỗi Chia đuôi tính từ sau mạo từ xác định (Dativ)",
+            wrongSentence: "In der neue Bank haben mich die Mitarbeiter sehr freundlich beraten.",
+            faultyPart: "In der neue Bank",
+            options: [
+              "In der neuen Bank haben mich die Mitarbeiter sehr freundlich beraten.",
+              "In der neuer Bank haben mich die Mitarbeiter sehr freundlich beraten.",
+              "In die neue Bank haben mich die Mitarbeiter sehr freundlich beraten."
+            ],
+            correct: 0,
+            explanation: "Ở cách Dativ sau mạo từ xác định (der/dem/den), tính từ 100% nhận đuôi '-en' -> 'in der neuen Bank'.",
+            trap: "Cứ thấy Dativ có mạo từ xác định (dem/der/den) là tính từ LUÔN thêm '-en'!"
+          },
+          {
+            id: "ch5-p2-e2",
+            type: "Phần 2 · Sửa lỗi Đăng ký tạm trú",
+            wrongSentence: "Nach dem Umzug muss man sich bei dem Bürgeramt anmeldet.",
+            faultyPart: "anmeldet",
+            options: [
+              "Nach dem Umzug muss man sich beim Bürgeramt anmelden.",
+              "Nach dem Umzug muss man mich beim Bürgeramt anmelden.",
+              "Nach dem Umzug muss man sich beim Bürgeramt angemeldet."
+            ],
+            correct: 0,
+            explanation: "Sau Modalverb 'muss', động từ ở cuối câu phải là nguyên mẫu 'anmelden' (và 'bei dem' rút gọn thành 'beim').",
+            trap: "Đừng chia động từ cuối câu khi câu đã có 'muss / kann / möchte'!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch5-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng ngân hàng",
+            prompt: "Điền động từ (chuyển khoản): Ich ___ die Miete immer am ersten Tag des Monats. (überweise / hebe ab)",
+            answers: ["überweise"],
+            displayAnswer: "überweise",
+            explanation: "'Geld / die Miete überweisen' = chuyển khoản tiền nhà (tiền tố über- ở đây không tách)."
+          },
+          {
+            id: "ch5-p2-f2",
+            type: "Phần 2 · Tự điền Giới từ ohne (+ Akk)",
+            prompt: "Điền mạo từ sở hữu Akkusativ: Ohne ___ Reisepass (der) kann ich das Konto nicht eröffnen. (mein)",
+            answers: ["meinen"],
+            displayAnswer: "meinen",
+            explanation: "Giới từ 'ohne' luôn đi với Akkusativ; 'der Reisepass' (giống đực) -> 'meinen Reisepass'."
+          }
+        ]
+      },
+      "6": {
+        mcq: [
+          {
+            id: "ch6-p2-m1",
+            type: "Phần 2 · Từ vựng Công việc & Phỏng vấn",
+            q: "Nach meiner Bewerbung hat mich die Firma zu einem ___ eingeladen.",
+            options: ["Vorstellungsgespräch", "Terminkalender", "Homeoffice", "Gehalt"],
+            correct: 0,
+            explanation: "'zu einem Vorstellungsgespräch einladen' = mời tới buổi phỏng vấn xin việc.",
+            trap: "'die Bewerbung' là bộ hồ sơ, còn 'das Vorstellungsgespräch' là buổi phỏng vấn."
+          },
+          {
+            id: "ch6-p2-m2",
+            type: "Phần 2 · Gọi điện công sở",
+            q: "Herr Klein ist gerade in einer Besprechung. Er ___ Sie in einer Stunde ___.",
+            options: ["ruft ... zurück", "vereinbart ... zurück", "erreicht ... zurück", "funktioniert ... zurück"],
+            correct: 0,
+            explanation: "'zurückrufen' (động từ tách) = gọi điện lại -> 'Er ruft Sie ... zurück'.",
+            trap: "Động từ tách 'zurückrufen' tách 'zurück' xuống cuối câu."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch6-p2-e1",
+            type: "Phần 2 · Sửa lỗi Infinitiv + zu với Modalverb",
+            wrongSentence: "In der Teilzeit kann sie besser Familie und Beruf zu verbinden.",
+            faultyPart: "zu verbinden",
+            options: [
+              "In der Teilzeit kann sie besser Familie und Beruf verbinden.",
+              "In der Teilzeit kann sie besser Familie und Beruf verbund zu.",
+              "In der Teilzeit kann sie besser Familie und Beruf verbindet."
+            ],
+            correct: 0,
+            explanation: "Sau Modalverb ('kann') tuyệt đối KHÔNG dùng 'zu' trước động từ nguyên mẫu!",
+            trap: "Lỗi rất hay gặp sau khi mới học cấu trúc 'Infinitiv + zu'."
+          },
+          {
+            id: "ch6-p2-e2",
+            type: "Phần 2 · Sửa lỗi Tính từ không mạo từ (Nullartikel)",
+            wrongSentence: "Bei gute Wetter arbeite ich manchmal auf dem Balkon im Homeoffice.",
+            faultyPart: "Bei gute Wetter",
+            options: [
+              "Bei gutem Wetter arbeite ich manchmal auf dem Balkon im Homeoffice.",
+              "Bei gutes Wetter arbeite ich manchmal auf dem Balkon im Homeoffice.",
+              "Bei guten Wetter arbeite ich manchmal auf dem Balkon im Homeoffice."
+            ],
+            correct: 0,
+            explanation: "Giới từ 'bei' + Dativ; 'das Wetter' không có mạo từ nên tính từ tự mang đuôi Dativ trung '-em' -> 'bei gutem Wetter'.",
+            trap: "Nhớ cụm cố định ăn điểm A2: 'bei gutem / schönem / schlechtem Wetter'."
+          }
+        ],
+        fill: [
+          {
+            id: "ch6-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng lịch hẹn",
+            prompt: "Điền động từ (đặt/thỏa thuận lịch): Ich möchte gern einen Termin mit Frau Weber ___. (vereinbaren / kündigen)",
+            answers: ["vereinbaren"],
+            displayAnswer: "vereinbaren",
+            explanation: "'einen Termin vereinbaren' = đặt/thỏa thuận lịch hẹn."
+          },
+          {
+            id: "ch6-p2-f2",
+            type: "Phần 2 · Tự điền Từ vựng chế độ làm việc",
+            prompt: "Điền danh từ (bán thời gian): Sie arbeitet nur 20 Stunden pro Woche, also in ___. (Teilzeit / Vollzeit)",
+            answers: ["Teilzeit"],
+            displayAnswer: "Teilzeit",
+            explanation: "'in Teilzeit arbeiten' = làm bán thời gian; 'in Vollzeit' = toàn thời gian."
+          }
+        ]
+      },
+      "7": {
+        mcq: [
+          {
+            id: "ch7-p2-m1",
+            type: "Phần 2 · Từ vựng Chỉ đường & Giao thông",
+            q: "An der nächsten ___ müssen Sie bei Rot warten und dann rechts ___.",
+            options: ["Ampel ... abbiegen", "Brücke ... tanken", "Autobahn ... parken", "Haltestelle ... mieten"],
+            correct: 0,
+            explanation: "'an der Ampel warten' (chờ đèn giao thông) và 'rechts abbiegen' (rẽ phải).",
+            trap: "'tanken' là đổ xăng, 'mieten' là thuê xe."
+          },
+          {
+            id: "ch7-p2-m2",
+            type: "Phần 2 · Nghi vấn từ Was für ein-",
+            q: "___ Verkehrsmittel benutzt du meistens auf dem Weg zur Arbeit?",
+            options: ["Was für ein", "Was für einen", "Welcher", "Welchen"],
+            correct: 0,
+            explanation: "'das Verkehrsmittel' (giống trung) ở Akkusativ vẫn dùng 'ein' -> 'Was für ein Verkehrsmittel'.",
+            trap: "'Welcher/Welchen' dùng cho giống đực (der Bus), còn 'das Verkehrsmittel' là giống trung!"
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch7-p2-e1",
+            type: "Phần 2 · Sửa lỗi Động từ khởi hành / đến nơi",
+            wrongSentence: "Wann hat der Zug aus Berlin am Hauptbahnhof angekommen?",
+            faultyPart: "hat ... angekommen",
+            options: [
+              "Wann ist der Zug aus Berlin am Hauptbahnhof angekommen?",
+              "Wann ist der Zug aus Berlin am Hauptbahnhof ankommen?",
+              "Wann hat der Zug aus Berlin am Hauptbahnhof ankommt?"
+            ],
+            correct: 0,
+            explanation: "'ankommen' (đến nơi) và 'abfahren' (khởi hành) chỉ sự di chuyển nên luôn chia Perfekt với trợ động từ 'sein' -> 'ist angekommen'.",
+            trap: "Đừng dùng 'haben' cho ankommen, abfahren, einsteigen, aussteigen, umsteigen!"
+          },
+          {
+            id: "ch7-p2-e2",
+            type: "Phần 2 · Sửa lỗi Đối diện (+ Dativ)",
+            wrongSentence: "Das Hotel liegt direkt gegenüber den Bahnhof.",
+            faultyPart: "gegenüber den Bahnhof",
+            options: [
+              "Das Hotel liegt direkt gegenüber dem Bahnhof.",
+              "Das Hotel liegt direkt gegenüber der Bahnhof.",
+              "Das Hotel liegt direkt gegenüber das Bahnhof."
+            ],
+            correct: 0,
+            explanation: "Giới từ 'gegenüber' luôn đi với cách Dativ -> 'der Bahnhof' thành 'dem Bahnhof'.",
+            trap: "Nhớ cụm 'gegenüber dem Bahnhof' hoặc 'gegenüber vom Bahnhof' (luôn Dativ!)."
+          }
+        ],
+        fill: [
+          {
+            id: "ch7-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng du lịch/sân bay",
+            prompt: "Điền danh từ (hành lý): Bitte lassen Sie Ihr ___ am Bahnhof nicht unbeaufsichtigt! (Gepäck / Parkplatz)",
+            answers: ["Gepäck"],
+            displayAnswer: "Gepäck",
+            explanation: "'das Gepäck' = hành lý (danh từ không đếm được, hay xuất hiện trong thông báo loa Hören A2)."
+          },
+          {
+            id: "ch7-p2-f2",
+            type: "Phần 2 · Tự điền Chỉ đường",
+            prompt: "Điền trạng từ (đi thẳng): Gehen Sie immer ___ bis zur nächsten Kreuzung! (geradeaus / direkt)",
+            answers: ["geradeaus"],
+            displayAnswer: "geradeaus",
+            explanation: "'immer geradeaus gehen' = cứ đi thẳng."
+          }
+        ]
+      },
+      "8": {
+        mcq: [
+          {
+            id: "ch8-p2-m1",
+            type: "Phần 2 · Từ vựng Phương pháp học tập",
+            q: "Mein Kollege ___ mir am Wochenende ___, wie man gute Präsentationen macht.",
+            options: ["bringt ... bei", "bereitet ... vor", "schlägt ... nach", "wiederholt ... bei"],
+            correct: 0,
+            explanation: "'jemandem etwas beibringen' = dạy/chỉ cho ai một kỹ năng gì đó.",
+            trap: "'nachschlagen' là tra từ điển, 'vorbereiten' là chuẩn bị."
+          },
+          {
+            id: "ch8-p2-m2",
+            type: "Phần 2 · Mục tiêu & Chứng chỉ",
+            q: "Nach dem Intensivkurs möchten alle Teilnehmer das A2-___ bekommen.",
+            options: ["Zertifikat", "Gehirn", "Notizblock", "Vortrag"],
+            correct: 0,
+            explanation: "'das Zertifikat' = chứng chỉ (ví dụ: Goethe-Zertifikat A2).",
+            trap: "'der Vortrag' là bài thuyết trình."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch8-p2-e1",
+            type: "Phần 2 · Sửa lỗi Chuẩn bị cho kỳ thi",
+            wrongSentence: "Wir bereiten uns intensiv für die Deutschprüfung vor.",
+            faultyPart: "für die Deutschprüfung",
+            options: [
+              "Wir bereiten uns intensiv auf die Deutschprüfung vor.",
+              "Wir bereiten uns intensiv über die Deutschprüfung vor.",
+              "Wir bereiten wir intensiv auf die Deutschprüfung vor."
+            ],
+            correct: 0,
+            explanation: "Cụm động từ cố định chuẩn A2: 'sich vorbereiten auf + Akkusativ' (chuẩn bị cho điều gì).",
+            trap: "Đừng dịch chữ 'cho' thành 'für' — 'vorbereiten' luôn đi với 'auf + Akk'!"
+          },
+          {
+            id: "ch8-p2-e2",
+            type: "Phần 2 · Sửa lỗi Danh từ hóa động từ",
+            wrongSentence: "Regelmäßiges wiederholen ist sehr wichtig beim deutschlernen.",
+            faultyPart: "wiederholen / deutschlernen",
+            options: [
+              "Regelmäßiges Wiederholen ist sehr wichtig beim Deutschlernen.",
+              "Regelmäßige Wiederholen ist sehr wichtig beim Deutschlernen.",
+              "Regelmäßiges Wiederholen ist sehr wichtig bei Deutschlernen."
+            ],
+            correct: 0,
+            explanation: "Động từ danh từ hóa luôn VIẾT HOA chữ cái đầu và mang giống trung 'das' ('Regelmäßiges Wiederholen', 'beim Deutschlernen').",
+            trap: "Luôn viết hoa sau tính từ hoặc sau 'beim / zum'!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch8-p2-f1",
+            type: "Phần 2 · Tự điền Từ vựng học ngoại ngữ",
+            prompt: "Điền tính từ/trạng từ (trôi chảy): Nach zwei Jahren in Berlin spricht er schon ___ Deutsch. (fließend / geduldig)",
+            answers: ["fließend"],
+            displayAnswer: "fließend",
+            explanation: "'fließend Deutsch sprechen' = nói tiếng Đức trôi chảy/lưu loát."
+          },
+          {
+            id: "ch8-p2-f2",
+            type: "Phần 2 · Tự điền Động từ sửa lỗi",
+            prompt: "Điền động từ (sửa bài): Die Lehrerin ___ jeden Freitag unsere Hausaufgaben. (korrigiert / vergisst)",
+            answers: ["korrigiert"],
+            displayAnswer: "korrigiert",
+            explanation: "'korrigieren' = sửa lỗi/chấm sửa bài."
+          }
+        ]
+      },
+      "9": {
+        mcq: [
+          {
+            id: "ch9-p2-m1",
+            type: "Phần 2 · Từ vựng Sức khỏe & Dinh dưỡng",
+            q: "Wegen einer ___ am Knie kann der Spieler heute leider nicht am Spiel teilnehmen.",
+            options: ["Verletzung", "Ernährung", "Ausrüstung", "Regel"],
+            correct: 0,
+            explanation: "'die Verletzung' = chấn thương (ở đầu gối: am Knie).",
+            trap: "'die Ernährung' là chế độ dinh dưỡng, 'die Ausrüstung' là trang bị thể thao."
+          },
+          {
+            id: "ch9-p2-m2",
+            type: "Phần 2 · Động từ đi với giới từ (träumen von)",
+            q: "Viele junge Sportler träumen ___ einer Teilnahme an den Olympischen Spielen.",
+            options: ["von", "über", "auf", "für"],
+            correct: 0,
+            explanation: "Cụm cố định: 'träumen von + Dativ' (mơ về điều gì).",
+            trap: "Đừng dịch 'mơ về' thành 'über' — tiếng Đức dùng 'träumen von + Dativ'!"
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch9-p2-e1",
+            type: "Phần 2 · Sửa lỗi Thư giãn (phản thân)",
+            wrongSentence: "Nach der anstrengenden Bergtour möchte ich im Hotel gut entspannen.",
+            faultyPart: "ich ... entspannen",
+            options: [
+              "Nach der anstrengenden Bergtour möchte ich mich im Hotel gut entspannen.",
+              "Nach der anstrengenden Bergtour möchte ich mir im Hotel gut entspannen.",
+              "Nach der anstrengenden Bergtour möchte ich sich im Hotel gut entspannen."
+            ],
+            correct: 0,
+            explanation: "'sich entspannen' là động từ phản thân (Akkusativ) -> ngôi 'ich' cần 'mich'.",
+            trap: "Nhiều người hay quên đại từ phản thân 'mich/dich/sich' với 'sich entspannen' và 'sich verletzen'."
+          },
+          {
+            id: "ch9-p2-e2",
+            type: "Phần 2 · Sửa lỗi Chờ đợi ai/cái gì",
+            wrongSentence: "Wir warten schon seit zwanzig Minuten für den Beginn des Wettbewerbs.",
+            faultyPart: "warten ... für",
+            options: [
+              "Wir warten schon seit zwanzig Minuten auf den Beginn des Wettbewerbs.",
+              "Wir warten schon seit zwanzig Minuten an den Beginn des Wettbewerbs.",
+              "Wir warten schon seit zwanzig Minuten über den Beginn des Wettbewerbs."
+            ],
+            correct: 0,
+            explanation: "Cụm động từ bắt buộc thuộc: 'warten auf + Akkusativ' (chờ đợi ai/cái gì).",
+            trap: "Không dịch 'wait for' từ tiếng Anh sang 'warten für' — phải là 'warten auf'!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch9-p2-f1",
+            type: "Phần 2 · Tự điền Tính từ thể thao",
+            prompt: "Điền tính từ (mệt nhọc/tốn sức): Die Wanderung in den Bergen war schön, aber ziemlich ___. (anstrengend / gemeinsam)",
+            answers: ["anstrengend"],
+            displayAnswer: "anstrengend",
+            explanation: "'anstrengend' = mệt nhọc, tốn sức."
+          },
+          {
+            id: "ch9-p2-f2",
+            type: "Phần 2 · Tự điền Từ vựng du lịch thiên nhiên",
+            prompt: "Điền danh từ (ba lô): Für den Ausflug packe ich Wasser und Äpfel in meinen ___. (Rucksack / Wettbewerb)",
+            answers: ["Rucksack"],
+            displayAnswer: "Rucksack",
+            explanation: "'der Rucksack' (Pl. die Rucksäcke) = chiếc ba lô."
+          }
+        ]
+      },
+      "10": {
+        mcq: [
+          {
+            id: "ch10-p2-m1",
+            type: "Phần 2 · Từ vựng Đồ đạc & Nhà ở",
+            q: "Im Winter ist es draußen sehr kalt, deshalb drehen wir die ___ höher.",
+            options: ["Heizung", "Lampe", "Pflanze", "Wand"],
+            correct: 0,
+            explanation: "'die Heizung höher drehen' = vặn lò sưởi/máy sưởi ấm lên.",
+            trap: "'die Lampe' là đèn, 'die Wand' là bức tường."
+          },
+          {
+            id: "ch10-p2-m2",
+            type: "Phần 2 · Từ vựng Sống chung (WG)",
+            q: "Vor dem Einzug müssen wir die Wände streichen und das alte Zimmer ___.",
+            options: ["renovieren", "streiten", "stören", "kündigen"],
+            correct: 0,
+            explanation: "'eine Wohnung / ein Zimmer renovieren' = sơn sửa, cải tạo lại phòng/nhà.",
+            trap: "'streiten' là cãi nhau."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch10-p2-e1",
+            type: "Phần 2 · Sửa lỗi Phản thân với Dativ",
+            wrongSentence: "In der neuen WG teile ich mich die Nebenkosten mit zwei Mitbewohnern.",
+            faultyPart: "teile ich mich",
+            options: [
+              "In der neuen WG teile ich mir die Nebenkosten mit zwei Mitbewohnern.",
+              "In der neuen WG teile ich mich die Nebenkosten mit zwei Mitbewohner.",
+              "In der neuen WG teile ich sich die Nebenkosten mit zwei Mitbewohnern."
+            ],
+            correct: 0,
+            explanation: "Vì câu đã có tân ngữ Akkusativ là 'die Nebenkosten', đại từ phản thân của 'ich' phải đổi sang Dativ -> 'mir'.",
+            trap: "Nhớ quy tắc: có thêm tân ngữ Akkusativ khác -> mich đổi thành mir, dich đổi thành dir!"
+          },
+          {
+            id: "ch10-p2-e2",
+            type: "Phần 2 · Sửa lỗi Vị trí đồ vật trong phòng",
+            wrongSentence: "Die grünen Pflanzen stehen im Sommer auf den sonnigen Balkon.",
+            faultyPart: "auf den sonnigen Balkon",
+            options: [
+              "Die grünen Pflanzen stehen im Sommer auf dem sonnigen Balkon.",
+              "Die grünen Pflanzen stellen im Sommer auf dem sonnigen Balkon.",
+              "Die grünen Pflanzen stehen im Sommer auf der sonnigen Balkon."
+            ],
+            correct: 0,
+            explanation: "'stehen' chỉ trạng thái tĩnh (Wo?) nên 'auf' đi với Dativ -> 'der Balkon' thành 'auf dem sonnigen Balkon'.",
+            trap: "Hễ thấy 'stehen / liegen / sitzen' -> 100% chia Dativ!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch10-p2-f1",
+            type: "Phần 2 · Tự điền Tính từ mô tả căn hộ",
+            prompt: "Điền tính từ trái nghĩa với 'dunkel' (tối): Die Wohnung hat große Fenster, deshalb ist sie sehr ___. (hell / ordentlich)",
+            answers: ["hell"],
+            displayAnswer: "hell",
+            explanation: "'hell' (sáng sủa) trái nghĩa với 'dunkel' (tối tăm)."
+          },
+          {
+            id: "ch10-p2-f2",
+            type: "Phần 2 · Tự điền Đồ đạc trong phòng",
+            prompt: "Điền danh từ (tấm thảm): Unter dem Wohnzimmertisch liegt ein weicher ___. (Teppich / Keller)",
+            answers: ["Teppich"],
+            displayAnswer: "Teppich",
+            explanation: "'der Teppich' (Pl. die Teppiche) = tấm thảm."
+          }
+        ]
+      },
+      "11": {
+        mcq: [
+          {
+            id: "ch11-p2-m1",
+            type: "Phần 2 · Từ vựng Thời gian & Cuộc sống",
+            q: "Nächstes Jahr wird mein Vater 67 Jahre alt und geht endlich in ___.",
+            options: ["Rente", "Gewohnheit", "Alltag", "Uhrzeit"],
+            correct: 0,
+            explanation: "'in Rente gehen' = nghỉ hưu (cụm từ cố định rất hay gặp ở A2).",
+            trap: "'der Alltag' là cuộc sống hằng ngày."
+          },
+          {
+            id: "ch11-p2-m2",
+            type: "Phần 2 · Động từ tiết kiệm & tận hưởng",
+            q: "Mit dem Direktzug ___ man auf dieser Strecke fast eine ganze Stunde Zeit.",
+            options: ["spart", "fehlt", "verändert", "wandert"],
+            correct: 0,
+            explanation: "'Zeit sparen' = tiết kiệm thời gian; 'Geld sparen' = tiết kiệm tiền.",
+            trap: "'fehlen' là thiếu hụt, không phải tiết kiệm."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch11-p2-e1",
+            type: "Phần 2 · Sửa lỗi Phân biệt als và wenn",
+            wrongSentence: "Wenn mein Onkel 25 Jahre alt war, ist er nach Kanada ausgewandert.",
+            faultyPart: "Wenn mein Onkel 25 Jahre alt war",
+            options: [
+              "Als mein Onkel 25 Jahre alt war, ist er nach Kanada ausgewandert.",
+              "Als mein Onkel 25 Jahre alt war, er ist nach Kanada ausgewandert.",
+              "Wenn mein Onkel 25 Jahre alt ist, ist er nach Kanada ausgewandert."
+            ],
+            correct: 0,
+            explanation: "Mốc tuổi 25 chỉ xảy ra MỘT LẦN duy nhất trong quá khứ -> bắt buộc dùng 'Als', không dùng 'Wenn'!",
+            trap: "Nhớ bẫy kinh điển A2: 1 lần trong quá khứ = 'als'; lặp lại / hiện tại / tương lai = 'wenn'."
+          },
+          {
+            id: "ch11-p2-e2",
+            type: "Phần 2 · Sửa lỗi Konjunktiv II ước muốn",
+            wrongSentence: "Wenn ich im Alltag mehr Freizeit hätte, würde ich mehr Bücher lese.",
+            faultyPart: "lese",
+            options: [
+              "Wenn ich im Alltag mehr Freizeit hätte, würde ich mehr Bücher lesen.",
+              "Wenn ich im Alltag mehr Freizeit habe, würde ich mehr Bücher lesen.",
+              "Wenn ich im Alltag mehr Freizeit hätte, ich würde mehr Bücher lesen."
+            ],
+            correct: 0,
+            explanation: "Cấu trúc 'würde + Infinitiv' luôn để động từ chính ở dạng nguyên mẫu 'lesen' ở cuối câu.",
+            trap: "Đã chia 'würde' ở vị trí 2 thì động từ cuối câu bắt buộc là Infinitiv!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch11-p2-f1",
+            type: "Phần 2 · Tự điền Trạng từ thời gian",
+            prompt: "Điền trạng từ (ngày nay): ___ arbeiten viel mehr Menschen am Computer als früher. (Heutzutage / Damals)",
+            answers: ["Heutzutage"],
+            displayAnswer: "Heutzutage",
+            explanation: "'Heutzutage' = ngày nay; trái nghĩa với 'Damals' (hồi đó/ngày xưa)."
+          },
+          {
+            id: "ch11-p2-f2",
+            type: "Phần 2 · Tự điền Động từ tận hưởng",
+            prompt: "Điền động từ (tận hưởng): Im Urlaub möchte ich einfach die Ruhe am Meer ___. (genießen / sparen)",
+            answers: ["genießen"],
+            displayAnswer: "genießen",
+            explanation: "'die Ruhe genießen' = tận hưởng sự yên bình."
+          }
+        ]
+      },
+      "12": {
+        mcq: [
+          {
+            id: "ch12-p2-m1",
+            type: "Phần 2 · Từ vựng Vé & Bảo tàng",
+            q: "Gibt es für Schüler und Studierende eine ___ beim Eintritt ins Museum?",
+            options: ["Ermäßigung", "Bühne", "Führung", "Kultur"],
+            correct: 0,
+            explanation: "'eine Ermäßigung' = sự giảm giá vé (dành cho học sinh, sinh viên, người già).",
+            trap: "'die Führung' là tour tham quan có hướng dẫn viên."
+          },
+          {
+            id: "ch12-p2-m2",
+            type: "Phần 2 · Từ vựng Sự kiện & Hòa nhạc",
+            q: "Wir wollten Karten für das Rockkonzert kaufen, aber es war leider schon ___.",
+            options: ["ausverkauft", "beeindruckend", "berühmt", "kreativ"],
+            correct: 0,
+            explanation: "'ausverkauft sein' = đã bán hết vé (từ cực hay gặp trong đề Lesen/Hören A2).",
+            trap: "'berühmt' là nổi tiếng, không phải hết vé."
+          }
+        ],
+        errorFix: [
+          {
+            id: "ch12-p2-e1",
+            type: "Phần 2 · Sửa lỗi Mệnh đề quan hệ Akkusativ",
+            wrongSentence: "Das ist das berühmte Lied, den das Publikum am Ende laut mitgesungen hat.",
+            faultyPart: "den",
+            options: [
+              "Das ist das berühmte Lied, das das Publikum am Ende laut mitgesungen hat.",
+              "Das ist das berühmte Lied, der das Publikum am Ende laut mitgesungen hat.",
+              "Das ist das berühmte Lied, die das Publikum am Ende laut mitgesungen hat."
+            ],
+            correct: 0,
+            explanation: "'das Lied' là giống trung -> đại từ quan hệ ở cả Nominativ và Akkusativ đều là 'das'.",
+            trap: "Chỉ có danh từ giống đực (der) làm tân ngữ Akkusativ mới đổi thành 'den'!"
+          },
+          {
+            id: "ch12-p2-e2",
+            type: "Phần 2 · Sửa lỗi Đại từ bất định",
+            wrongSentence: "Nach dem Konzert haben niemand sofort den Saal verlassen, weil alle geklatscht hat.",
+            faultyPart: "haben niemand / alle geklatscht hat",
+            options: [
+              "Nach dem Konzert hat niemand sofort den Saal verlassen, weil alle geklatscht haben.",
+              "Nach dem Konzert haben niemand sofort den Saal verlassen, weil alle geklatscht haben.",
+              "Nach dem Konzert hat niemand sofort den Saal verlassen, weil alle geklatscht hat."
+            ],
+            correct: 0,
+            explanation: "'niemand' LUÔN chia số ít ('hat'), còn 'alle' LUÔN chia số nhiều ('haben').",
+            trap: "Cặp bẫy kinh điển: niemand/jemand/man/alles = số ít; alle/viele = số nhiều!"
+          }
+        ],
+        fill: [
+          {
+            id: "ch12-p2-f1",
+            type: "Phần 2 · Tự điền Động từ diễn ra",
+            prompt: "Điền động từ tách (diễn ra): Das große Musikfestival ___ dieses Jahr im Juli ___. (findet ... statt -> điền 'findet')",
+            answers: ["findet"],
+            displayAnswer: "findet",
+            explanation: "'stattfinden' là động từ tách -> 'Das Musikfestival findet ... statt'."
+          },
+          {
+            id: "ch12-p2-f2",
+            type: "Phần 2 · Tự điền Từ vựng sân khấu",
+            prompt: "Điền danh từ (khán giả): Am Ende des Konzerts klatschte das ganze ___ begeistert. (Publikum / Instrument)",
+            answers: ["Publikum"],
+            displayAnswer: "Publikum",
+            explanation: "'das Publikum' = khán giả (luôn chia động từ ở số ít: klatschte)."
+          }
+        ]
+      }
+    };
+
+    function getChapterExercisePack(chId, partMode = "all") {
+      const p1 = CHAPTER_EXERCISES[chId] || null;
+      const p2 = CHAPTER_EXERCISES_PART2[chId] || null;
+      if (partMode === "part1") return p1;
+      if (partMode === "part2") return p2 || p1;
+      if (!p1 && !p2) return null;
+      return {
+        mcq: [...(p1 ? p1.mcq : []), ...(p2 ? p2.mcq : [])],
+        errorFix: [...(p1 ? p1.errorFix : []), ...(p2 ? p2.errorFix : [])],
+        fill: [...(p1 ? p1.fill : []), ...(p2 ? p2.fill : [])]
+      };
     }
 
     const WEEKS = [
@@ -4696,6 +5548,7 @@
         flashcardIndex: 0,
         flashcardFlipped: false,
         flashcardFilter: "day", // day | part1 | part2 | all | unknown
+        exerciseFilter: "day", // day | part1 | part2 | all
         showGenderGuide: false,
         collapsedGrammar: {},
         skillSubTab: "hoeren", // hoeren | lesen
@@ -6420,8 +7273,49 @@
     }
 
     function renderChapterExercises(ch) {
-      const pack = getChapterExercisePack(ch.id);
-      if (!pack) return `<div class="pt-5 text-sm text-slate-500">Chưa có bài tập cho chương này.</div>`;
+      const p1 = getChapterExercisePack(ch.id, "part1");
+      const p2 = getChapterExercisePack(ch.id, "part2");
+      const pAll = getChapterExercisePack(ch.id, "all");
+      if (!pAll) return `<div class="pt-5 text-sm text-slate-500">Chưa có bài tập cho chương này.</div>`;
+
+      const curDayMeta = getDayMeta(getActiveDayId());
+      const isDayMatched = curDayMeta && curDayMeta.chapterId === ch.id && (curDayMeta.vocabPart === 1 || curDayMeta.vocabPart === 2);
+      const rawFilter = state.exerciseFilter || "day";
+      const resolvedMode = rawFilter === "part1"
+        ? "part1"
+        : rawFilter === "part2"
+          ? "part2"
+          : (rawFilter === "day" && isDayMatched)
+            ? (curDayMeta.vocabPart === 2 ? "part2" : "part1")
+            : "all";
+
+      const pack = getChapterExercisePack(ch.id, resolvedMode) || pAll;
+      const p1Total = p1 ? (p1.mcq.length + p1.errorFix.length + p1.fill.length) : 0;
+      const p2Total = p2 ? (p2.mcq.length + p2.errorFix.length + p2.fill.length) : 0;
+      const allTotal = pAll.mcq.length + pAll.errorFix.length + pAll.fill.length;
+
+      const exFilterBarHtml = `
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+          ${isDayMatched ? `
+            <button type="button" onclick="setExerciseFilter('day')"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${rawFilter === 'day' ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+              Hôm nay (${curDayMeta.dayObj.day} · Phần ${curDayMeta.vocabPart}: ${curDayMeta.vocabPart === 2 ? p2Total : p1Total} câu)
+            </button>
+          ` : ''}
+          <button type="button" onclick="setExerciseFilter('part1')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${rawFilter === 'part1' ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+            Phần 1 (${p1Total} câu)
+          </button>
+          <button type="button" onclick="setExerciseFilter('part2')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${rawFilter === 'part2' ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+            Phần 2 (${p2Total} câu)
+          </button>
+          <button type="button" onclick="setExerciseFilter('all')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${rawFilter === 'all' || (!isDayMatched && rawFilter === 'day') ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+            Cả chương (${allTotal} câu)
+          </button>
+        </div>
+      `;
 
       const allMcq = [...pack.mcq, ...pack.errorFix];
       let doneCount = 0, correctCount = 0;
@@ -6531,7 +7425,7 @@
         <div class="pt-5 space-y-6">
           <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-900 to-blue-900 text-white flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-bold text-amber-300">BÀI TẬP CHUYÊN SÂU · KAPITEL ${ch.id}</div>
+              <div class="text-xs font-bold text-amber-300">BÀI TẬP CHUYÊN SÂU · KAPITEL ${ch.id} · ${resolvedMode === 'part2' ? 'PHẦN 2 (NGÀY 2)' : resolvedMode === 'part1' ? 'PHẦN 1 (NGÀY 1)' : 'CẢ CHƯƠNG (P1 + P2)'}</div>
               <div class="text-base font-extrabold mt-0.5">Trắc nghiệm Ngữ pháp/Từ vựng · Sửa lỗi sai · Tự điền</div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -6539,6 +7433,7 @@
               <button type="button" onclick="resetChapterExercises(${ch.id})" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Làm lại</button>
             </div>
           </div>
+          ${exFilterBarHtml}
 
           <div class="space-y-3">
             <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -7055,7 +7950,7 @@
                     ${prevChapterOptions.map(n => `<option value="ch-${n}" ${effectiveScope === 'ch-' + n ? 'selected' : ''} class="text-slate-900">Chỉ ôn Kap. ${n}</option>`).join("")}
                   </select>
                 ` : `
-                  <span class="px-2.5 py-1 rounded-lg bg-white text-amber-900 font-bold">Ôn tập Kap. 1 (Chuyển sang Kap. 2+ để trộn nhiều chương)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-amber-900 font-bold">Ôn tập Kap. 1 (40 từ &amp; 16 bài tập P1+P2 · Sang Ngày 3 sẽ trộn Kap. 1 + Kap. 2)</span>
                 `}
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -9784,6 +10679,7 @@
       state.selectedWeek = meta.weekObj.week;
       state.selectedChapter = meta.chapterId;
       state.flashcardFilter = "day";
+      state.exerciseFilter = "day";
       state.flashcardIndex = 0;
       state.flashcardFlipped = false;
       state.scheduleMode = "weekday";
@@ -9827,6 +10723,7 @@
       const activeMeta = getDayMeta(getActiveDayId());
       state.selectedChapter = id;
       state.flashcardFilter = (activeMeta && activeMeta.chapterId === id) ? "day" : "all";
+      state.exerciseFilter = (activeMeta && activeMeta.chapterId === id) ? "day" : "all";
       state.flashcardIndex = 0;
       state.flashcardFlipped = false;
       saveState();
@@ -9837,6 +10734,12 @@
       state.flashcardFilter = mode;
       state.flashcardIndex = 0;
       state.flashcardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    function setExerciseFilter(mode) {
+      state.exerciseFilter = mode;
       saveState();
       renderApp();
     }
