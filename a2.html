@@ -4810,8 +4810,10 @@
     const HOEREN_TASKS = [
       {
         id: "h1",
+        chapterId: 1,
+        part: 1,
         teil: "Hören Teil 1 – Tin nhắn thoại (Mailbox)",
-        chapterRef: "Kapitel 1 & 7",
+        chapterRef: "Kapitel 1 (Phần 1)",
         title: "Tin nhắn của Lukas về cuộc hẹn tối nay",
         audioText: "Hallo Minh, hier ist Lukas. Es tut mir total leid, aber ich schaffe es heute um 18 Uhr nicht. Mein Zug aus München hat leider 40 Minuten Verspätung, weil es ein Problem auf der Strecke gibt. Können wir uns stattdessen um 19 Uhr direkt vor dem italienischen Restaurant treffen? Ruf mich bitte kurz zurück, wenn du diese Nachricht hörst. Bis später!",
         transcriptVi: "Chào Minh, mình là Lukas đây. Mình rất xin lỗi nhưng hôm nay lúc 18 giờ mình không kịp mất rồi. Chuyến tàu của mình từ München bị trễ 40 phút vì có sự cố trên đường ray. Thay vào đó chúng ta gặp nhau lúc 19 giờ ngay trước nhà hàng Ý được không? Hãy gọi lại cho mình một chút khi cậu nghe được tin nhắn này nhé. Hẹn gặp lại sau!",
@@ -4837,9 +4839,214 @@
         ]
       },
       {
+        id: "h1b",
+        chapterId: 1,
+        part: 2,
+        teil: "Hören Teil 3 – Hội thoại đặt bàn & gọi món nhà hàng",
+        chapterRef: "Kapitel 1 (Phần 2)",
+        title: "Đặt bàn nhà hàng và thanh toán cùng bạn bè",
+        audioText: "Guten Abend! Haben Sie noch einen Tisch für vier Personen frei? – Guten Abend! Im Moment ist drinnen leider alles voll, aber auf der Terrasse haben wir noch einen schönen Tisch. Ist das in Ordnung? – Ja, super, weil es heute Abend noch sehr warm ist. Könnten Sie uns bitte gleich die Speisekarte bringen? – Sehr gern! Und möchten Sie schon etwas trinken? – Ja, zweimal Apfelschorle und zweimal Mineralwasser, bitte. Später möchten wir dann getrennt bezahlen.",
+        transcriptVi: "Chào buổi tối! Nhà hàng còn bàn trống cho bốn người không ạ? – Chào buổi tối! Hiện tại bên trong tiếc là đã kín chỗ, nhưng ngoài sân hiên chúng tôi vẫn còn một bàn rất đẹp. Như vậy có ổn không ạ? – Dạ tuyệt quá, vì tối nay trời vẫn còn rất ấm. Anh có thể mang ngay thực đơn cho chúng tôi được không? – Rất sẵn lòng! Quý khách có muốn gọi đồ uống trước không ạ? – Có, cho hai nước táo có ga và hai nước khoáng nhé. Lát nữa chúng tôi muốn thanh toán riêng ạ.",
+        questions: [
+          {
+            id: "h1b-q1",
+            q: "Wo bekommen die Gäste einen Tisch?",
+            options: ["Drinnen am Fenster.", "Auf der Terrasse.", "Es gibt keinen freien Tisch."],
+            correct: 1,
+            explanation: "Nhân viên nói: 'Im Moment ist drinnen leider alles voll, aber auf der Terrasse haben wir noch einen schönen Tisch.'",
+            trap: "Bẫy phủ định: 'drinnen' đã kín chỗ ('alles voll'), chỗ còn trống là 'auf der Terrasse'.",
+            vocab: "die Terrasse (sân hiên), die Speisekarte (thực đơn), getrennt bezahlen (thanh toán riêng)"
+          },
+          {
+            id: "h1b-q2",
+            q: "Wie möchten die Gäste später bezahlen?",
+            options: ["Zusammen mit Karte.", "Getrennt.", "Nur mit Bargeld."],
+            correct: 1,
+            explanation: "Câu cuối cùng nói rõ: 'Später möchten wir dann getrennt bezahlen.' (thanh toán riêng).",
+            trap: "Nghe kỹ cặp từ 'zusammen' (chung) vs. 'getrennt' (riêng).",
+            vocab: "getrennt (riêng rẽ), bestellen (gọi món), die Apfelschorle (nước táo pha ga)"
+          }
+        ]
+      },
+      {
+        id: "h4",
+        chapterId: 2,
+        teil: "Hören Teil 3 – Hội thoại về thời đi học & học nghề",
+        chapterRef: "Kapitel 2 (Nach der Schulzeit)",
+        title: "Sarah kể về kỳ thực tập và chương trình Ausbildung",
+        audioText: "Hallo Sarah, wie läuft eigentlich deine Ausbildung als Mechatronikerin? – Hallo Felix! Es macht mir riesigen Spaß, obwohl ich morgens sehr früh aufstehen muss. Früher in der Schule war mein Lieblingsfach Physik, deshalb wollte ich nach dem Abitur erst studieren. Aber nach einem dreiwöchigen Praktikum in einer Werkstatt habe ich mich für die Ausbildung entschieden. Zweimal pro Woche gehe ich in die Berufsschule und drei Tage arbeite ich im Betrieb.",
+        transcriptVi: "Chào Sarah, khóa học nghề kỹ thuật viên cơ điện tử của cậu thế nào rồi? – Chào Felix! Mình thấy cực kỳ thích mặc dù buổi sáng phải dậy rất sớm. Trước đây ở trường môn yêu thích của mình là Vật lý, vì vậy sau khi tốt nghiệp THPT ban đầu mình định học đại học. Nhưng sau kỳ thực tập 3 tuần ở một xưởng cơ khí, mình đã quyết định chọn học nghề. Hai lần một tuần mình đi học ở trường nghề và ba ngày làm việc tại doanh nghiệp.",
+        questions: [
+          {
+            id: "h4-q1",
+            q: "Was wollte Sarah direkt nach dem Abitur ursprünglich machen?",
+            options: ["Sofort eine Ausbildung beginnen.", "Studieren.", "Ein Jahr im Ausland arbeiten."],
+            correct: 1,
+            explanation: "Sarah nói: 'deshalb wollte ich nach dem Abitur erst studieren' (ban đầu định học đại học, sau kỳ thực tập mới đổi sang học nghề).",
+            trap: "Bẫy quá khứ vs. hiện tại: Hiện tại Sarah đang làm Ausbildung, nhưng dự định ban đầu ('erst') là 'studieren'.",
+            vocab: "das Praktikum (kỳ thực tập), sich entscheiden (quyết định), die Berufsschule (trường dạy nghề)"
+          },
+          {
+            id: "h4-q2",
+            q: "Wie oft geht Sarah in die Berufsschule?",
+            options: ["Dreimal pro Woche.", "Zweimal pro Woche.", "Jeden Tag."],
+            correct: 1,
+            explanation: "Sarah nêu rõ: 'Zweimal pro Woche gehe ich in die Berufsschule und drei Tage arbeite ich im Betrieb.'",
+            trap: "Bẫy đổi số liệu: 3 ngày là thời gian làm ở doanh nghiệp ('im Betrieb'), còn 2 lần/tuần mới là đi trường nghề.",
+            vocab: "der Betrieb (doanh nghiệp), das Lieblingsfach (môn yêu thích)"
+          }
+        ]
+      },
+      {
+        id: "h5",
+        chapterId: 3,
+        teil: "Hören Teil 4 – Phỏng vấn Radio (Medien & Internet)",
+        chapterRef: "Kapitel 3 (Immer online?)",
+        title: "Phỏng vấn về thói quen sử dụng điện thoại và Internet",
+        audioText: "In unserer Radiosendung sprechen wir heute mit Herrn Weber über das Thema Smartphone. Herr Weber, wie viele Stunden pro Tag sind Sie online? – Beruflich sitze ich acht Stunden am Bildschirm, aber mein privates Handy nutze ich bewusst nur noch eine Stunde abends. Früher habe ich ständig Nachrichten gecheckt und schlecht geschlafen. Seit einem Monat lege ich das Smartphone um 21 Uhr ins Wohnzimmer und lese im Bett lieber eine richtige Zeitung oder ein Buch.",
+        transcriptVi: "Trong chương trình phát thanh hôm nay chúng tôi trò chuyện với ông Weber về chủ đề điện thoại thông minh. Thưa ông Weber, mỗi ngày ông trực tuyến bao nhiêu tiếng? – Vì công việc tôi ngồi trước màn hình 8 tiếng, nhưng điện thoại cá nhân tôi chủ động chỉ dùng đúng 1 tiếng vào buổi tối. Trước đây tôi suốt ngày kiểm tra tin nhắn nên ngủ không ngon. Một tháng nay cứ 21 giờ tôi đặt điện thoại ở phòng khách và nằm trên giường đọc báo giấy hoặc sách.",
+        questions: [
+          {
+            id: "h5-q1",
+            q: "Wie lange nutzt Herr Weber sein privates Smartphone am Abend?",
+            options: ["Acht Stunden.", "Eine Stunde.", "Gar nicht mehr."],
+            correct: 1,
+            explanation: "Ông Weber nói: 'mein privates Handy nutze ich bewusst nur noch eine Stunde abends'.",
+            trap: "Bẫy số giờ: 'acht Stunden' là thời gian làm việc trên máy tính ở công ty, không phải điện thoại cá nhân.",
+            vocab: "der Bildschirm (màn hình), ständig (liên tục), nutzen (sử dụng)"
+          },
+          {
+            id: "h5-q2",
+            q: "Was macht Herr Weber seit einem Monat um 21 Uhr?",
+            options: ["Er chattet mit Freunden.", "Er legt das Handy ins Wohnzimmer.", "Er arbeitet noch am Laptop."],
+            correct: 1,
+            explanation: "Ông nói: 'Seit einem Monat lege ich das Smartphone um 21 Uhr ins Wohnzimmer und lese im Bett lieber...'",
+            trap: "Chú ý từ 'früher' (trước đây mới hay check tin nhắn) vs. 'seit einem Monat' (hiện tại).",
+            vocab: "die Nachricht (tin nhắn), bewusst (có ý thức/chủ động)"
+          }
+        ]
+      },
+      {
+        id: "h6",
+        chapterId: 4,
+        teil: "Hören Teil 1 – Tin nhắn thoại (Einladung & Gefühle)",
+        chapterRef: "Kapitel 4 (Große und kleine Gefühle)",
+        title: "Tin nhắn mời dự tiệc ăn mừng thi đậu & dặn dò quà",
+        audioText: "Hallo Julia, hier spricht Nina! Stell dir vor, ich habe heute Morgen mein Ergebnis bekommen: Ich habe die A2-Prüfung mit 92 Punkten bestanden! Ich bin so glücklich und erleichtert! Deshalb möchte ich am Samstagabend ab 19 Uhr bei mir im Garten feiern. Komm bitte unbedingt vorbei! Du brauchst kein Geschenk mitzubringen, aber ein selbstgemachter Salat wäre toll. Sag mir bitte bis Donnerstag Bescheid, ob du Zeit hast!",
+        transcriptVi: "Chào Julia, Nina đây! Cậu tưởng tượng xem, sáng nay mình đã nhận được kết quả: Mình đã thi đỗ kỳ thi A2 với 92 điểm! Mình hạnh phúc và nhẹ nhõm quá! Vì vậy tối thứ Bảy từ 19 giờ mình muốn tổ chức tiệc ngoài vườn nhà mình. Cậu nhất định phải ghé qua nhé! Cậu không cần mang quà đâu, nhưng nếu mang một đĩa salad tự làm thì tuyệt vời. Báo cho mình trước thứ Năm xem cậu có rảnh không nhé!",
+        questions: [
+          {
+            id: "h6-q1",
+            q: "Warum organisiert Nina am Samstag eine Feier?",
+            options: ["Sie hat Geburtstag.", "Sie hat die A2-Prüfung bestanden.", "Sie hat eine neue Wohnung gefunden."],
+            correct: 1,
+            explanation: "Nina vui mừng báo: 'Ich habe die A2-Prüfung mit 92 Punkten bestanden! Deshalb möchte ich am Samstagabend... feiern.'",
+            trap: "Đừng đoán mò theo phản xạ 'Feier = Geburtstag' mà hãy nghe đúng lý do 'Prüfung bestanden'.",
+            vocab: "bestehen (thi đỗ), erleichtert (nhẹ nhõm), die Einladung (lời mời)"
+          },
+          {
+            id: "h6-q2",
+            q: "Was wünscht sich Nina von Julia für die Party?",
+            options: ["Ein teures Geschenk.", "Einen selbstgemachten Salat.", "Getränke aus dem Supermarkt."],
+            correct: 1,
+            explanation: "Nina nói: 'Du brauchst kein Geschenk mitzubringen, aber ein selbstgemachter Salat wäre toll.'",
+            trap: "Bẫy phủ định 'kein Geschenk' — thí sinh nghe thoáng từ 'Geschenk' dễ chọn nhầm đáp án A.",
+            vocab: "mitbringen (mang theo), Bescheid sagen (báo lại cho biết)"
+          }
+        ]
+      },
+      {
+        id: "h7",
+        chapterId: 5,
+        teil: "Hören Teil 3 – Giao tiếp tại Ngân hàng & Cơ quan",
+        chapterRef: "Kapitel 5 (Leben in der Stadt)",
+        title: "Mở tài khoản ngân hàng và hỏi giấy tờ cần thiết",
+        audioText: "Guten Tag, was kann ich für Sie tun? – Guten Tag! Ich bin vor einer Woche nach Köln umgezogen und möchte ein Girokonto eröffnen. Welche Dokumente brauche ich dafür? – Dafür brauche ich Ihren gültigen Reisepass und die Anmeldebestätigung vom Bürgeramt. – Perfekt, beides habe ich dabei. Kostet das Konto monatliche Gebühren? – Für Studierende und Azubis ist es kostenlos, sonst kostet es vier Euro im Monat. Ihre Bankkarte und die Geheimzahl bekommen Sie in einer Woche per Post.",
+        transcriptVi: "Xin chào, tôi có thể giúp gì cho quý khách? – Xin chào! Tôi mới chuyển đến Köln một tuần trước và muốn mở một tài khoản thanh toán. Tôi cần những giấy tờ gì ạ? – Để mở tài khoản tôi cần hộ chiếu còn hạn và giấy xác nhận đăng ký tạm trú của văn phòng công dân. – Tuyệt quá, tôi mang theo cả hai rồi. Tài khoản có mất phí hàng tháng không ạ? – Với sinh viên và người học nghề thì miễn phí, còn bình thường là 4 Euro mỗi tháng. Thẻ ngân hàng và mã PIN quý khách sẽ nhận được sau một tuần qua đường bưu điện.",
+        questions: [
+          {
+            id: "h7-q1",
+            q: "Welche Dokumente braucht der Kunde für das Bankkonto?",
+            options: ["Nur seinen Führerschein.", "Reisepass und Anmeldebestätigung.", "Einen Arbeitsvertrag."],
+            correct: 1,
+            explanation: "Nhân viên yêu cầu: 'Ihren gültigen Reisepass und die Anmeldebestätigung vom Bürgeramt.'",
+            trap: "Nghe kỹ 2 giấy tờ bắt buộc tại Đức khi mở tài khoản: Reisepass + Anmeldebestätigung.",
+            vocab: "das Konto eröffnen (mở tài khoản), die Gebühr (lệ phí), die Geheimzahl (mã PIN)"
+          },
+          {
+            id: "h7-q2",
+            q: "Wie erhält der Kunde seine neue Bankkarte?",
+            options: ["Sofort am Schalter.", "In einer Woche per Post.", "Am Geldautomaten."],
+            correct: 1,
+            explanation: "Câu cuối nêu rõ: 'Ihre Bankkarte und die Geheimzahl bekommen Sie in einer Woche per Post.'",
+            trap: "Khách hàng không nhận thẻ ngay tại quầy mà nhận qua bưu điện sau 1 tuần.",
+            vocab: "die Bankkarte (thẻ ngân hàng), gültig (còn hiệu lực)"
+          }
+        ]
+      },
+      {
+        id: "h8",
+        chapterId: 6,
+        teil: "Hören Teil 1 – Tin nhắn thoại công sở (Arbeitswelten)",
+        chapterRef: "Kapitel 6 (Arbeitswelten)",
+        title: "Tin nhắn dời lịch phỏng vấn xin việc từ phòng nhân sự",
+        audioText: "Guten Tag Herr Nguyen, hier spricht Frau Sommer von der Firma TechBau. Vielen Dank noch einmal für Ihre interessante Bewerbung. Eigentlich hatten wir unser Vorstellungsgespräch für Dienstag um 10 Uhr vereinbart. Leider muss unser Abteilungsleiter kurzfristig nach Frankfurt fahren. Könnten wir den Termin auf Donnerstag um 14 Uhr 30 verschieben? Bitte rufen Sie mich heute noch bis 17 Uhr zurück oder schreiben Sie eine kurze E-Mail. Auf Wiederhören!",
+        transcriptVi: "Xin chào ông Nguyen, tôi là bà Sommer từ công ty TechBau. Cảm ơn ông một lần nữa về bộ hồ sơ ứng tuyển thú vị. Đúng ra chúng ta đã hẹn buổi phỏng vấn vào thứ Ba lúc 10 giờ. Tiếc là trưởng phòng của chúng tôi phải đi công tác gấp tới Frankfurt. Chúng ta có thể dời lịch sang thứ Năm lúc 14 giờ 30 được không? Xin ông vui lòng gọi lại cho tôi trong hôm nay trước 17 giờ hoặc gửi một email ngắn. Xin chào tạm biệt!",
+        questions: [
+          {
+            id: "h8-q1",
+            q: "Wann soll das Vorstellungsgespräch jetzt stattfinden?",
+            options: ["Am Dienstag um 10:00 Uhr.", "Am Donnerstag um 14:30 Uhr.", "Heute um 17:00 Uhr."],
+            correct: 1,
+            explanation: "Bà Sommer đề nghị: 'Könnten wir den Termin auf Donnerstag um 14 Uhr 30 verschieben?'",
+            trap: "Bẫy 3 mốc giờ: Thứ Ba 10:00 là lịch cũ bị hủy; 17:00 hôm nay là hạn gọi lại xác nhận; Thứ Năm 14:30 mới là lịch phỏng vấn mới!",
+            vocab: "das Vorstellungsgespräch (buổi phỏng vấn), verschieben (dời lịch), kurzfristig (gấp/đột xuất)"
+          },
+          {
+            id: "h8-q2",
+            q: "Warum muss der Termin verschoben werden?",
+            options: ["Frau Sommer ist krank.", "Der Abteilungsleiter muss nach Frankfurt fahren.", "Die Bewerbung fehlt noch."],
+            correct: 1,
+            explanation: "Lý do được nêu rõ: 'Leider muss unser Abteilungsleiter kurzfristig nach Frankfurt fahren.'",
+            trap: "Không tự suy diễn sang lý do 'krank' quen thuộc.",
+            vocab: "die Bewerbung (hồ sơ xin việc), vereinbaren (thỏa thuận/đặt hẹn)"
+          }
+        ]
+      },
+      {
+        id: "h9",
+        chapterId: 7,
+        teil: "Hören Teil 1 – Thông báo sân ga (Ganz schön mobil)",
+        chapterRef: "Kapitel 7 (Ganz schön mobil)",
+        title: "Thông báo đổi sân ga và hướng dẫn nối chuyến tại Hauptbahnhof",
+        audioText: "Achtung, eine wichtige Durchsage für die Fahrgäste des ICE 512 nach Hamburg! Dieser Zug fährt heute nicht von Gleis 4, sondern von Gleis 9 ab. Wegen Bauarbeiten auf der Strecke hat der Zug leider 15 Minuten Verspätung. Fahrgäste mit dem Ziel Bremen steigen bitte in Hannover in den Regionalexpress um. Der Anschlusszug wartet dort auf Gleis 2. Wir bitten um Ihr Verständnis!",
+        transcriptVi: "Chú ý, thông báo quan trọng dành cho hành khách đi chuyến ICE 512 tới Hamburg! Chuyến tàu này hôm nay không khởi hành từ sân ga số 4 mà từ sân ga số 9. Do công trình sửa chữa trên tuyến đường ray nên tàu bị trễ 15 phút. Hành khách đi Bremen xin vui lòng chuyển sang tàu vùng Regionalexpress tại Hannover. Chuyến tàu nối tiếp đang chờ tại sân ga số 2. Rất mong quý khách thông cảm!",
+        questions: [
+          {
+            id: "h9-q1",
+            q: "Von welchem Gleis fährt der ICE 512 heute ab?",
+            options: ["Von Gleis 2.", "Von Gleis 4.", "Von Gleis 9."],
+            correct: 2,
+            explanation: "Loa báo rõ: 'fährt heute nicht von Gleis 4, sondern von Gleis 9 ab'.",
+            trap: "Bẫy 3 số sân ga: Gleis 4 là sân ga cũ ('nicht'), Gleis 2 là ở Hannover cho tàu đi Bremen, còn ICE 512 đi từ Gleis 9!",
+            vocab: "das Gleis (sân ga), die Durchsage (thông báo loa), umsteigen (chuyển tàu)"
+          },
+          {
+            id: "h9-q2",
+            q: "Wo müssen Fahrgäste nach Bremen umsteigen?",
+            options: ["In Hamburg.", "In Hannover.", "Sie müssen nicht umsteigen."],
+            correct: 1,
+            explanation: "Thông báo hướng dẫn: 'Fahrgäste mit dem Ziel Bremen steigen bitte in Hannover in den Regionalexpress um.'",
+            trap: "Phân biệt điểm đến cuối của ICE (Hamburg) với điểm chuyển tàu đi Bremen (Hannover).",
+            vocab: "der Anschlusszug (tàu nối chuyến), die Bauarbeiten (công trình sửa chữa)"
+          }
+        ]
+      },
+      {
         id: "h2",
+        chapterId: 8,
         teil: "Hören Teil 2 – Hội thoại ngắn (Alltag)",
-        chapterRef: "Kapitel 3 & 8",
+        chapterRef: "Kapitel 8 (Gelernt ist gelernt!)",
         title: "Cuộc trò chuyện giữa Anna và Tim về việc học tiếng Đức",
         audioText: "Sag mal Tim, du sprichst jetzt schon so gut Deutsch! Wie lernst du eigentlich? – Danke Anna! Früher habe ich nur abends Vokabeln aus dem Buch gelesen, aber das war langweilig. Seit zwei Monaten höre ich jeden Morgen auf dem Weg zur Arbeit einen deutschen Podcast und zweimal pro Woche treffe ich eine Tandempartnerin im Café. – Das ist ja eine tolle Idee! Ich schaue immer Serien auf Deutsch, aber ich spreche noch zu wenig.",
         transcriptVi: "Này Tim, bây giờ cậu nói tiếng Đức tốt quá rồi đấy! Cậu học bằng cách nào vậy? – Cảm ơn Anna! Trước đây mình chỉ đọc từ vựng trong sách vào buổi tối thôi, nhưng chán lắm. Hai tháng nay mỗi sáng trên đường đi làm mình nghe một podcast tiếng Đức và hai lần một tuần mình gặp bạn học trao đổi ngôn ngữ (Tandem) ở quán cà phê. – Ý tưởng hay quá! Mình thì hay xem phim bộ tiếng Đức, nhưng mình vẫn nói còn ít quá.",
@@ -4866,8 +5073,9 @@
       },
       {
         id: "h3",
+        chapterId: 9,
         teil: "Hören Teil 4 – Thông báo công cộng / Radio",
-        chapterRef: "Kapitel 9 & 12",
+        chapterRef: "Kapitel 9 (Sportlich, sportlich)",
         title: "Thông báo về sự kiện thể thao & văn hóa cuối tuần",
         audioText: "Liebe Hörerinnen und Hörer, hier ein Tipp für das Wochenende! Am Samstag findet im Stadtpark der große Stadtlauf statt. Wegen des Regens beginnt der Lauf nicht um 9 Uhr, sondern erst um 10 Uhr 30. Die Teilnahme ist kostenlos, aber Sie müssen sich vorher auf unserer Webseite anmelden. Am Sonntagabend gibt es dann ein Open-Air-Konzert vor dem Rathaus – dafür brauchen Sie eine Eintrittskarte für 12 Euro.",
         transcriptVi: "Thưa quý thính giả, đây là một gợi ý cho cuối tuần! Vào thứ Bảy sẽ diễn ra giải chạy thành phố lớn tại công viên thành phố. Vì trời mưa nên cuộc chạy không bắt đầu lúc 9 giờ mà lùi sang 10 giờ 30. Việc tham gia hoàn toàn miễn phí, nhưng quý vị phải đăng ký trước trên trang web của chúng tôi. Sau đó vào tối Chủ Nhật sẽ có buổi hòa nhạc ngoài trời trước Tòa thị chính – với sự kiện này quý vị cần mua vé vào cửa giá 12 Euro.",
@@ -4891,14 +5099,384 @@
             vocab: "die Teilnahme (sự tham gia), sich anmelden (đăng ký), die Eintrittskarte (vé vào cửa)"
           }
         ]
+      },
+      {
+        id: "h10",
+        chapterId: 10,
+        teil: "Hören Teil 3 – Hội thoại thuê phòng WG (Zusammen leben)",
+        chapterRef: "Kapitel 10 (Zusammen leben)",
+        title: "Hỏi thuê phòng ở ghép (WG) và trao đổi nội quy nhà",
+        audioText: "Hallo, ich rufe wegen des freien WG-Zimmers an. Ist das Zimmer noch frei? – Ja, es ist 16 Quadratmeter groß, sehr hell und hat sogar einen kleinen Balkon. Die Miete beträgt 420 Euro inklusive Nebenkosten und Internet. – Das klingt super! Wie ist das Zusammenleben bei euch? – Wir sind zu dritt, kochen oft zusammen und haben einen festen Putzplan für Küche und Bad. Ab 22 Uhr gilt bei uns Nachtruhe, weil unsere Nachbarn früh aufstehen müssen.",
+        transcriptVi: "Alo, mình gọi về căn phòng ở ghép đang trống. Phòng đó vẫn còn trống chứ? – Còn cậu ạ, phòng rộng 16 mét vuông, rất sáng và thậm chí có cả ban công nhỏ. Tiền thuê là 420 Euro đã bao gồm chi phí phụ và mạng Internet. – Nghe tuyệt quá! Cuộc sống chung ở nhà các cậu thế nào? – Nhà mình có ba người, hay nấu ăn chung và có lịch dọn dẹp cố định cho bếp và nhà tắm. Từ 22 giờ bắt đầu giờ yên tĩnh ban đêm vì hàng xóm nhà mình phải dậy sớm.",
+        questions: [
+          {
+            id: "h10-q1",
+            q: "Was ist in der Miete von 420 Euro enthalten?",
+            options: ["Nur das Zimmer ohne Strom.", "Nebenkosten und Internet.", "Auch das gemeinsame Essen."],
+            correct: 1,
+            explanation: "Người cho thuê nói rõ: '420 Euro inklusive Nebenkosten und Internet'.",
+            trap: "Học thuộc từ 'inklusive' (= đã bao gồm) rất hay gặp trong bài thuê nhà A2.",
+            vocab: "die Miete (tiền thuê nhà), die Nebenkosten (chi phí phụ), die Nachtruhe (giờ yên tĩnh ban đêm)"
+          },
+          {
+            id: "h10-q2",
+            q: "Warum gilt ab 22 Uhr Nachtruhe?",
+            options: ["Weil die Mitbewohner schlafen wollen.", "Weil die Nachbarn früh aufstehen müssen.", "Weil ab 22 Uhr das Internet aus ist."],
+            correct: 1,
+            explanation: "Lý do được nêu ở câu cuối: 'weil unsere Nachbarn früh aufstehen müssen'.",
+            trap: "Nghe kỹ chủ thể: 'Nachbarn' (hàng xóm), không phải 'Mitbewohner' (bạn cùng nhà).",
+            vocab: "der Nachbar (hàng xóm), der Putzplan (lịch dọn dẹp)"
+          }
+        ]
+      },
+      {
+        id: "h11",
+        chapterId: 11,
+        teil: "Hören Teil 4 – Phỏng vấn Radio (Wie die Zeit vergeht!)",
+        chapterRef: "Kapitel 11 (Wie die Zeit vergeht!)",
+        title: "Phỏng vấn về tuổi thơ và ước mơ khi có nhiều thời gian rảnh",
+        audioText: "Herr Bergmann, wie war eigentlich Ihre Kindheit damals? – Als ich ein Kind war, haben wir den ganzen Nachmittag draußen auf dem Bauernhof gespielt. Wir hatten noch kein Internet, trotzdem war es uns nie langweilig. Und was wünschen Sie sich heute? – Heutzutage habe ich im Beruf leider viel Terminstress. Wenn ich mehr Freizeit hätte, würde ich gern eine lange Reise durch Süddeutschland machen und wieder Gitarre lernen.",
+        transcriptVi: "Thưa ông Bergmann, tuổi thơ của ông hồi đó như thế nào ạ? – Khi tôi còn nhỏ, chúng tôi chơi suốt buổi chiều ngoài trời ở nông trại. Hồi đó chúng tôi chưa có Internet, tuy nhiên chưa bao giờ thấy chán. Vậy hôm nay ông ước mong điều gì? – Ngày nay trong công việc tôi hay bị áp lực hạn chót. Nếu có nhiều thời gian rảnh hơn, tôi muốn làm một chuyến du lịch dài xuyên miền Nam nước Đức và học chơi ghi-ta trở lại.",
+        questions: [
+          {
+            id: "h11-q1",
+            q: "Wo hat Herr Bergmann in seiner Kindheit oft gespielt?",
+            options: ["Im Wohnzimmer am Computer.", "Draußen auf dem Bauernhof.", "In einem Sportverein."],
+            correct: 1,
+            explanation: "Ông kể: 'Als ich ein Kind war, haben wir den ganzen Nachmittag draußen auf dem Bauernhof gespielt.'",
+            trap: "Chú ý câu nối 'Als ich ein Kind war' (mốc quá khứ 1 lần trong đời).",
+            vocab: "die Kindheit (tuổi thơ), damals (hồi đó), heutzutage (ngày nay)"
+          },
+          {
+            id: "h11-q2",
+            q: "Was würde Herr Bergmann machen, wenn er mehr Freizeit hätte?",
+            options: ["Eine neue Fremdsprache lernen.", "Durch Süddeutschland reisen und Gitarre lernen.", "Auf einem Bauernhof arbeiten."],
+            correct: 1,
+            explanation: "Ông ước bằng Konjunktiv II: 'würde ich gern eine lange Reise durch Süddeutschland machen und wieder Gitarre lernen.'",
+            trap: "Phân biệt quá khứ ('Bauernhof') với ước muốn hiện tại ('Süddeutschland + Gitarre').",
+            vocab: "die Freizeit (thời gian rảnh), der Terminstress (áp lực lịch trình)"
+          }
+        ]
+      },
+      {
+        id: "h12",
+        chapterId: 12,
+        teil: "Hören Teil 2 – Hội thoại giải trí (Gute Unterhaltung!)",
+        chapterRef: "Kapitel 12 (Gute Unterhaltung!)",
+        title: "Lên kế hoạch đi xem triển lãm & hòa nhạc tối cuối tuần",
+        audioText: "Hast du Lust, am Samstagabend ins Rockkonzert zu gehen? – Eigentlich gern, aber ich habe gerade online geschaut: Das Konzert ist leider schon ausverkauft! – Ach, wie schade! Was können wir stattdessen machen? – Im Stadtmuseum gibt es eine neue Fotoausstellung, die wirklich beeindruckend sein soll. Und für Studierende gibt es dort sogar eine Ermäßigung beim Eintritt! – Super Idee, lass uns um 15 Uhr hingehen und danach noch eine Komödie im Kino schauen.",
+        transcriptVi: "Cậu có hứng thú tối thứ Bảy đi xem hòa nhạc rock không? – Thật ra rất thích, nhưng mình vừa kiểm tra trên mạng rồi: Tiếc là buổi hòa nhạc đã bán hết vé! – Ôi tiếc thế! Thế mình làm gì thay vào đó bây giờ? – Ở bảo tàng thành phố có một triển lãm ảnh mới nghe nói cực kỳ ấn tượng. Và cho sinh viên ở đó còn có giảm giá vé vào cửa nữa! – Ý tưởng tuyệt vời, 15 giờ mình đi nhé rồi sau đó đi rạp xem một bộ phim hài.",
+        questions: [
+          {
+            id: "h12-q1",
+            q: "Warum gehen die Freunde nicht ins Rockkonzert?",
+            options: ["Die Karten sind zu teuer.", "Das Konzert ist schon ausverkauft.", "Sie mögen keine Rockmusik."],
+            correct: 1,
+            explanation: "Người bạn nói rõ: 'Das Konzert ist leider schon ausverkauft!' (đã bán hết vé).",
+            trap: "Từ 'Ermäßigung' (giảm giá) xuất hiện ở câu sau cho bảo tàng, không phải lý do không đi hòa nhạc.",
+            vocab: "ausverkauft (bán hết vé), die Ausstellung (triển lãm), die Ermäßigung (giảm giá)"
+          },
+          {
+            id: "h12-q2",
+            q: "Was wollen die beiden nach dem Museum noch machen?",
+            options: ["Ins Theater gehen.", "Eine Komödie im Kino sehen.", "Einen Krimi zu Hause lesen."],
+            correct: 1,
+            explanation: "Câu cuối chốt kế hoạch: 'und danach noch eine Komödie im Kino schauen.'",
+            trap: "Nghe chính xác thể loại phim 'Komödie' (phim hài) thay vì 'Krimi' hay 'Theater'.",
+            vocab: "die Komödie (phim hài), beeindruckend (ấn tượng), der Eintritt (vé vào cửa)"
+          }
+        ]
       }
     ];
 
     const LESEN_TASKS = [
       {
+        id: "l3",
+        chapterId: 1,
+        part: 1,
+        teil: "Lesen Teil 1 – Bài giới thiệu cá nhân (Blog)",
+        chapterRef: "Kapitel 1 (Phần 1)",
+        title: "Neu in Berlin: Mein Weg von Hanoi nach Deutschland",
+        passage: "Hallo zusammen! Ich heiße Linh, bin 23 Jahre alt und mein Geburtsort ist Hanoi. Meine Muttersprache ist Vietnamesisch, aber ich lerne seit anderthalb Jahren intensiv Deutsch. Letztes Jahr habe ich mein Studium abgeschlossen und bin im September nach Berlin umgezogen, weil ich hier eine Ausbildung als Krankenpflegerin mache. Am Anfang war alles neu für mich, aber in meinem Deutschkurs habe ich schnell nette Leute kennengelernt. Am Wochenende verabrede ich mich oft mit meiner Cousine Hoa, die schon seit vier Jahren in Berlin wohnt.",
+        questions: [
+          {
+            id: "l3-q1",
+            q: "Warum ist Linh im September nach Berlin umgezogen?",
+            options: ["Sie möchte dort studieren.", "Sie macht dort eine Ausbildung als Krankenpflegerin.", "Sie sucht eine neue Muttersprache."],
+            correct: 1,
+            explanation: "Bài đọc ghi rõ: 'bin im September nach Berlin umgezogen, weil ich hier eine Ausbildung als Krankenpflegerin mache.'",
+            trap: "Bẫy thì quá khứ: Linh ĐÃ hoàn thành việc học đại học ('Studium abgeschlossen') trước đó rồi, sang Berlin là để làm Ausbildung!",
+            vocab: "der Geburtsort (nơi sinh), abschließen (tốt nghiệp), die Ausbildung (đào tạo nghề)"
+          },
+          {
+            id: "l3-q2",
+            q: "Mit wem trifft sich Linh oft am Wochenende?",
+            options: ["Mit ihrem Chef.", "Mit ihrer Cousine Hoa.", "Mit ihren Eltern."],
+            correct: 1,
+            explanation: "Câu cuối viết: 'Am Wochenende verabrede ich mich oft mit meiner Cousine Hoa'.",
+            trap: "Chú ý từ đồng nghĩa 'sich verabreden mit' = 'sich treffen mit'.",
+            vocab: "die Cousine (chị/em họ nữ), sich verabreden (hẹn gặp)"
+          }
+        ]
+      },
+      {
+        id: "l3b",
+        chapterId: 1,
+        part: 2,
+        teil: "Lesen Teil 4 – Đánh giá nhà hàng & Thông tin đặt bàn",
+        chapterRef: "Kapitel 1 (Phần 2)",
+        title: "Restaurant-Tipp: „Zum Gemütlichen Hof“",
+        passage: "Suchen Sie ein gemütliches Restaurant für ein Treffen mit Freunden? Das Restaurant „Zum Gemütlichen Hof“ liegt nur drei Minuten vom Hauptbahnhof entfernt. Die Speisekarte bietet frische Vorspeisen, traditionelle deutsche Hauptgerichte und leckere hausgemachte Nachspeisen. Mittags zwischen 11:30 und 14:30 Uhr gibt es ein günstiges Tagesmenü für nur 9,50 Euro. Abends ab 18 Uhr ist das Restaurant oft sehr voll, deshalb sollten Sie unbedingt vorher telefonisch oder online einen Tisch reservieren. Hinweis: Gruppen ab 6 Personen können leider nur zusammen bezahlen.",
+        questions: [
+          {
+            id: "l3b-q1",
+            q: "Wann bekommt man das günstige Tagesmenü für 9,50 Euro?",
+            options: ["Abends ab 18:00 Uhr.", "Mittags von 11:30 bis 14:30 Uhr.", "Nur am Wochenende."],
+            correct: 1,
+            explanation: "Đoạn văn nêu rõ: 'Mittags zwischen 11:30 und 14:30 Uhr gibt es ein günstiges Tagesmenü für nur 9,50 Euro.'",
+            trap: "18:00 Uhr là khung giờ buổi tối đông khách cần đặt bàn, không phải giờ bán suất trưa giá rẻ.",
+            vocab: "die Vorspeise (món khai vị), das Hauptgericht (món chính), reservieren (đặt chỗ)"
+          },
+          {
+            id: "l3b-q2",
+            q: "Was gilt für Gruppen ab 6 Personen?",
+            options: ["Sie bekommen keinen Tisch.", "Sie können nur zusammen bezahlen.", "Das Essen ist kostenlos."],
+            correct: 1,
+            explanation: "Dòng lưu ý cuối: 'Hinweis: Gruppen ab 6 Personen können leider nur zusammen bezahlen.'",
+            trap: "Đọc kỹ dòng 'Hinweis:' ở cuối bài — đây là vị trí chuyên chứa đáp án trong đề Lesen Goethe A2!",
+            vocab: "zusammen bezahlen (trả chung), der Hinweis (lưu ý)"
+          }
+        ]
+      },
+      {
+        id: "l4",
+        chapterId: 2,
+        teil: "Lesen Teil 1 – Bài báo giáo dục (Nach der Schulzeit)",
+        chapterRef: "Kapitel 2 (Nach der Schulzeit)",
+        title: "Ausbildung oder Studium? Zwei junge Leute erzählen",
+        passage: "Nach der Schulzeit stehen viele Jugendliche vor einer wichtigen Entscheidung. Jonas (20) hat nach dem Gymnasium sofort mit dem Informatik-Studium angefangen. „In der ersten Woche musste ich mich erst an die großen Vorlesungen gewöhnen“, erzählt er. „Aber in der Bibliothek und in der Mensa habe ich schnell Freunde gefunden.“ Seine Schwester Lena (19) wollte lieber praktisch arbeiten. Nach einem Praktikum entschied sie sich für eine Ausbildung zur Hotelfachfrau. „Ein großer Vorteil ist, dass ich schon mein eigenes Gehalt verdiene und nicht mehr auf Taschengeld warten muss.“",
+        questions: [
+          {
+            id: "l4-q1",
+            q: "Was fand Jonas am Anfang seines Studiums ungewohnt?",
+            options: ["Das Essen in der Mensa.", "Die großen Vorlesungen.", "Die strengen Noten."],
+            correct: 1,
+            explanation: "Jonas kể: 'In der ersten Woche musste ich mich erst an die großen Vorlesungen gewöhnen.'",
+            trap: "Ở Mensa và Bibliothek là nơi Jonas nhanh chóng kết bạn, không phải điều gây bỡ ngỡ.",
+            vocab: "die Vorlesung (bài giảng đại học), sich gewöhnen an (làm quen với), das Taschengeld (tiền tiêu vặt)"
+          },
+          {
+            id: "l4-q2",
+            q: "Welchen Vorteil nennt Lena für ihre Ausbildung?",
+            options: ["Sie hat mehr Ferien als Studenten.", "Sie verdient schon ihr eigenes Geld.", "Sie muss nicht in die Berufsschule gehen."],
+            correct: 1,
+            explanation: "Lena nói: 'Ein großer Vorteil ist, dass ich schon mein eigenes Gehalt verdiene'.",
+            trap: "Chú ý từ khóa 'Vorteil' trong câu hỏi khớp trực tiếp với câu cuối bài.",
+            vocab: "verdienen (kiếm tiền), die Entscheidung (quyết định)"
+          }
+        ]
+      },
+      {
+        id: "l5",
+        chapterId: 3,
+        teil: "Lesen Teil 4 – Bình luận diễn đàn (Immer online?)",
+        chapterRef: "Kapitel 3 (Immer online?)",
+        title: "Forum: Brauchen wir noch gedruckte Zeitungen?",
+        passage: "Nutzerin Clara: Ich lese Nachrichten fast nur noch auf dem Smartphone, weil ich unterwegs im Zug schnell informiert bin. Gedruckte Zeitungen sind mir zu unpraktisch, außerdem schont Online-Lesen Papier und Umwelt.\n\nNutzer Markus: Für kurze Meldungen nutze ich auch das Internet, aber am Sonntagmorgen kaufe ich mir immer noch eine richtige Tageszeitung beim Bäcker. Am Bildschirm werde ich durch Werbung und neue Nachrichten ständig abgelenkt. Auf Papier kann ich mich viel besser konzentrieren.",
+        questions: [
+          {
+            id: "l5-q1",
+            q: "Warum liest Clara Nachrichten am liebsten auf dem Smartphone?",
+            options: ["Weil sie abends nicht schlafen kann.", "Weil sie unterwegs schnell informiert ist und Papier spart.", "Weil sie gern Kommentare schreibt."],
+            correct: 1,
+            explanation: "Clara viết: 'weil ich unterwegs im Zug schnell informiert bin... außerdem schont Online-Lesen Papier und Umwelt.'",
+            trap: "Đọc kỹ đúng tên người ('Clara' vs. 'Markus') — dạng câu hỏi ghép ý kiến rất hay ra trong đề A2.",
+            vocab: "gedruckt (bản in), abgelenkt werden (bị phân tâm), die Werbung (quảng cáo)"
+          },
+          {
+            id: "l5-q2",
+            q: "Was stört Markus beim Lesen am Bildschirm?",
+            options: ["Der Akku ist zu schnell leer.", "Werbung und neue Nachrichten lenken ihn ab.", "Online-Zeitungen sind zu teuer."],
+            correct: 1,
+            explanation: "Markus giải thích: 'Am Bildschirm werde ich durch Werbung und neue Nachrichten ständig abgelenkt.'",
+            trap: "Phân biệt lý do Markus mua báo giấy (tập trung hơn, không bị quảng cáo làm phiền).",
+            vocab: "die Tageszeitung (báo hằng ngày), sich konzentrieren (tập trung)"
+          }
+        ]
+      },
+      {
+        id: "l6",
+        chapterId: 4,
+        teil: "Lesen Teil 3 – Thiệp & Email lời mời (Große und kleine Gefühle)",
+        chapterRef: "Kapitel 4 (Große und kleine Gefühle)",
+        title: "Einladung zur Hochzeit von Sophie und Daniel",
+        passage: "Liebe Freunde und Verwandte,\n\nwir heiraten! Am Samstag, den 18. Juli, möchten wir diesen besonderen Tag gemeinsam mit euch feiern. Die Feier beginnt um 15:00 Uhr im Restaurant „Seeblick“ direkt am See. Wenn es schön warm ist, sitzen wir im Garten. Da wir im August eine große Reise nach Japan planen, freuen wir uns statt großer Geschenke über einen kleinen Beitrag für unsere Reisekasse. Bitte gebt uns bis zum 1. Juli per E-Mail Bescheid, ob ihr kommt und ob ihr vegetarisch essen möchtet.\n\nHerzliche Grüße\nSophie & Daniel",
+        questions: [
+          {
+            id: "l6-q1",
+            q: "Was wünschen sich Sophie und Daniel zur Hochzeit?",
+            options: ["Viele Blumen und Möbel.", "Einen kleinen Geldbetrag für ihre Reise nach Japan.", "Dass die Gäste Kuchen mitbringen."],
+            correct: 1,
+            explanation: "Email viết: 'freuen wir uns statt großer Geschenke über einen kleinen Beitrag für unsere Reisekasse.'",
+            trap: "Chú ý từ 'statt' (= thay vì quà to → mong đóng góp quỹ du lịch).",
+            vocab: "heiraten (kết hôn), der Beitrag (khoản đóng góp), statt (thay vì)"
+          },
+          {
+            id: "l6-q2",
+            q: "Bis wann sollen die Gäste antworten?",
+            options: ["Bis zum 1. Juli.", "Bis zum 18. Juli.", "Im August."],
+            correct: 0,
+            explanation: "Dòng cuối: 'Bitte gebt uns bis zum 1. Juli per E-Mail Bescheid'.",
+            trap: "Bẫy 3 mốc ngày: 18/7 là ngày cưới, tháng 8 là chuyến đi Nhật, còn hạn trả lời là 1/7!",
+            vocab: "die Hochzeit (đám cưới), vegetarisch (ăn chay)"
+          }
+        ]
+      },
+      {
+        id: "l7",
+        chapterId: 5,
+        teil: "Lesen Teil 2 – Bảng hướng dẫn cơ quan hành chính",
+        chapterRef: "Kapitel 5 (Leben in der Stadt)",
+        title: "Informationen für Bürgerinnen und Bürger – Bürgeramt Mitte",
+        passage: "Willkommen im Bürgeramt Mitte!\n• Erdgeschoss (Schalter 1–4): Anmeldung und Abmeldung der Wohnung, Meldebescheinigungen.\n• 1. Stock (Zimmer 105–110): Reisepass und Personalausweis beantragen und abholen.\n• 2. Stock (Zimmer 201): Führerscheinangelegenheiten und Parkausweise.\n\nWichtiger Hinweis: Ohne vorherigen Online-Termin ist nur die Abholung fertiger Dokumente (am Informationsschalter im Erdgeschoss) möglich. Öffnungszeiten: Mo–Mi 08:00–15:00 Uhr, Do 08:00–18:00 Uhr, Fr 08:00–12:00 Uhr. Gebühren können Sie bequem mit Bankkarte oder bar bezahlen.",
+        questions: [
+          {
+            id: "l7-q1",
+            q: "Wohin muss man gehen, wenn man einen neuen Reisepass beantragen möchte?",
+            options: ["Ins Erdgeschoss (Schalter 1–4).", "In den 1. Stock (Zimmer 105–110).", "In den 2. Stock (Zimmer 201)."],
+            correct: 1,
+            explanation: "Bảng chỉ dẫn ghi rõ: '1. Stock (Zimmer 105–110): Reisepass und Personalausweis beantragen und abholen.'",
+            trap: "Dạng Lesen Teil 2 chuẩn Goethe A2 (đọc bảng chỉ dẫn tầng) — nhìn đúng từ khóa 'Reisepass beantragen' -> 1. Stock!",
+            vocab: "das Erdgeschoss (tầng trệt), beantragen (nộp đơn xin cấp), die Öffnungszeiten (giờ mở cửa)"
+          },
+          {
+            id: "l7-q2",
+            q: "Was kann man auch OHNE Online-Termin erledigen?",
+            options: ["Die Wohnung anmelden.", "Fertige Dokumente abholen.", "Einen neuen Parkausweis beantragen."],
+            correct: 1,
+            explanation: "Mục 'Wichtiger Hinweis': 'Ohne vorherigen Online-Termin ist nur die Abholung fertiger Dokumente... möglich.'",
+            trap: "Tìm đúng từ phủ định/giới hạn 'Ohne ... nur' trong thông báo.",
+            vocab: "die Abholung (việc đến lấy/nhận), bar bezahlen (trả tiền mặt)"
+          }
+        ]
+      },
+      {
+        id: "l2",
+        chapterId: 6,
+        teil: "Lesen Teil 3 – Email công việc / khóa học",
+        chapterRef: "Kapitel 6 (Arbeitswelten)",
+        title: "E-Mail von der Sprachschule „Deutsch Aktiv“",
+        passage: "Sehr geehrte Kursteilnehmerinnen und Kursteilnehmer,\n\nunser A2-Intensivkurs macht in dieser Woche eine kleine Änderung. Weil am Donnerstag ein Feiertag ist, fällt der Unterricht am Donnerstag aus. Stattdessen treffen wir uns am Freitag schon um 8:30 Uhr (nicht wie sonst um 9:00 Uhr) im Raum 204 im zweiten Stock. Bitte bringen Sie Ihr Übungsbuch und die Hausaufgaben aus Kapitel 6 mit. Am Freitagnachmittag um 14:00 Uhr schreiben wir außerdem einen kurzen Zwischentest (ca. 45 Minuten). Wenn Sie am Freitag nicht kommen können, schicken Sie bitte bis Mittwochabend eine E-Mail an das Sekretariat.\n\nMit freundlichen Grüßen\nIhr Team von Deutsch Aktiv",
+        questions: [
+          {
+            id: "l2-q1",
+            q: "Wann beginnt der Unterricht an diesem Freitag?",
+            options: ["Um 8:30 Uhr.", "Um 9:00 Uhr.", "Um 14:00 Uhr."],
+            correct: 0,
+            explanation: "Email ghi rõ: 'treffen wir uns am Freitag schon um 8:30 Uhr (nicht wie sonst um 9:00 Uhr)'.",
+            trap: "Bẫy số giờ quen thuộc: 9:00 Uhr là giờ học thông thường ('sonst'), còn 14:00 Uhr là giờ làm bài kiểm tra giữa kỳ (Zwischentest).",
+            vocab: "der Feiertag (ngày lễ), ausfallen (bị hủy/nghỉ), der Zwischentest (bài kiểm tra giữa kỳ)"
+          },
+          {
+            id: "l2-q2",
+            q: "Was soll man tun, wenn man am Freitag nicht kommen kann?",
+            options: ["Am Donnerstag anrufen.", "Bis Mittwochabend eine E-Mail schreiben.", "Am Montag die Hausaufgaben abgeben."],
+            correct: 1,
+            explanation: "Câu cuối hướng dẫn: 'schicken Sie bitte bis Mittwochabend eine E-Mail an das Sekretariat.'",
+            trap: "Bẫy hình thức liên lạc: Đề yêu cầu gửi E-Mail trước tối thứ Tư, không phải gọi điện (anrufen).",
+            vocab: "das Sekretariat (văn phòng khoa/trường), die Änderung (sự thay đổi)"
+          }
+        ]
+      },
+      {
+        id: "l8",
+        chapterId: 7,
+        teil: "Lesen Teil 2 – Thông báo giao thông công cộng",
+        chapterRef: "Kapitel 7 (Ganz schön mobil)",
+        title: "Verkehrsmeldung: Deutschlandticket & Fahrradmitnahme",
+        passage: "Liebe Fahrgäste,\nmit unserer Monatskarte fahren Sie rund um die Uhr bequem mit Bus, U-Bahn, Straßenbahn und allen Regionalzügen. Bitte beachten Sie: Für den Fernverkehr (ICE und IC) ist dieses Ticket nicht gültig. Wenn Sie Ihr Fahrrad mitnehmen möchten, brauchen Sie von Montag bis Freitag zwischen 6:00 und 9:00 Uhr eine zusätzliche Fahrradkarte für 3 Euro. Am Wochenende und nach 19:00 Uhr ist die Fahrradmitnahme komplett kostenlos. Bei Fragen helfen Ihnen unsere Mitarbeiter am Schalter oder über die kostenlose Fahrplan-App gern weiter.",
+        questions: [
+          {
+            id: "l8-q1",
+            q: "Wofür gilt diese Monatskarte NICHT?",
+            options: ["Für U-Bahn und Bus.", "Für Regionalzüge.", "Für ICE und IC."],
+            correct: 2,
+            explanation: "Thông báo nêu rõ: 'Für den Fernverkehr (ICE und IC) ist dieses Ticket nicht gültig.'",
+            trap: "Cẩn thận từ phủ định 'NICHT' trong câu hỏi và 'nicht gültig' trong bài đọc.",
+            vocab: "der Fernverkehr (tàu đường dài), gültig (có hiệu lực), die Monatskarte (vé tháng)"
+          },
+          {
+            id: "l8-q2",
+            q: "Wann darf man sein Fahrrad kostenlos mitnehmen?",
+            options: ["Montags um 7:30 Uhr.", "Am Wochenende und nach 19:00 Uhr.", "Nur zwischen 6:00 und 9:00 Uhr."],
+            correct: 1,
+            explanation: "Bài ghi: 'Am Wochenende und nach 19:00 Uhr ist die Fahrradmitnahme komplett kostenlos.'",
+            trap: "Khung 6:00–9:00 Thứ 2–Thứ 6 là khung giờ PHẢI mua thêm vé xe đạp 3 Euro.",
+            vocab: "zusätzlich (bổ sung/thêm), der Fahrplan (lịch trình tàu xe)"
+          }
+        ]
+      },
+      {
+        id: "l9",
+        chapterId: 8,
+        teil: "Lesen Teil 1 – Bài báo mẹo học ngoại ngữ",
+        chapterRef: "Kapitel 8 (Gelernt ist gelernt!)",
+        title: "Wie lernt das Gehirn neue Vokabeln am besten?",
+        passage: "Viele Sprachschüler versuchen, vor einer Prüfung 100 Vokabeln an einem einzigen Abend auswendig zu lernen. Doch Lernforscher warnen: Diese Methode funktioniert kaum, weil das Gehirn regelmäßige Pausen und Wiederholungen braucht. Besser ist es, jeden Tag nur 15 bis 20 neue Wörter in ganzen Beispielsätzen zu üben und sie laut auszusprechen. Nach einem, drei und sieben Tagen sollte man die schwierigen Wörter noch einmal wiederholen. Wer außerdem beim Lernen Fehler macht, sollte sich nicht ärgern – aus Fehlern lernt man bekanntlich am nachhaltigsten!",
+        questions: [
+          {
+            id: "l9-q1",
+            q: "Was empfehlen Lernforscher beim Vokabellernen?",
+            options: ["100 Wörter an einem Abend lernen.", "Täglich 15–20 Wörter in Beispielsätzen laut üben und wiederholen.", "Nur still im Wörterbuch lesen."],
+            correct: 1,
+            explanation: "Bài viết khuyên: 'jeden Tag nur 15 bis 20 neue Wörter in ganzen Beispielsätzen zu üben und sie laut auszusprechen.'",
+            trap: "100 từ trong 1 tối là phương pháp bị cảnh báo là KHÔNG hiệu quả ('funktioniert kaum').",
+            vocab: "das Gehirn (não bộ), wiederholen (ôn tập), regelmäßig (đều đặn)"
+          },
+          {
+            id: "l9-q2",
+            q: "Wie sollte man nach dem Text mit Fehlern umgehen?",
+            options: ["Man sollte sich nicht ärgern, weil man aus Fehlern lernt.", "Man sollte sofort mit dem Kurs aufhören.", "Man sollte beim Sprechen gar keine Fehler machen."],
+            correct: 0,
+            explanation: "Câu cuối: 'Wer außerdem beim Lernen Fehler macht, sollte sich nicht ärgern – aus Fehlern lernt man bekanntlich am nachhaltigsten!'",
+            trap: "Đọc kỹ vế giải thích sau dấu gạch ngang.",
+            vocab: "der Fehler (lỗi sai), nachhaltig (bền vững/lâu dài)"
+          }
+        ]
+      },
+      {
+        id: "l10",
+        chapterId: 9,
+        teil: "Lesen Teil 4 – Quảng cáo Câu lạc bộ Thể thao",
+        chapterRef: "Kapitel 9 (Sportlich, sportlich)",
+        title: "Sportverein „Aktiv im Park“ – Neue Kurse ab Mai",
+        passage: "Möchten Sie fit bleiben und nette Menschen kennenlernen? Unser Verein startet im Mai drei neue Gruppen:\n1. Lauftreff im Stadtpark: Jeden Dienstag und Donnerstag um 18:30 Uhr, für Anfänger und Fortgeschrittene geeignet.\n2. Kletterkurs in der Halle: Samstags von 10:00 bis 12:30 Uhr. Helm und komplette Ausrüstung können Sie kostenlos bei uns ausleihen.\n3. Yoga zur Entspannung: Sonntags um 17:00 Uhr. Bitte bringen Sie eine eigene Matte mit.\nMitglieder zahlen 18 Euro im Monat und können an allen Kursen teilnehmen. Ein Probetraining ist immer gratis!",
+        questions: [
+          {
+            id: "l10-q1",
+            q: "Was muss man zum Kletterkurs am Samstag NICHT selbst kaufen?",
+            options: ["Eine eigene Yoga-Matte.", "Helm und Ausrüstung.", "Sportschuhe für den Park."],
+            correct: 1,
+            explanation: "Mục 2 ghi rõ: 'Helm und komplette Ausrüstung können Sie kostenlos bei uns ausleihen.' (có thể mượn miễn phí).",
+            trap: "Từ 'ausleihen' (mượn) đồng nghĩa với việc không cần tự mua; còn thảm ('Matte') là của lớp Yoga.",
+            vocab: "die Ausrüstung (trang thiết bị), ausleihen (mượn), das Mitglied (thành viên)"
+          },
+          {
+            id: "l10-q2",
+            q: "Was kostet das erste Probetraining?",
+            options: ["18 Euro.", "Es ist kostenlos.", "3 Euro pro Stunde."],
+            correct: 1,
+            explanation: "Câu cuối: 'Ein Probetraining ist immer gratis!' ('gratis' = 'kostenlos' = miễn phí).",
+            trap: "Bẫy từ đồng nghĩa hay thi A2: 'gratis' = 'kostenlos' = 'umsonst'.",
+            vocab: "das Probetraining (buổi tập thử), teilnehmen an (tham gia vào)"
+          }
+        ]
+      },
+      {
         id: "l1",
-        teil: "Lesen Teil 1 – Bài blog ngắn (Internet & Alltag)",
-        chapterRef: "Kapitel 5 & 10",
+        chapterId: 10,
+        teil: "Lesen Teil 1 – Bài blog ngắn (Zusammen leben)",
+        chapterRef: "Kapitel 10 (Zusammen leben)",
         title: "Mein neues Leben im Tiny House",
         passage: "Vor einem Jahr bin ich aus meiner großen Drei-Zimmer-Wohnung im Stadtzentrum ausgezogen. Die Miete war einfach zu teuer und der Verkehr war mir viel zu laut. Jetzt lebe ich in einem kleinen Tiny House am Stadtrand. Es hat nur 24 Quadratmeter, deshalb musste ich viele alte Möbel und Kleidung verkaufen. Am Anfang war es ein bisschen schwer, weil ich nicht mehr so viel Platz habe. Aber heute bin ich sehr glücklich: Meine Nebenkosten sind super niedrig, ich bin in fünf Minuten im Wald und meine Nachbarn sind total freundlich. Nur im Winter dauert es morgens etwas länger, bis das Haus warm ist.",
         questions: [
@@ -4923,29 +5501,58 @@
         ]
       },
       {
-        id: "l2",
-        teil: "Lesen Teil 3 – Email công việc / khóa học",
-        chapterRef: "Kapitel 2 & 6",
-        title: "E-Mail von der Sprachschule „Deutsch Aktiv“",
-        passage: "Sehr geehrte Kursteilnehmerinnen und Kursteilnehmer,\n\nunser A2-Intensivkurs macht in dieser Woche eine kleine Änderung. Weil am Donnerstag ein Feiertag ist, fällt der Unterricht am Donnerstag aus. Stattdessen treffen wir uns am Freitag schon um 8:30 Uhr (nicht wie sonst um 9:00 Uhr) im Raum 204 im zweiten Stock. Bitte bringen Sie Ihr Übungsbuch und die Hausaufgaben aus Kapitel 6 mit. Am Freitagnachmittag um 14:00 Uhr schreiben wir außerdem einen kurzen Zwischentest (ca. 45 Minuten). Wenn Sie am Freitag nicht kommen können, schicken Sie bitte bis Mittwochabend eine E-Mail an das Sekretariat.\n\nMit freundlichen Grüßen\nIhr Team von Deutsch Aktiv",
+        id: "l11",
+        chapterId: 11,
+        teil: "Lesen Teil 1 – Bài viết về các giai đoạn cuộc đời",
+        chapterRef: "Kapitel 11 (Wie die Zeit vergeht!)",
+        title: "Drei Generationen – Wie wir unsere Zeit verbringen",
+        passage: "Opa Werner (72) ist seit sieben Jahren in Rente. „Früher im Beruf hatte ich oft Terminstress, deshalb genieße ich heute jeden ruhigen Morgen in meinem Garten“, sagt er lächelnd. Seine Tochter Sabine (44) arbeitet in Vollzeit und kümmert sich um die Familie: „Im Alltag vergeht die Zeit viel zu schnell! Wenn ich eine Woche frei hätte, würde ich sofort ans Meer fahren.“ Und Enkelin Mia (17) träumt von der Zukunft: „Nach dem Abitur möchte ich erst ein Jahr reisen, bevor ich studiere.“",
         questions: [
           {
-            id: "l2-q1",
-            q: "Wann beginnt der Unterricht an diesem Freitag?",
-            options: ["Um 8:30 Uhr.", "Um 9:00 Uhr.", "Um 14:00 Uhr."],
-            correct: 0,
-            explanation: "Email ghi rõ: 'treffen wir uns am Freitag schon um 8:30 Uhr (nicht wie sonst um 9:00 Uhr)'.",
-            trap: "Bẫy số giờ quen thuộc: 9:00 Uhr là giờ học thông thường ('sonst'), còn 14:00 Uhr là giờ làm bài kiểm tra giữa kỳ (Zwischentest).",
-            vocab: "der Feiertag (ngày lễ), ausfallen (bị hủy/nghỉ), der Zwischentest (bài kiểm tra giữa kỳ)"
+            id: "l11-q1",
+            q: "Wie fühlt sich Opa Werner heute in der Rente?",
+            options: ["Er hat immer noch viel Terminstress.", "Er genießt die ruhigen Morgen im Garten.", "Er möchte sofort wieder arbeiten."],
+            correct: 1,
+            explanation: "Ông Werner nói: 'deshalb genieße ich heute jeden ruhigen Morgen in meinem Garten'.",
+            trap: "Bẫy 'früher' vs. 'heute': Terminstress là chuyện trước đây khi còn đi làm.",
+            vocab: "in Rente sein (đang nghỉ hưu), genießen (tận hưởng), vergehen (trôi qua)"
           },
           {
-            id: "l2-q2",
-            q: "Was soll man tun, wenn man am Freitag nicht kommen kann?",
-            options: ["Am Donnerstag anrufen.", "Bis Mittwochabend eine E-Mail schreiben.", "Am Montag die Hausaufgaben abgeben."],
+            id: "l11-q2",
+            q: "Was möchte Mia direkt nach dem Abitur machen?",
+            options: ["Sofort anfangen zu studieren.", "Ein Jahr lang reisen.", "Bei ihrer Mutter im Büro arbeiten."],
             correct: 1,
-            explanation: "Câu cuối hướng dẫn: 'schicken Sie bitte bis Mittwochabend eine E-Mail an das Sekretariat.'",
-            trap: "Bẫy hình thức liên lạc: Đề yêu cầu gửi E-Mail trước tối thứ Tư, không phải gọi điện (anrufen).",
-            vocab: "das Sekretariat (văn phòng khoa/trường), die Änderung (sự thay đổi)"
+            explanation: "Mia nói: 'Nach dem Abitur möchte ich erst ein Jahr reisen, bevor ich studiere.'",
+            trap: "Chú ý từ 'erst ... bevor' (trước hết đi du lịch 1 năm, trước khi học đại học).",
+            vocab: "die Zukunft (tương lai), der Alltag (cuộc sống thường nhật)"
+          }
+        ]
+      },
+      {
+        id: "l12",
+        chapterId: 12,
+        teil: "Lesen Teil 2 – Chương trình văn hóa & đặt vé",
+        chapterRef: "Kapitel 12 (Gute Unterhaltung!)",
+        title: "Kulturkalender am Wochenende – Stadttheater & Museum",
+        passage: "Samstag, 14:00 Uhr – Kunstmuseum: Kostenlose Führung durch die neue Ausstellung „Moderne Farben“. Der Eintritt kostet 8 Euro (mit Studentenausweis 4 Euro).\nSamstag, 20:00 Uhr – Stadttheater: Die spannende Komödie „Alles auf Anfang“. Restkarten gibt es ab 19:00 Uhr an der Abendkasse.\nSonntag, 16:00 Uhr – Open-Air-Bühne am Fluss: Familienkonzert mit jungen Musikern aus der Region. Der Eintritt ist für alle Besucher frei! Bei starkem Regen findet das Konzert in der Stadthalle statt.",
+        questions: [
+          {
+            id: "l12-q1",
+            q: "Wie viel zahlen Studierende am Samstag im Kunstmuseum?",
+            options: ["Nichts, es ist gratis.", "4 Euro.", "8 Euro."],
+            correct: 1,
+            explanation: "Lịch ghi rõ: 'Der Eintritt kostet 8 Euro (mit Studentenausweis 4 Euro).' (chỉ có tour hướng dẫn 'Führung' là miễn phí, còn vé vào cửa sinh viên là 4 Euro!).",
+            trap: "Bẫy cực tinh vi của Goethe A2: 'Kostenlose Führung' (hướng dẫn miễn phí) ≠ miễn phí vé vào cửa!",
+            vocab: "die Führung (tour hướng dẫn), die Abendkasse (quầy vé buổi tối), die Bühne (sân khấu)"
+          },
+          {
+            id: "l12-q2",
+            q: "Was passiert mit dem Familienkonzert am Sonntag, wenn es stark regnet?",
+            options: ["Es fällt leider aus.", "Es findet in der Stadthalle statt.", "Es wird auf Montag verschoben."],
+            correct: 1,
+            explanation: "Câu cuối nêu rõ: 'Bei starkem Regen findet das Konzert in der Stadthalle statt.'",
+            trap: "Không bị hủy ('fällt aus') mà chỉ chuyển địa điểm vào hội trường Stadthalle.",
+            vocab: "stattfinden (diễn ra), der Eintritt ist frei (vào cửa miễn phí)"
           }
         ]
       }
@@ -8119,14 +8726,26 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-4 space-y-2.5">
-                ${HOEREN_TASKS.map(t => `
+                <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                ${(() => {
+                  const curMeta = getDayMeta(getActiveDayId());
+                  const todayTask = getDefaultSkillTaskForDay(HOEREN_TASKS, curMeta);
+                  return HOEREN_TASKS.map(t => {
+                    const isToday = todayTask && todayTask.id === t.id;
+                    return `
                   <button type="button" onclick="selectHoeren('${t.id}')"
-                    class="w-full text-left p-4 rounded-2xl border transition ${t.id === task.id ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
-                    <div class="text-[11px] font-bold ${t.id === task.id ? 'text-amber-300' : 'text-blue-700'}">${t.teil}</div>
+                    class="w-full text-left p-3.5 rounded-2xl border transition ${t.id === task.id ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <span class="text-[11px] font-bold ${t.id === task.id ? 'text-amber-300' : 'text-blue-700'}">${t.teil}</span>
+                      ${isToday ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${t.id === task.id ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-900'}">★ Hôm nay</span>` : ''}
+                    </div>
                     <div class="text-sm font-bold mt-1">${t.title}</div>
                     <div class="text-[11px] mt-1 ${t.id === task.id ? 'text-blue-200' : 'text-slate-500'}">Bám sát ${t.chapterRef}</div>
                   </button>
-                `).join("")}
+                `;
+                  }).join("");
+                })()}
+                </div>
 
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                   <div class="flex items-center gap-2 text-xs font-extrabold text-slate-800">
@@ -8255,15 +8874,25 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div class="lg:col-span-4 space-y-2.5">
-                ${LESEN_TASKS.map(t => `
+              <div class="lg:col-span-4 space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
+                ${(() => {
+                  const curMeta = getDayMeta(getActiveDayId());
+                  const todayTask = getDefaultSkillTaskForDay(LESEN_TASKS, curMeta);
+                  return LESEN_TASKS.map(t => {
+                    const isToday = todayTask && todayTask.id === t.id;
+                    return `
                   <button type="button" onclick="selectLesen('${t.id}')"
-                    class="w-full text-left p-4 rounded-2xl border transition ${t.id === task.id ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
-                    <div class="text-[11px] font-bold ${t.id === task.id ? 'text-amber-300' : 'text-blue-700'}">${t.teil}</div>
+                    class="w-full text-left p-3.5 rounded-2xl border transition ${t.id === task.id ? 'bg-blue-900 text-white border-blue-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'}">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <span class="text-[11px] font-bold ${t.id === task.id ? 'text-amber-300' : 'text-blue-700'}">${t.teil}</span>
+                      ${isToday ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${t.id === task.id ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-900'}">★ Hôm nay</span>` : ''}
+                    </div>
                     <div class="text-sm font-bold mt-1">${t.title}</div>
                     <div class="text-[11px] mt-1 ${t.id === task.id ? 'text-blue-200' : 'text-slate-500'}">Bám sát ${t.chapterRef}</div>
                   </button>
-                `).join("")}
+                `;
+                  }).join("");
+                })()}
               </div>
 
               <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
@@ -10685,8 +11314,10 @@
       state.scheduleMode = "weekday";
       if (prevDayId !== meta.dayObj.id) {
         const idxOffset = Math.max(0, meta.dayNum - 1);
-        if (HOEREN_TASKS.length) state.selectedHoeren = HOEREN_TASKS[idxOffset % HOEREN_TASKS.length].id;
-        if (LESEN_TASKS.length) state.selectedLesen = LESEN_TASKS[idxOffset % LESEN_TASKS.length].id;
+        const hMatch = getDefaultSkillTaskForDay(HOEREN_TASKS, meta);
+        const lMatch = getDefaultSkillTaskForDay(LESEN_TASKS, meta);
+        if (hMatch) state.selectedHoeren = hMatch.id;
+        if (lMatch) state.selectedLesen = lMatch.id;
         if (WRITING_PROMPTS.length) state.selectedWriting = WRITING_PROMPTS[idxOffset % WRITING_PROMPTS.length].id;
         const spParts = ["teil1", "teil2", "teil3"];
         state.selectedSprechenPart = spParts[idxOffset % spParts.length];
@@ -11088,6 +11719,20 @@
       renderApp();
     }
 
+    function getDefaultSkillTaskForDay(tasks, meta) {
+      if (!tasks || !tasks.length) return null;
+      if (meta) {
+        if (meta.vocabPart === 1 || meta.vocabPart === 2) {
+          const exact = tasks.find(t => t.chapterId === meta.chapterId && t.part === meta.vocabPart);
+          if (exact) return exact;
+        }
+        const byCh = tasks.find(t => t.chapterId === meta.chapterId);
+        if (byCh) return byCh;
+        return tasks[Math.max(0, meta.dayNum - 1) % tasks.length];
+      }
+      return tasks[0];
+    }
+
     function setSkillSubTab(sub) { stopGermanSpeech(); state.skillSubTab = sub; saveState(); renderApp(); }
     function selectHoeren(id) { stopGermanSpeech(); state.selectedHoeren = id; saveState(); renderApp(); }
     function selectLesen(id) { stopGermanSpeech(); state.selectedLesen = id; saveState(); renderApp(); }
@@ -11260,6 +11905,10 @@
       } else if (slot.actionTab === "hoeren_lesen") {
         state.activeTab = "hoeren_lesen";
         state.skillSubTab = slot.actionSub || "hoeren";
+        const hMatch = getDefaultSkillTaskForDay(HOEREN_TASKS, meta);
+        const lMatch = getDefaultSkillTaskForDay(LESEN_TASKS, meta);
+        if (hMatch) state.selectedHoeren = hMatch.id;
+        if (lMatch) state.selectedLesen = lMatch.id;
       } else if (slot.actionTab === "schreiben") {
         state.activeTab = "schreiben";
       } else if (slot.actionTab === "sprechen") {
