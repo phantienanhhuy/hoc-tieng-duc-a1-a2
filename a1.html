@@ -791,24 +791,102 @@
       } catch (e) {}
     }
 
+    const IS_IOS_SAFARI = typeof navigator !== "undefined" && (
+      /iPad|iPhone|iPod/.test(navigator.userAgent || "") ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    );
+    let __ttsVoicesCache = [];
+    let __ttsSpeakTimer = null;
+    let __activeUtterance = null;
+    let __ttsToken = 0;
+
+    function refreshTtsVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      try {
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) __ttsVoicesCache = list;
+      } catch (e) {}
+      return __ttsVoicesCache;
+    }
+
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      refreshTtsVoices();
+      try {
+        if ("onvoiceschanged" in window.speechSynthesis) {
+          window.speechSynthesis.addEventListener("voiceschanged", refreshTtsVoices);
+        }
+      } catch (e) {}
+    }
+
+    function pickGermanVoice() {
+      const voices = refreshTtsVoices();
+      if (!voices.length) return null;
+      if (IS_IOS_SAFARI) {
+        return (
+          voices.find(v => v.lang && v.lang.toLowerCase() === "de-de" && v.localService) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de") && v.localService) ||
+          voices.find(v => v.lang && v.lang.toLowerCase() === "de-de") ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+          null
+        );
+      }
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === "de-de" && /google|microsoft|natural|online/i.test(v.name || "")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase() === "de-de") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+        null
+      );
+    }
+
     function speakDE(text) {
       if (!("speechSynthesis" in window)) {
         showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
         return;
       }
+      if (__ttsSpeakTimer) { clearTimeout(__ttsSpeakTimer); __ttsSpeakTimer = null; }
+      const token = ++__ttsToken;
       try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "de-DE";
-        u.rate = ttsRate;
-        const voices = window.speechSynthesis.getVoices();
-        const de = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-        if (de) u.voice = de;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) synth.cancel();
+        if (synth.paused) synth.resume();
+
+        const startSpeak = () => {
+          if (token !== __ttsToken) return;
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "de-DE";
+          u.rate = ttsRate;
+          u.volume = 1;
+          const de = pickGermanVoice();
+          if (de) u.voice = de;
+          __activeUtterance = u;
+          u.onend = () => {
+            if (__activeUtterance === u) __activeUtterance = null;
+          };
+          u.onerror = (ev) => {
+            if (__activeUtterance === u) __activeUtterance = null;
+            const err = ev && ev.error ? String(ev.error) : "";
+            if (err === "canceled" || err === "interrupted") return;
+            showToast("Không phát được giọng đọc (" + (err || "lỗi TTS") + "). Trên iPad hãy tắt Chế độ im lặng.", "warn");
+          };
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+        };
+
+        if (!IS_IOS_SAFARI && wasBusy) {
+          __ttsSpeakTimer = setTimeout(startSpeak, 60);
+        } else {
+          startSpeak();
+        }
+      } catch (e) {
+        showToast("Không thể phát âm thanh trên trình duyệt này.", "warn");
+      }
     }
 
     function stopDE() {
+      __ttsToken += 1;
+      if (__ttsSpeakTimer) { clearTimeout(__ttsSpeakTimer); __ttsSpeakTimer = null; }
+      __activeUtterance = null;
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }

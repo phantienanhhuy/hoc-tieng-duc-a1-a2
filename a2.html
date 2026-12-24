@@ -6429,7 +6429,61 @@
       }, 250);
     }
 
-    function playHoerenFromSegment(taskId, idx) {
+    const IS_IOS_SAFARI = typeof navigator !== "undefined" && (
+      /iPad|iPhone|iPod/.test(navigator.userAgent || "") ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    );
+    let __ttsVoicesCache = [];
+    let __ttsSpeakTimer = null;
+    let __activeUtterance = null;
+    let __ttsSimpleToken = 0;
+
+    function refreshTtsVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      try {
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) __ttsVoicesCache = list;
+      } catch (e) {}
+      return __ttsVoicesCache;
+    }
+
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      refreshTtsVoices();
+      try {
+        if ("onvoiceschanged" in window.speechSynthesis) {
+          window.speechSynthesis.addEventListener("voiceschanged", refreshTtsVoices);
+        }
+      } catch (e) {}
+    }
+
+    function pickGermanVoice() {
+      const voices = refreshTtsVoices();
+      if (!voices.length) return null;
+      if (IS_IOS_SAFARI) {
+        return (
+          voices.find(v => v.lang && v.lang.toLowerCase() === "de-de" && v.localService) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de") && v.localService) ||
+          voices.find(v => v.lang && v.lang.toLowerCase() === "de-de") ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+          null
+        );
+      }
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === "de-de" && /google|microsoft|natural|online/i.test(v.name || "")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase() === "de-de") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+        null
+      );
+    }
+
+    function clearPendingTtsTimer() {
+      if (__ttsSpeakTimer) {
+        clearTimeout(__ttsSpeakTimer);
+        __ttsSpeakTimer = null;
+      }
+    }
+
+    function playHoerenFromSegment(taskId, idx, fromAutoNext = false) {
       if (!("speechSynthesis" in window)) {
         showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
         return;
@@ -6446,34 +6500,59 @@
       startHoerenTick();
 
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(hoerenPlayer.segments[clampedIdx]);
-        utter.lang = "de-DE";
-        utter.rate = ttsRate;
-        const voices = window.speechSynthesis.getVoices();
-        const deVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-        if (deVoice) utter.voice = deVoice;
-        utter.onend = () => {
+        clearPendingTtsTimer();
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (!fromAutoNext && wasBusy) {
+          synth.cancel();
+        }
+        if (synth.paused) synth.resume();
+
+        const startSpeak = () => {
           if (hoerenPlayer.runToken !== token || hoerenPlayer.status !== "playing") return;
-          if (hoerenPlayer.loopSegment) {
-            playHoerenFromSegment(taskId, clampedIdx);
-          } else if (clampedIdx + 1 < hoerenPlayer.segments.length) {
-            playHoerenFromSegment(taskId, clampedIdx + 1);
-          } else {
+          const utter = new SpeechSynthesisUtterance(hoerenPlayer.segments[clampedIdx]);
+          utter.lang = "de-DE";
+          utter.rate = ttsRate;
+          utter.volume = 1;
+          const deVoice = pickGermanVoice();
+          if (deVoice) utter.voice = deVoice;
+          __activeUtterance = utter;
+
+          utter.onend = () => {
+            if (__activeUtterance === utter) __activeUtterance = null;
+            if (hoerenPlayer.runToken !== token || hoerenPlayer.status !== "playing") return;
+            if (hoerenPlayer.loopSegment) {
+              playHoerenFromSegment(taskId, clampedIdx, true);
+            } else if (clampedIdx + 1 < hoerenPlayer.segments.length) {
+              playHoerenFromSegment(taskId, clampedIdx + 1, true);
+            } else {
+              clearHoerenTick();
+              hoerenPlayer.status = "idle";
+              hoerenPlayer.elapsedSec = hoerenPlayer.totalSec;
+              updateHoerenPlayerDOM();
+              showToast("Đã phát xong bài nghe! Bấm đoạn bất kỳ để nghe lại.", "success");
+            }
+          };
+          utter.onerror = (ev) => {
+            if (__activeUtterance === utter) __activeUtterance = null;
+            if (hoerenPlayer.runToken !== token) return;
+            const err = ev && ev.error ? String(ev.error) : "";
+            if (err === "canceled" || err === "interrupted") return;
             clearHoerenTick();
-            hoerenPlayer.status = "idle";
-            hoerenPlayer.elapsedSec = hoerenPlayer.totalSec;
+            hoerenPlayer.status = "paused";
             updateHoerenPlayerDOM();
-            showToast("Đã phát xong bài nghe! Bấm đoạn bất kỳ để nghe lại.", "success");
-          }
+            showToast("Không phát được giọng đọc (" + (err || "lỗi TTS") + "). Trên iPad hãy tắt Chế độ im lặng (biểu tượng chuông) và tăng âm lượng.", "warn");
+          };
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
         };
-        utter.onerror = () => {
-          if (hoerenPlayer.runToken !== token) return;
-          clearHoerenTick();
-          hoerenPlayer.status = "paused";
-          updateHoerenPlayerDOM();
-        };
-        window.speechSynthesis.speak(utter);
+
+        // iOS/iPadOS Safari requires speak() synchronously inside the user gesture
+        if (!IS_IOS_SAFARI && !fromAutoNext && wasBusy) {
+          __ttsSpeakTimer = setTimeout(startSpeak, 60);
+        } else {
+          startSpeak();
+        }
       } catch (e) {
         clearHoerenTick();
         hoerenPlayer.status = "idle";
@@ -6487,6 +6566,7 @@
       ensureHoerenTaskLoaded(task);
       if (hoerenPlayer.status === "playing") {
         hoerenPlayer.runToken += 1;
+        clearPendingTtsTimer();
         clearHoerenTick();
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -6540,10 +6620,13 @@
 
     function stopHoerenPlayer(updateDom = true) {
       hoerenPlayer.runToken += 1;
+      __ttsSimpleToken += 1;
+      clearPendingTtsTimer();
       clearHoerenTick();
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+      __activeUtterance = null;
       hoerenPlayer.status = "idle";
       hoerenPlayer.currentIdx = 0;
       hoerenPlayer.elapsedSec = 0;
@@ -6592,15 +6675,40 @@
         return;
       }
       stopHoerenPlayer(true);
+      const token = ++__ttsSimpleToken;
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "de-DE";
-        utter.rate = rateOverride || ttsRate;
-        const voices = window.speechSynthesis.getVoices();
-        const deVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-        if (deVoice) utter.voice = deVoice;
-        window.speechSynthesis.speak(utter);
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) synth.cancel();
+        if (synth.paused) synth.resume();
+
+        const startSpeak = () => {
+          if (token !== __ttsSimpleToken) return;
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "de-DE";
+          utter.rate = rateOverride || ttsRate;
+          utter.volume = 1;
+          const deVoice = pickGermanVoice();
+          if (deVoice) utter.voice = deVoice;
+          __activeUtterance = utter;
+          utter.onend = () => {
+            if (__activeUtterance === utter) __activeUtterance = null;
+          };
+          utter.onerror = (ev) => {
+            if (__activeUtterance === utter) __activeUtterance = null;
+            const err = ev && ev.error ? String(ev.error) : "";
+            if (err === "canceled" || err === "interrupted") return;
+            showToast("Không phát được giọng đọc (" + (err || "lỗi TTS") + "). Trên iPad hãy tắt Chế độ im lặng.", "warn");
+          };
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
+        };
+
+        if (!IS_IOS_SAFARI && wasBusy) {
+          __ttsSpeakTimer = setTimeout(startSpeak, 60);
+        } else {
+          startSpeak();
+        }
       } catch (e) {
         showToast("Không thể phát âm thanh trên trình duyệt này.", "warn");
       }
