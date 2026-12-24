@@ -6324,6 +6324,7 @@
       if (!task) return;
       if (hoerenPlayer.taskId !== task.id) {
         stopHoerenPlayer(false);
+        hoerenPlayer.useTtsFallback = false;
         const segments = splitAudioSegments(task.audioText);
         const timings = computeHoerenTimings(segments, ttsRate);
         hoerenPlayer.taskId = task.id;
@@ -6543,6 +6544,12 @@
 
     function testDeviceAudio() {
       const beepOk = playTestBeep();
+      const curId = hoerenPlayer.taskId || "h1";
+      const mp3Url = getHoerenMp3Url(curId);
+      if (mp3Url) {
+        setHoerenDiagMsg(`✓ Tiếng bíp: ${beepOk ? "Đã phát" : "Lỗi"} · Bài nghe đang dùng file MP3 giọng Đức chuẩn (${mp3Url}). Hãy bấm "Phát bài nghe" để nghe ngay trên mọi iPad/PC!`, !beepOk);
+        return;
+      }
       if (!("speechSynthesis" in window)) {
         setHoerenDiagMsg(`Tiếng bíp: ${beepOk ? "Đã phát" : "Lỗi"} · ${getAudioDiagSummary("Trình duyệt không có speechSynthesis")}`, true);
         return;
@@ -6580,7 +6587,162 @@
       synth.speak(u);
     }
 
+    const HOEREN_MP3_IDS = new Set(["h1","h1b","h2","h3","h4","h5","h6","h7","h8","h9","h10","h11","h12"]);
+    let __hoerenAudio = null;
+    let __hoerenAudioTaskId = null;
+
+    function getHoerenMp3Url(taskId) {
+      return HOEREN_MP3_IDS.has(taskId) ? `./audio/a2/${taskId}.mp3` : null;
+    }
+
+    function rescaleHoerenSegmentsToDuration(realDuration) {
+      if (!realDuration || !isFinite(realDuration) || realDuration <= 0.5) return;
+      const sumEst = hoerenPlayer.durations.reduce((a, b) => a + b, 0) || realDuration;
+      const ratio = realDuration / sumEst;
+      hoerenPlayer.durations = hoerenPlayer.durations.map(d => Math.round(d * ratio * 100) / 100);
+      const starts = [];
+      let acc = 0;
+      for (const d of hoerenPlayer.durations) {
+        starts.push(Math.round(acc * 100) / 100);
+        acc += d;
+      }
+      hoerenPlayer.starts = starts;
+      hoerenPlayer.totalSec = Math.round(realDuration * 10) / 10;
+    }
+
+    function getHoerenAudioEl() {
+      if (!__hoerenAudio) {
+        const el = new Audio();
+        el.preload = "auto";
+        el.setAttribute("playsinline", "");
+        el.setAttribute("webkit-playsinline", "");
+        el.addEventListener("loadedmetadata", () => {
+          if (__hoerenAudioTaskId === hoerenPlayer.taskId && el.duration && isFinite(el.duration)) {
+            rescaleHoerenSegmentsToDuration(el.duration);
+            updateHoerenPlayerDOM();
+          }
+        });
+        el.addEventListener("timeupdate", () => {
+          if (__hoerenAudioTaskId !== hoerenPlayer.taskId || hoerenPlayer.status !== "playing") return;
+          const t = el.currentTime || 0;
+          if (hoerenPlayer.loopSegment) {
+            const segStart = hoerenPlayer.starts[hoerenPlayer.currentIdx] || 0;
+            const segDur = hoerenPlayer.durations[hoerenPlayer.currentIdx] || 2;
+            if (t >= segStart + segDur) {
+              el.currentTime = segStart;
+              return;
+            }
+          }
+          hoerenPlayer.elapsedSec = t;
+          let activeIdx = 0;
+          for (let i = 0; i < hoerenPlayer.starts.length; i++) {
+            if (hoerenPlayer.starts[i] <= t + 0.15) activeIdx = i;
+          }
+          hoerenPlayer.currentIdx = activeIdx;
+          updateHoerenPlayerDOM();
+        });
+        el.addEventListener("ended", () => {
+          if (__hoerenAudioTaskId !== hoerenPlayer.taskId) return;
+          if (hoerenPlayer.loopSegment) {
+            const segStart = hoerenPlayer.starts[hoerenPlayer.currentIdx] || 0;
+            el.currentTime = segStart;
+            el.play().catch(() => {});
+            return;
+          }
+          hoerenPlayer.status = "idle";
+          hoerenPlayer.elapsedSec = hoerenPlayer.totalSec;
+          updateHoerenPlayerDOM();
+          showToast("Đã phát xong bài nghe! Bấm đoạn bất kỳ để nghe lại.", "success");
+        });
+        el.addEventListener("error", () => {
+          if (__hoerenAudioTaskId !== hoerenPlayer.taskId) return;
+          const failedId = hoerenPlayer.taskId;
+          const failedIdx = hoerenPlayer.currentIdx;
+          if (hoerenPlayer.status === "playing" && failedId) {
+            hoerenPlayer.useTtsFallback = true;
+            setHoerenDiagMsg("⚠ Không tải được file MP3, chuyển sang giọng đọc trình duyệt dự phòng.", true);
+            playHoerenTtsFromSegment(failedId, failedIdx, false, false);
+          }
+        });
+        __hoerenAudio = el;
+      }
+      return __hoerenAudio;
+    }
+
+    function playHoerenMp3AtTime(taskId, startSec) {
+      const url = getHoerenMp3Url(taskId);
+      if (!url) return false;
+      unlockIosAudioSession();
+      const task = HOEREN_TASKS.find(t => t.id === taskId) || HOEREN_TASKS[0];
+      ensureHoerenTaskLoaded(task);
+      clearPendingTtsTimer();
+      clearHoerenTick();
+      if ("speechSynthesis" in window) {
+        try { if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const el = getHoerenAudioEl();
+      const targetRate = ttsRate === 0.75 ? 0.75 : 1.0;
+      const needLoad = __hoerenAudioTaskId !== taskId || !el.src;
+      if (needLoad) {
+        __hoerenAudioTaskId = taskId;
+        el.src = url;
+        el.load();
+      }
+      el.playbackRate = targetRate;
+      const applySeek = () => {
+        if (typeof startSec === "number" && isFinite(startSec)) {
+          const maxT = (el.duration && isFinite(el.duration)) ? Math.max(0, el.duration - 0.1) : Math.max(0, startSec);
+          try { el.currentTime = Math.max(0, Math.min(maxT, startSec)); } catch (e) {}
+        }
+      };
+      if (el.readyState >= 1) {
+        if (el.duration && isFinite(el.duration)) rescaleHoerenSegmentsToDuration(el.duration);
+        applySeek();
+      } else if (typeof startSec === "number" && startSec > 0) {
+        const onReady = () => {
+          el.removeEventListener("loadedmetadata", onReady);
+          if (__hoerenAudioTaskId === taskId) {
+            rescaleHoerenSegmentsToDuration(el.duration);
+            applySeek();
+          }
+        };
+        el.addEventListener("loadedmetadata", onReady);
+      }
+      hoerenPlayer.status = "playing";
+      if (typeof startSec === "number" && isFinite(startSec)) {
+        hoerenPlayer.elapsedSec = Math.max(0, startSec);
+        let activeIdx = 0;
+        for (let i = 0; i < hoerenPlayer.starts.length; i++) {
+          if (hoerenPlayer.starts[i] <= hoerenPlayer.elapsedSec + 0.15) activeIdx = i;
+        }
+        hoerenPlayer.currentIdx = activeIdx;
+      }
+      updateHoerenPlayerDOM();
+      const p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch((err) => {
+          hoerenPlayer.status = "paused";
+          updateHoerenPlayerDOM();
+          setHoerenDiagMsg("⚠ Trình duyệt chặn tự phát MP3 (" + ((err && err.message) || err || "play error") + "). Hãy bấm lại nút Phát bài nghe.", true);
+        });
+      }
+      return true;
+    }
+
     function playHoerenFromSegment(taskId, idx, fromAutoNext = false, skipCustomVoice = false) {
+      if (!hoerenPlayer.useTtsFallback && getHoerenMp3Url(taskId)) {
+        const task = HOEREN_TASKS.find(t => t.id === taskId) || HOEREN_TASKS[0];
+        ensureHoerenTaskLoaded(task);
+        const clampedIdx = Math.max(0, Math.min(hoerenPlayer.segments.length - 1, idx));
+        const startSec = hoerenPlayer.starts[clampedIdx] || 0;
+        hoerenPlayer.currentIdx = clampedIdx;
+        playHoerenMp3AtTime(taskId, startSec);
+        return;
+      }
+      playHoerenTtsFromSegment(taskId, idx, fromAutoNext, skipCustomVoice);
+    }
+
+    function playHoerenTtsFromSegment(taskId, idx, fromAutoNext = false, skipCustomVoice = false) {
       if (!("speechSynthesis" in window)) {
         showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
         return;
@@ -6688,6 +6850,9 @@
         hoerenPlayer.runToken += 1;
         clearPendingTtsTimer();
         clearHoerenTick();
+        if (__hoerenAudio && __hoerenAudioTaskId === taskId) {
+          try { __hoerenAudio.pause(); } catch (e) {}
+        }
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
@@ -6695,6 +6860,11 @@
         updateHoerenPlayerDOM();
         showToast(`Đã tạm dừng tại Đoạn ${hoerenPlayer.currentIdx + 1}. Bấm Tiếp tục để nghe tiếp.`);
       } else {
+        if (!hoerenPlayer.useTtsFallback && getHoerenMp3Url(taskId)) {
+          const resumeSec = (hoerenPlayer.status === "idle" && hoerenPlayer.elapsedSec >= hoerenPlayer.totalSec - 0.3) ? 0 : hoerenPlayer.elapsedSec;
+          playHoerenMp3AtTime(taskId, resumeSec);
+          return;
+        }
         const startIdx = (hoerenPlayer.status === "idle" && hoerenPlayer.elapsedSec >= hoerenPlayer.totalSec - 0.2) ? 0 : hoerenPlayer.currentIdx;
         playHoerenFromSegment(taskId, startIdx);
       }
@@ -6703,6 +6873,14 @@
     function seekHoerenBySeconds(taskId, deltaSec) {
       const task = HOEREN_TASKS.find(t => t.id === taskId) || HOEREN_TASKS[0];
       ensureHoerenTaskLoaded(task);
+      if (!hoerenPlayer.useTtsFallback && getHoerenMp3Url(taskId)) {
+        const cur = (__hoerenAudio && __hoerenAudioTaskId === taskId) ? (__hoerenAudio.currentTime || 0) : hoerenPlayer.elapsedSec;
+        const maxDur = (__hoerenAudio && __hoerenAudioTaskId === taskId && isFinite(__hoerenAudio.duration)) ? __hoerenAudio.duration : hoerenPlayer.totalSec;
+        const nextSec = Math.max(0, Math.min(Math.max(0, maxDur - 0.2), cur + deltaSec));
+        playHoerenMp3AtTime(taskId, nextSec);
+        showToast(`${deltaSec < 0 ? "Lùi 10s" : "Tua tới 10s"} → ${formatAudioTime(nextSec)}`);
+        return;
+      }
       const targetSec = Math.max(0, Math.min(hoerenPlayer.totalSec - 0.1, hoerenPlayer.elapsedSec + deltaSec));
       let targetIdx = 0;
       for (let i = 0; i < hoerenPlayer.starts.length; i++) {
@@ -6720,6 +6898,11 @@
     function seekHoerenToSec(taskId, secVal) {
       const task = HOEREN_TASKS.find(t => t.id === taskId) || HOEREN_TASKS[0];
       ensureHoerenTaskLoaded(task);
+      if (!hoerenPlayer.useTtsFallback && getHoerenMp3Url(taskId)) {
+        const targetSec = Math.max(0, Math.min(hoerenPlayer.totalSec || 999, Number(secVal) || 0));
+        playHoerenMp3AtTime(taskId, targetSec);
+        return;
+      }
       const targetSec = Math.max(0, Math.min(hoerenPlayer.totalSec, Number(secVal) || 0));
       let targetIdx = 0;
       for (let i = 0; i < hoerenPlayer.starts.length; i++) {
@@ -6743,6 +6926,9 @@
       __ttsSimpleToken += 1;
       clearPendingTtsTimer();
       clearHoerenTick();
+      if (__hoerenAudio) {
+        try { __hoerenAudio.pause(); __hoerenAudio.currentTime = 0; } catch (e) {}
+      }
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -11980,6 +12166,13 @@
     function toggleTranscript(id) { state.showTranscript[id] = !state.showTranscript[id]; saveState(); renderApp(); }
     function setTtsRate(r) {
       ttsRate = r;
+      const targetRate = r === 0.75 ? 0.75 : 1.0;
+      if (__hoerenAudio && __hoerenAudioTaskId === hoerenPlayer.taskId && !hoerenPlayer.useTtsFallback && getHoerenMp3Url(hoerenPlayer.taskId)) {
+        try { __hoerenAudio.playbackRate = targetRate; } catch (e) {}
+        renderApp();
+        showToast(`Đã chỉnh tốc độ nghe: ${r === 0.75 ? '0.75x (Chậm)' : '1.0x (Chuẩn)'}`);
+        return;
+      }
       const wasPlaying = hoerenPlayer.status === "playing";
       const curTaskId = hoerenPlayer.taskId;
       const curIdx = hoerenPlayer.currentIdx;

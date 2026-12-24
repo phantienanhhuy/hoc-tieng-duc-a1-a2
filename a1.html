@@ -1500,14 +1500,18 @@
                   <button type="button" onclick="setRate(0.95)" class="px-2.5 py-1 rounded text-xs font-bold ${ttsRate !== 0.75 ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">1.0x Chuẩn</button>
                 </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="speakDE('${escJsAttr(task.audioText)}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
-                  <i data-lucide="play" class="w-4 h-4"></i> Nghe bài đọc tiếng Đức
-                </button>
-                <button type="button" onclick="stopDE()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">Dừng</button>
-                <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
-                  ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
-                </button>
+              <div class="space-y-3">
+                <audio id="a1-hoeren-audio" src="./audio/a1/${task.id}.mp3" controls playsinline preload="metadata" class="w-full h-10 rounded-lg" onloadedmetadata="this.playbackRate=${ttsRate === 0.75 ? 0.75 : 1.0}"></audio>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="seekA1Hoeren(-10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">-10s</button>
+                  <button type="button" onclick="toggleA1HoerenPlay()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4"></i> Phát / Dừng (MP3 Đức chuẩn)
+                  </button>
+                  <button type="button" onclick="seekA1Hoeren(10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">+10s</button>
+                  <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
+                    ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
+                  </button>
+                </div>
               </div>
               ${showTr ? `
                 <div class="p-4 rounded-xl bg-black/40 border border-slate-700 text-xs sm:text-sm space-y-2 animate-fade">
@@ -4046,10 +4050,38 @@
       showToast(cnt === "auto" ? "Đã bật chế độ Tự động tăng số câu theo từng đêm!" : `Đã đổi số câu ôn sang ${cnt} câu.`);
     }
 
+    function unlockA1Audio() {
+      try {
+        if (typeof navigator !== "undefined" && navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+    }
+    function toggleA1HoerenPlay() {
+      unlockA1Audio();
+      const el = document.getElementById("a1-hoeren-audio");
+      if (!el) return;
+      el.playbackRate = ttsRate === 0.75 ? 0.75 : 1.0;
+      if (el.paused) el.play().catch(() => {});
+      else el.pause();
+    }
+    function seekA1Hoeren(delta) {
+      unlockA1Audio();
+      const el = document.getElementById("a1-hoeren-audio");
+      if (!el) return;
+      el.currentTime = Math.max(0, Math.min(el.duration || 999, (el.currentTime || 0) + delta));
+      if (el.paused) el.play().catch(() => {});
+    }
     function selectHoeren(id) { stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
     function selectLesen(id) { stopDE(); state.selectedLesen = id; saveState(); renderApp(); }
     function toggleTr(id) { state.showTranscript[id] = !state.showTranscript[id]; saveState(); renderApp(); }
-    function setRate(r) { ttsRate = r; renderApp(); showToast(`Tốc độ giọng đọc: ${r === 0.75 ? '0.75x (Chậm)' : '1.0x (Chuẩn)'}`); }
+    function setRate(r) {
+      ttsRate = r;
+      const el = document.getElementById("a1-hoeren-audio");
+      if (el) el.playbackRate = r === 0.75 ? 0.75 : 1.0;
+      renderApp();
+      showToast(`Tốc độ giọng đọc: ${r === 0.75 ? '0.75x (Chậm)' : '1.0x (Chuẩn)'}`);
+    }
     function pickQuiz(qId, oIdx) { state.quizAnswers[qId] = oIdx; saveState(); renderApp(); }
 
     function updateFormVal(id, val) { state.formValues[id] = val; saveState(); }
