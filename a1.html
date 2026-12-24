@@ -843,6 +843,11 @@
         showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
         return;
       }
+      try {
+        if (typeof navigator !== "undefined" && navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
       if (__ttsSpeakTimer) { clearTimeout(__ttsSpeakTimer); __ttsSpeakTimer = null; }
       const token = ++__ttsToken;
       try {

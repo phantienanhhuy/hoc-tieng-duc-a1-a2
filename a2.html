@@ -6483,11 +6483,109 @@
       }
     }
 
-    function playHoerenFromSegment(taskId, idx, fromAutoNext = false) {
+    function unlockIosAudioSession() {
+      try {
+        if (typeof navigator !== "undefined" && navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!window.__ttsUnlockCtx) window.__ttsUnlockCtx = new AC();
+          const ctx = window.__ttsUnlockCtx;
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTestBeep() {
+      unlockIosAudioSession();
+      try {
+        const ctx = window.__ttsUnlockCtx || new (window.AudioContext || window.webkitAudioContext)();
+        window.__ttsUnlockCtx = ctx;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 523.25;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.3);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getAudioDiagSummary(extra) {
+      const inIframe = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+      const voices = refreshTtsVoices();
+      const deVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+      const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+      const ua = (navigator.userAgent || "");
+      const browserTag = /Zalo/i.test(ua) ? "Zalo" : /FBAN|FBAV|Messenger/i.test(ua) ? "Facebook/Messenger" : /CriOS/i.test(ua) ? "Chrome iOS" : /Safari/i.test(ua) && !/Chrome|Edg/i.test(ua) ? "Safari" : "Browser";
+      const audioSess = (navigator.audioSession && navigator.audioSession.type) ? navigator.audioSession.type : "n/a";
+      return `${browserTag}${IS_IOS_SAFARI ? " (iPad/iOS)" : ""} · iframe: ${inIframe ? "Có" : "Không"} · audioSession: ${audioSess} · Giọng: ${voices.length} (DE: ${deVoices.length}) · TTS: ${synth ? `speaking=${synth.speaking}, pending=${synth.pending}, paused=${synth.paused}` : "KHÔNG hỗ trợ"}${extra ? " · " + extra : ""}`;
+    }
+
+    function setHoerenDiagMsg(text, isWarn = false) {
+      const box = document.getElementById("hoeren-diag-box");
+      if (!box) return;
+      box.className = `text-[11px] rounded-xl px-3 py-2 border leading-relaxed ${isWarn ? "bg-amber-500/20 border-amber-300/50 text-amber-100" : "bg-black/25 border-white/15 text-blue-100"}`;
+      box.textContent = text;
+      box.classList.remove("hidden");
+    }
+
+    function testDeviceAudio() {
+      const beepOk = playTestBeep();
+      if (!("speechSynthesis" in window)) {
+        setHoerenDiagMsg(`Tiếng bíp: ${beepOk ? "Đã phát" : "Lỗi"} · ${getAudioDiagSummary("Trình duyệt không có speechSynthesis")}`, true);
+        return;
+      }
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused) synth.resume();
+      const startMs = Date.now();
+      let started = false;
+      const u = new SpeechSynthesisUtterance("Hallo, das ist ein Test.");
+      u.lang = "de-DE";
+      u.rate = ttsRate;
+      u.volume = 1;
+      const deVoice = pickGermanVoice();
+      if (deVoice) u.voice = deVoice;
+      __activeUtterance = u;
+      u.onstart = () => {
+        started = true;
+        setHoerenDiagMsg(`✓ Đã phát tiếng bíp (${beepOk ? "OK" : "Lỗi"}) & đang đọc thử (${deVoice ? deVoice.name : "giọng mặc định de-DE"}) · ${getAudioDiagSummary("")}`, false);
+      };
+      u.onend = () => {
+        if (__activeUtterance === u) __activeUtterance = null;
+        const dt = Date.now() - startMs;
+        if (!started && dt < 200) {
+          setHoerenDiagMsg(`⚠ Tiếng bíp: ${beepOk ? "Đã phát" : "Lỗi"}, nhưng giọng đọc kết thúc ngay sau ${dt}ms (không phát tiếng). Hãy kiểm tra giọng Tiếng Đức trong iPad Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói, tắt Chế độ im lặng, hoặc mở trang riêng ngoài Zalo/iframe. [${getAudioDiagSummary("")}]`, true);
+        } else {
+          setHoerenDiagMsg(`✓ Kiểm tra xong sau ${(dt / 1000).toFixed(1)}s. ${beepOk ? "Nếu bạn nghe tiếng bíp nhưng không nghe giọng nói → lỗi giọng TTS." : ""} [${getAudioDiagSummary("")}]`, false);
+        }
+      };
+      u.onerror = (ev) => {
+        if (__activeUtterance === u) __activeUtterance = null;
+        setHoerenDiagMsg(`⚠ Lỗi TTS: ${(ev && ev.error) || "unknown"} · Tiếng bíp: ${beepOk ? "Đã phát" : "Lỗi"} · [${getAudioDiagSummary("")}]`, true);
+      };
+      setHoerenDiagMsg(`Đang kiểm tra loa (đã gửi tiếng bíp: ${beepOk ? "OK" : "Lỗi"})... [${getAudioDiagSummary("")}]`, false);
+      synth.speak(u);
+    }
+
+    function playHoerenFromSegment(taskId, idx, fromAutoNext = false, skipCustomVoice = false) {
       if (!("speechSynthesis" in window)) {
         showToast("Trình duyệt không hỗ trợ đọc giọng nói TTS.", "warn");
         return;
       }
+      unlockIosAudioSession();
       const task = HOEREN_TASKS.find(t => t.id === taskId) || HOEREN_TASKS[0];
       ensureHoerenTaskLoaded(task);
       const clampedIdx = Math.max(0, Math.min(hoerenPlayer.segments.length - 1, idx));
@@ -6508,23 +6606,43 @@
         }
         if (synth.paused) synth.resume();
 
+        const segText = hoerenPlayer.segments[clampedIdx] || "";
         const startSpeak = () => {
           if (hoerenPlayer.runToken !== token || hoerenPlayer.status !== "playing") return;
-          const utter = new SpeechSynthesisUtterance(hoerenPlayer.segments[clampedIdx]);
+          const utter = new SpeechSynthesisUtterance(segText);
           utter.lang = "de-DE";
           utter.rate = ttsRate;
           utter.volume = 1;
-          const deVoice = pickGermanVoice();
+          const deVoice = skipCustomVoice ? null : pickGermanVoice();
           if (deVoice) utter.voice = deVoice;
           __activeUtterance = utter;
+
+          const startMs = Date.now();
+          let gotStart = false;
+          utter.onstart = () => { gotStart = true; };
 
           utter.onend = () => {
             if (__activeUtterance === utter) __activeUtterance = null;
             if (hoerenPlayer.runToken !== token || hoerenPlayer.status !== "playing") return;
+            const elapsedMs = Date.now() - startMs;
+            // Detect fake/instant completion (< 180ms without onstart on real text)
+            if (!gotStart && elapsedMs < 180 && segText.trim().length > 6) {
+              if (!skipCustomVoice && deVoice) {
+                playHoerenFromSegment(taskId, clampedIdx, true, true);
+                return;
+              }
+              clearHoerenTick();
+              hoerenPlayer.status = "paused";
+              updateHoerenPlayerDOM();
+              const msg = `Giọng đọc bị trình duyệt bỏ qua sau ${elapsedMs}ms (${getAudioDiagSummary("")}). Bấm "Test loa" để kiểm tra, tắt Chế độ im lặng trên iPad, hoặc bấm "Mở riêng (không iframe)".`;
+              setHoerenDiagMsg("⚠ " + msg, true);
+              showToast("Thiết bị chưa phát được giọng đọc — xem chẩn đoán bên dưới nút Phát.", "warn");
+              return;
+            }
             if (hoerenPlayer.loopSegment) {
-              playHoerenFromSegment(taskId, clampedIdx, true);
+              playHoerenFromSegment(taskId, clampedIdx, true, skipCustomVoice);
             } else if (clampedIdx + 1 < hoerenPlayer.segments.length) {
-              playHoerenFromSegment(taskId, clampedIdx + 1, true);
+              playHoerenFromSegment(taskId, clampedIdx + 1, true, skipCustomVoice);
             } else {
               clearHoerenTick();
               hoerenPlayer.status = "idle";
@@ -6541,7 +6659,9 @@
             clearHoerenTick();
             hoerenPlayer.status = "paused";
             updateHoerenPlayerDOM();
-            showToast("Không phát được giọng đọc (" + (err || "lỗi TTS") + "). Trên iPad hãy tắt Chế độ im lặng (biểu tượng chuông) và tăng âm lượng.", "warn");
+            const msg = `Không phát được giọng đọc (${err || "lỗi TTS"}). ${getAudioDiagSummary("")}`;
+            setHoerenDiagMsg("⚠ " + msg, true);
+            showToast("Không phát được giọng đọc (" + (err || "lỗi TTS") + "). Xem chi tiết bên dưới nút Phát.", "warn");
           };
           if (synth.paused) synth.resume();
           synth.speak(utter);
@@ -6675,6 +6795,7 @@
         return;
       }
       stopHoerenPlayer(true);
+      unlockIosAudioSession();
       const token = ++__ttsSimpleToken;
       try {
         const synth = window.speechSynthesis;
@@ -8928,6 +9049,18 @@
                       <i data-lucide="file-text" class="w-4 h-4"></i> ${showTr ? "Ẩn lời thoại" : "Xem Transkript & Dịch"}
                     </button>
                   </div>
+
+                  <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <button type="button" onclick="testDeviceAudio()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 font-semibold flex items-center gap-1">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Test loa / chẩn đoán iPad
+                    </button>
+                    ${(() => { try { return window.top !== window.self; } catch (e) { return true; } })() ? `
+                      <a href="./a2.html" target="_top" class="px-2.5 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 font-semibold border border-sky-400/30">
+                        Mở riêng trang Nghe (không iframe)
+                      </a>
+                    ` : ""}
+                  </div>
+                  <div id="hoeren-diag-box" class="hidden"></div>
 
                   <div class="space-y-1.5 pt-1 border-t border-white/10">
                     <div class="text-[11px] font-semibold text-blue-200">Bấm vào từng đoạn để nghe ngay phần bạn muốn (không cần nghe lại từ đầu):</div>
