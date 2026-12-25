@@ -2811,8 +2811,8 @@
                 <button type="button" onclick="speakDE('${escJsAttr((FORMULAR_EXERCISE.scenarioDe || '').replace(/\*\*/g, ''))}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 text-xs font-bold">🔊 Nghe đọc đề tiếng Đức</button>
               </div>
               <p class="text-sm text-white leading-relaxed">${(FORMULAR_EXERCISE.scenarioDe || FORMULAR_EXERCISE.scenario).replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
-              <details open class="rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-xs text-slate-300">
-                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Bản dịch tiếng Việt đề bài (bấm để ẩn khi tự luyện đọc hiểu)</summary>
+              <details class="rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-xs text-slate-300">
+                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Xem bản dịch tiếng Việt đề bài (mặc định ẩn để tự luyện đọc hiểu)</summary>
                 <p class="mt-1.5 pt-1.5 border-t border-slate-800 leading-relaxed">${FORMULAR_EXERCISE.scenario.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')}</p>
               </details>
             </div>
@@ -2858,8 +2858,8 @@
                 }).join("")}
               </div>
               ${p.examHintDe ? `<div class="pt-2 border-t border-slate-800 text-xs italic text-slate-400">${escHtmlText(p.examHintDe)}</div>` : ''}
-              <details open class="rounded-lg bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300">
-                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Bản dịch tiếng Việt đề bài (bấm để ẩn khi muốn tự luyện đọc hiểu tiếng Đức)</summary>
+              <details class="rounded-lg bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300">
+                <summary class="cursor-pointer font-bold text-amber-300 select-none hover:underline">🇻🇳 Xem bản dịch tiếng Việt đề bài (mặc định ẩn để tự luyện đọc hiểu)</summary>
                 <div class="mt-2 pt-2 border-t border-slate-800 space-y-1.5 leading-relaxed">
                   <p class="text-slate-200">${escHtmlText(p.scenario)}</p>
                   <ul class="list-disc pl-5 space-y-1 text-slate-300">
@@ -2869,14 +2869,14 @@
               </details>
             </div>
 
-            <div>
-              <div class="text-xs font-bold text-slate-400 mb-2">Bấm mẫu câu Redemittel chuẩn A1 để chèn nhanh:</div>
-              <div class="flex flex-wrap gap-1.5">
+            <details class="rounded-xl bg-slate-900/70 border border-slate-800 px-3.5 py-2.5">
+              <summary class="cursor-pointer text-xs font-bold text-sky-300 select-none hover:underline">💡 Xem gợi ý mẫu câu Redemittel chuẩn A1 (mặc định ẩn)</summary>
+              <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-slate-800">
                 ${p.redemittel.map(r => `
                   <button type="button" onclick="insertA1Redemittel('${escJsAttr(p.id)}', '${escJsAttr(r)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700">+ ${r}</button>
                 `).join("")}
               </div>
-            </div>
+            </details>
 
             <!-- Photo Upload for Handwritten Paper Essay (Dark Mode) -->
             ${(() => {

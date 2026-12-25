@@ -10467,10 +10467,10 @@
                   ${p.examHintDe ? `<div class="pt-2 border-t border-slate-100 text-xs italic font-semibold text-slate-600">${escHtmlText(p.examHintDe)}</div>` : ''}
                 </div>
 
-                <!-- Collapsible Vietnamese Translation Below -->
-                <details open class="rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800">
+                <!-- Collapsible Vietnamese Translation Below (hidden by default) -->
+                <details class="rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800">
                   <summary class="cursor-pointer font-extrabold text-amber-900 select-none hover:underline">
-                    🇻🇳 Bản dịch tiếng Việt đề bài (bấm để ẩn khi muốn tự luyện đọc hiểu tiếng Đức)
+                    🇻🇳 Xem bản dịch tiếng Việt đề bài (mặc định ẩn để tự luyện đọc hiểu)
                   </summary>
                   <div class="mt-2 pt-2 border-t border-amber-200/70 space-y-1.5 leading-relaxed">
                     <p class="font-medium text-slate-800">${escHtmlText(p.scenario)}</p>
@@ -10481,18 +10481,18 @@
                 </details>
               </div>
 
-            <!-- Redemittel Quick Insert -->
-            <div>
-              <div class="text-xs font-bold text-slate-600 mb-2">Bấm vào mẫu câu Redemittel để chèn nhanh vào bài viết:</div>
-              <div class="flex flex-wrap gap-1.5">
+            <!-- Redemittel Quick Insert (hidden by default) -->
+            <details class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+              <summary class="cursor-pointer text-xs font-bold text-blue-900 select-none hover:underline">💡 Xem gợi ý mẫu câu Redemittel chuẩn A2 (mặc định ẩn)</summary>
+              <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-slate-200">
                 ${p.redemittel.map(r => `
                   <button type="button" onclick="insertRedemittel('${escJsAttr(p.id)}', '${escJsAttr(r)}')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-blue-900 text-slate-700 text-xs font-medium transition border border-slate-200">
+                    class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-100 hover:text-blue-900 text-slate-700 text-xs font-medium transition border border-slate-200">
                     + ${r}
                   </button>
                 `).join("")}
               </div>
-            </div>
+            </details>
 
             <!-- Photo Upload for Handwritten Paper Essay -->
             ${(() => {
