@@ -1999,11 +1999,55 @@
       return `${vals.length}/${total} câu đã chấm · Điểm TB: ${avg}%`;
     }
 
+    function formatDictSavedTime() {
+      try {
+        return new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setA1DictBadge(badgeId, text, tone) {
+      const el = document.getElementById(badgeId);
+      if (!el) return;
+      el.textContent = text;
+      el.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+        tone === "graded"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : tone === "saved"
+            ? "bg-sky-500/15 text-sky-300 border-sky-500/35"
+            : "bg-slate-900 text-slate-500 border-slate-700"
+      }`;
+    }
+
+    function getA1DictBadgeInfo(grade, savedAt, val) {
+      if (grade && typeof grade.score === "number") {
+        return { text: `✓ Đã lưu · ${grade.score}%${grade.savedAt ? " (" + grade.savedAt + ")" : ""}`, tone: "graded" };
+      }
+      if (String(val || "").trim()) {
+        return { text: `✓ Đã lưu nháp${savedAt ? " " + savedAt : ""}`, tone: "saved" };
+      }
+      return { text: "Tự lưu khi gõ", tone: "idle" };
+    }
+
     function updateA1DictDraft(taskId, idx, val) {
       if (!state.hoerenDictation || typeof state.hoerenDictation !== "object") state.hoerenDictation = {};
       if (!state.hoerenDictation[taskId]) state.hoerenDictation[taskId] = {};
       state.hoerenDictation[taskId][idx] = val;
+      if (!state.hoerenDictationSaved || typeof state.hoerenDictationSaved !== "object") state.hoerenDictationSaved = {};
+      if (!state.hoerenDictationSaved[taskId]) state.hoerenDictationSaved[taskId] = {};
+      const t = formatDictSavedTime();
+      state.hoerenDictationSaved[taskId][idx] = t;
       saveState();
+      setA1DictBadge(`a1-dict-badge-${taskId}-${idx}`, val.trim() ? `✓ Đã lưu nháp ${t}` : "Tự lưu khi gõ", val.trim() ? "saved" : "idle");
+    }
+
+    function autoSaveA1DictOnBlur(taskId, idx) {
+      const draft = (state.hoerenDictation && state.hoerenDictation[taskId] && state.hoerenDictation[taskId][idx]) || "";
+      if (!draft.trim()) return;
+      const existing = state.hoerenDictationGrades && state.hoerenDictationGrades[taskId] && state.hoerenDictationGrades[taskId][idx];
+      if (existing && existing.lastDraft === draft.trim()) return;
+      gradeA1DictSentence(taskId, idx, true);
     }
 
     function playA1DictSentence(taskId, idx) {
@@ -2012,13 +2056,15 @@
       if (sents[idx]) speakDE(sents[idx]);
     }
 
-    function gradeA1DictSentence(taskId, idx) {
+    function gradeA1DictSentence(taskId, idx, silent = false) {
       const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
       const sents = getA1DictationSentences(task.audioText);
       const target = sents[idx];
       if (!target) return;
       const draft = (state.hoerenDictation && state.hoerenDictation[taskId] && state.hoerenDictation[taskId][idx]) || "";
       const grade = gradeDictationSentence(draft, target);
+      grade.savedAt = formatDictSavedTime();
+      grade.lastDraft = draft.trim();
       if (!state.hoerenDictationGrades || typeof state.hoerenDictationGrades !== "object") state.hoerenDictationGrades = {};
       if (!state.hoerenDictationGrades[taskId]) state.hoerenDictationGrades[taskId] = {};
       state.hoerenDictationGrades[taskId][idx] = grade;
@@ -2027,7 +2073,8 @@
       if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
       const sum = document.getElementById(`a1-dict-summary-${taskId}`);
       if (sum) sum.textContent = getA1DictSummaryText(taskId, sents.length);
-      showToast(`Câu ${idx + 1}: ${grade.score}%`, grade.score >= 75 ? "info" : "warn");
+      setA1DictBadge(`a1-dict-badge-${taskId}-${idx}`, `✓ Đã lưu · ${grade.score}% (${grade.savedAt})`, "graded");
+      if (!silent) showToast(`Câu ${idx + 1}: ${grade.score}% (đã tự lưu)`, grade.score >= 75 ? "info" : "warn");
     }
 
     function gradeAllA1Dict(taskId) {
@@ -2120,7 +2167,10 @@
               return `
                 <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                      ${(() => { const bi = getA1DictBadgeInfo(g, (state.hoerenDictationSaved && state.hoerenDictationSaved[task.id] && state.hoerenDictationSaved[task.id][idx]) || "", val); const cls = bi.tone === "graded" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : bi.tone === "saved" ? "bg-sky-500/15 text-sky-300 border-sky-500/35" : "bg-slate-900 text-slate-500 border-slate-700"; return `<span id="a1-dict-badge-${task.id}-${idx}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${cls}">${bi.text}</span>`; })()}
+                    </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <button type="button" onclick="playA1DictSentence('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold">🔊 Nghe câu</button>
                       <button type="button" onclick="toggleA1DictHint('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold">💡 Gợi ý</button>
@@ -2133,6 +2183,7 @@
                   <textarea id="a1-dict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA1DictDraft('${task.id}', ${idx}, this.value)"
+                    onblur="autoSaveA1DictOnBlur('${task.id}', ${idx})"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1DictSentence('${task.id}', ${idx}); }"
                     class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm text-white placeholder-slate-500">${escHtmlText(val)}</textarea>
                   <div id="a1-dict-ans-${task.id}-${idx}" class="${showAns ? '' : 'hidden'} text-xs text-amber-200 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1.5"><strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sent)}</div>
@@ -2340,16 +2391,31 @@
       if (!state.lesenDictation || typeof state.lesenDictation !== "object") state.lesenDictation = {};
       if (!state.lesenDictation[taskId]) state.lesenDictation[taskId] = {};
       state.lesenDictation[taskId][idx] = val;
+      if (!state.lesenDictationSaved || typeof state.lesenDictationSaved !== "object") state.lesenDictationSaved = {};
+      if (!state.lesenDictationSaved[taskId]) state.lesenDictationSaved[taskId] = {};
+      const t = formatDictSavedTime();
+      state.lesenDictationSaved[taskId][idx] = t;
       saveState();
+      setA1DictBadge(`a1-ldict-badge-${taskId}-${idx}`, val.trim() ? `✓ Đã lưu nháp ${t}` : "Tự lưu khi gõ", val.trim() ? "saved" : "idle");
     }
 
-    function gradeA1LesenDictSentence(taskId, idx) {
+    function autoSaveA1LesenDictOnBlur(taskId, idx) {
+      const draft = (state.lesenDictation && state.lesenDictation[taskId] && state.lesenDictation[taskId][idx]) || "";
+      if (!draft.trim()) return;
+      const existing = state.lesenDictationGrades && state.lesenDictationGrades[taskId] && state.lesenDictationGrades[taskId][idx];
+      if (existing && existing.lastDraft === draft.trim()) return;
+      gradeA1LesenDictSentence(taskId, idx, true);
+    }
+
+    function gradeA1LesenDictSentence(taskId, idx, silent = false) {
       const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
       const sents = getA1LesenSentences(task);
       const target = sents[idx];
       if (!target) return;
       const draft = (state.lesenDictation && state.lesenDictation[taskId] && state.lesenDictation[taskId][idx]) || "";
       const grade = gradeDictationSentence(draft, target);
+      grade.savedAt = formatDictSavedTime();
+      grade.lastDraft = draft.trim();
       if (!state.lesenDictationGrades || typeof state.lesenDictationGrades !== "object") state.lesenDictationGrades = {};
       if (!state.lesenDictationGrades[taskId]) state.lesenDictationGrades[taskId] = {};
       state.lesenDictationGrades[taskId][idx] = grade;
@@ -2358,7 +2424,8 @@
       if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
       const sum = document.getElementById(`a1-ldict-summary-${taskId}`);
       if (sum) sum.textContent = getA1LesenDictSummaryText(taskId, sents.length);
-      showToast(`Câu ${idx + 1}: ${grade.score}%`, grade.score >= 75 ? "info" : "warn");
+      setA1DictBadge(`a1-ldict-badge-${taskId}-${idx}`, `✓ Đã lưu · ${grade.score}% (${grade.savedAt})`, "graded");
+      if (!silent) showToast(`Câu ${idx + 1}: ${grade.score}% (đã tự lưu)`, grade.score >= 75 ? "info" : "warn");
     }
 
     function gradeAllA1LesenDict(taskId) {
@@ -2451,7 +2518,10 @@
               return `
                 <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                      ${(() => { const bi = getA1DictBadgeInfo(g, (state.lesenDictationSaved && state.lesenDictationSaved[task.id] && state.lesenDictationSaved[task.id][idx]) || "", val); const cls = bi.tone === "graded" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : bi.tone === "saved" ? "bg-sky-500/15 text-sky-300 border-sky-500/35" : "bg-slate-900 text-slate-500 border-slate-700"; return `<span id="a1-ldict-badge-${task.id}-${idx}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${cls}">${bi.text}</span>`; })()}
+                    </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <button type="button" onclick="playA1LesenFromSegment('${task.id}', ${idx}, true)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold">🔊 Nghe câu</button>
                       <button type="button" onclick="toggleA1LesenDictHint('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold">💡 Gợi ý</button>
@@ -2464,6 +2534,7 @@
                   <textarea id="a1-ldict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA1LesenDictDraft('${task.id}', ${idx}, this.value)"
+                    onblur="autoSaveA1LesenDictOnBlur('${task.id}', ${idx})"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1LesenDictSentence('${task.id}', ${idx}); }"
                     class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm text-white placeholder-slate-500">${escHtmlText(val)}</textarea>
                   <div id="a1-ldict-ans-${task.id}-${idx}" class="${showAns ? '' : 'hidden'} text-xs text-amber-200 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1.5"><strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sent)}</div>

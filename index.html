@@ -2271,7 +2271,7 @@ service cloud.firestore {
       const acct = getActiveAccount();
       if (!cfg.autoSync || !isOnlineSignedIn(cfg) || acct.remoteUserId !== cfg.session.uid) return;
       clearTimeout(onlineAutoSyncTimer);
-      onlineAutoSyncTimer = setTimeout(() => pushToOnline(true), 4000);
+      onlineAutoSyncTimer = setTimeout(() => pushToOnline(true), 1500);
     }
 
     // =========================================================================
