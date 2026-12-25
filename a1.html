@@ -710,6 +710,8 @@
         selectedHoeren: "ah1",
         selectedLesen: "al1",
         showTranscript: {},
+        hoerenDictation: {},
+        hoerenDictationGrades: {},
         quizAnswers: {},
         formValues: {},
         formChecked: false,
@@ -1537,6 +1539,344 @@
               ` : ""}
             </div>
             <div class="space-y-4">${renderQuizList(task.questions)}</div>
+            ${renderA1DictationSection(task)}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DICTATION (CHÉP CHÍNH TẢ) MODULE — A1 HÖREN
+    // =========================================================================
+    let a1DictUi = { reveal: {}, hint: {}, open: {} };
+
+    function getA1DictationSentences(audioText) {
+      if (!audioText) return [];
+      const cleaned = audioText.replace(/\s*\.\.\.\s*/g, " ").replace(/\s+/g, " ").trim();
+      const raw = cleaned.split(/(?<=[.!?])\s+|\s+–\s+/g).map(s => s.trim()).filter(Boolean);
+      const out = [];
+      for (const s of raw) {
+        const stripped = s.replace(/^Nummer\s+\d+\s*:\s*/i, "").trim();
+        if (stripped && /[A-Za-zÄÖÜäöüß0-9]/.test(stripped)) out.push(stripped);
+      }
+      return out.length ? out : [cleaned];
+    }
+
+    function cleanDictWord(w) {
+      return String(w || "")
+        .replace(/^[\s.,!?;:"„“‚‘'()\[\]…–—-]+|[\s.,!?;:"„“‚‘'()\[\]…–—-]+$/g, "")
+        .trim();
+    }
+
+    function foldGermanWord(w) {
+      return w.toLowerCase()
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+    }
+
+    function dictLevenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function buildDictHint(sentence) {
+      const words = sentence.split(/\s+/).filter(Boolean);
+      const masked = words.map(w => {
+        const c = cleanDictWord(w);
+        if (!c) return w;
+        if (/^\d+$/.test(c)) return c.length <= 2 ? c[0] + "_" : c[0] + "_".repeat(c.length - 1);
+        return c[0] + "_".repeat(Math.max(1, c.length - 1));
+      });
+      return `${words.length} từ · ${masked.join(" ")}`;
+    }
+
+    function gradeDictationSentence(userInput, targetSentence) {
+      const userTokens = String(userInput || "").trim().split(/\s+/).map(cleanDictWord).filter(Boolean);
+      const targetTokens = String(targetSentence || "").trim().split(/\s+/).map(cleanDictWord).filter(Boolean);
+      if (!targetTokens.length) return { score: 0, exact: 0, near: 0, missing: 0, wrong: 0, extra: 0, tokens: [], tips: [] };
+      if (!userTokens.length) {
+        return {
+          score: 0, exact: 0, near: 0, missing: targetTokens.length, wrong: 0, extra: 0,
+          tokens: targetTokens.map(t => ({ status: "missing", target: t, user: "" })),
+          tips: ["Bạn chưa nhập câu nào — bấm nút Nghe rồi gõ lại nhé."]
+        };
+      }
+
+      const eqKey = (w) => foldGermanWord(w);
+      const m = userTokens.length, n = targetTokens.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (eqKey(userTokens[i]) === eqKey(targetTokens[j])) dp[i][j] = 1 + dp[i + 1][j + 1];
+          else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+
+      const aligned = [];
+      let i = 0, j = 0;
+      const pendingU = [], pendingT = [];
+      const flushPending = () => {
+        const pairs = Math.min(pendingU.length, pendingT.length);
+        for (let k = 0; k < pairs; k++) {
+          const u = pendingU[k], t = pendingT[k];
+          const ul = foldGermanWord(u), tl = foldGermanWord(t);
+          const dist = dictLevenshtein(ul, tl);
+          const maxNear = tl.length >= 8 ? 2 : tl.length >= 4 ? 1 : 0;
+          if (dist <= maxNear && maxNear > 0) {
+            aligned.push({ status: "near", user: u, target: t, reason: "typo" });
+          } else {
+            aligned.push({ status: "wrong", user: u, target: t, reason: "wrong" });
+          }
+        }
+        for (let k = pairs; k < pendingU.length; k++) aligned.push({ status: "extra", user: pendingU[k], target: "" });
+        for (let k = pairs; k < pendingT.length; k++) aligned.push({ status: "missing", user: "", target: pendingT[k] });
+        pendingU.length = 0;
+        pendingT.length = 0;
+      };
+
+      while (i < m && j < n) {
+        if (eqKey(userTokens[i]) === eqKey(targetTokens[j])) {
+          flushPending();
+          const u = userTokens[i], t = targetTokens[j];
+          if (u === t) aligned.push({ status: "exact", user: u, target: t });
+          else if (u.toLowerCase() === t.toLowerCase()) aligned.push({ status: "near", user: u, target: t, reason: "case" });
+          else aligned.push({ status: "near", user: u, target: t, reason: "umlaut" });
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          pendingU.push(userTokens[i]); i++;
+        } else {
+          pendingT.push(targetTokens[j]); j++;
+        }
+      }
+      while (i < m) { pendingU.push(userTokens[i]); i++; }
+      while (j < n) { pendingT.push(targetTokens[j]); j++; }
+      flushPending();
+
+      let exact = 0, near = 0, missing = 0, wrong = 0, extra = 0;
+      let hasCase = false, hasUmlaut = false, hasTypo = false;
+      for (const tok of aligned) {
+        if (tok.status === "exact") exact++;
+        else if (tok.status === "near") {
+          near++;
+          if (tok.reason === "case") hasCase = true;
+          else if (tok.reason === "umlaut") hasUmlaut = true;
+          else hasTypo = true;
+        } else if (tok.status === "missing") missing++;
+        else if (tok.status === "wrong") wrong++;
+        else if (tok.status === "extra") extra++;
+      }
+
+      const rawScore = Math.max(0, exact + near * 0.7 - extra * 0.25);
+      const score = Math.max(0, Math.min(100, Math.round((rawScore / targetTokens.length) * 100)));
+      const tips = [];
+      if (score === 100 && !near && !extra && !missing && !wrong) tips.push("Chính xác tuyệt đối! Giữ phong độ nhé.");
+      if (hasCase) tips.push("Chú ý viết hoa danh từ tiếng Đức & chữ đầu câu.");
+      if (hasUmlaut) tips.push("Chú ý dấu umlaut (ä, ö, ü) hoặc chữ ß.");
+      if (hasTypo) tips.push("Có từ gõ nhầm nhẹ 1–2 ký tự.");
+      if (missing > 0) tips.push(`Thiếu ${missing} từ so với câu gốc.`);
+      if (extra > 0) tips.push(`Thừa ${extra} từ so với câu gốc.`);
+      return { score, exact, near, missing, wrong, extra, tokens: aligned, tips };
+    }
+
+    function renderDictFeedbackHtml(grade, isDark) {
+      if (!grade) return "";
+      const badgeCls = grade.score >= 95
+        ? (isDark ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-emerald-100 text-emerald-800 border-emerald-300")
+        : grade.score >= 75
+          ? (isDark ? "bg-sky-500/20 text-sky-300 border-sky-500/40" : "bg-sky-100 text-sky-800 border-sky-300")
+          : grade.score >= 50
+            ? (isDark ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-amber-100 text-amber-800 border-amber-300")
+            : (isDark ? "bg-rose-500/20 text-rose-300 border-rose-500/40" : "bg-rose-100 text-rose-800 border-rose-300");
+      const label = grade.score >= 95 ? "Xuất sắc" : grade.score >= 75 ? "Khá tốt" : grade.score >= 50 ? "Cần luyện thêm" : "Nghe lại nhé";
+      const boxCls = isDark ? "bg-slate-950/70 border-slate-700 text-slate-200" : "bg-slate-50 border-slate-200 text-slate-800";
+
+      const diffHtml = (grade.tokens || []).map(tok => {
+        if (tok.status === "exact") {
+          return `<span class="inline-block px-1.5 py-0.5 rounded ${isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-800'} font-semibold">${escHtmlText(tok.target)}</span>`;
+        }
+        if (tok.status === "near") {
+          return `<span class="inline-block px-1.5 py-0.5 rounded ${isDark ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'bg-amber-100 text-amber-900 border border-amber-300'} font-semibold" title="Bạn viết: ${escHtmlText(tok.user)}">${escHtmlText(tok.user)} → <strong>${escHtmlText(tok.target)}</strong></span>`;
+        }
+        if (tok.status === "wrong") {
+          return `<span class="inline-block px-1.5 py-0.5 rounded ${isDark ? 'bg-rose-500/20 text-rose-200 border border-rose-500/30' : 'bg-rose-100 text-rose-800 border border-rose-300'}"><span class="line-through opacity-75">${escHtmlText(tok.user)}</span> → <strong>${escHtmlText(tok.target)}</strong></span>`;
+        }
+        if (tok.status === "missing") {
+          return `<span class="inline-block px-1.5 py-0.5 rounded ${isDark ? 'bg-rose-500/15 text-rose-300 border border-dashed border-rose-400/50' : 'bg-rose-50 text-rose-700 border border-dashed border-rose-400'} font-semibold">+ ${escHtmlText(tok.target)}</span>`;
+        }
+        return `<span class="inline-block px-1.5 py-0.5 rounded ${isDark ? 'bg-slate-800 text-rose-300 line-through' : 'bg-slate-200 text-rose-700 line-through'}">${escHtmlText(tok.user)}</span>`;
+      }).join(" ");
+
+      const tipsHtml = (grade.tips || []).map(t => `<li>${escHtmlText(t)}</li>`).join("");
+      return `
+        <div class="mt-2.5 p-3 rounded-xl border ${boxCls} space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full border font-extrabold ${badgeCls}">${grade.score}% · ${label}</span>
+            <span class="${isDark ? 'text-slate-400' : 'text-slate-500'} font-semibold">Đúng ${grade.exact} · Gần đúng ${grade.near} · Thiếu ${grade.missing} · Sai ${grade.wrong}${grade.extra ? ` · Thừa ${grade.extra}` : ""}</span>
+          </div>
+          <div class="flex flex-wrap gap-1 leading-relaxed">${diffHtml}</div>
+          ${tipsHtml ? `<ul class="list-disc pl-4 space-y-0.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}">${tipsHtml}</ul>` : ""}
+        </div>
+      `;
+    }
+
+    function getA1DictSummaryText(taskId, total) {
+      const grades = (state.hoerenDictationGrades && state.hoerenDictationGrades[taskId]) || {};
+      const vals = Object.values(grades).filter(g => g && typeof g.score === "number");
+      if (!vals.length) return `0/${total} câu đã chấm`;
+      const avg = Math.round(vals.reduce((s, g) => s + g.score, 0) / vals.length);
+      return `${vals.length}/${total} câu đã chấm · Điểm TB: ${avg}%`;
+    }
+
+    function updateA1DictDraft(taskId, idx, val) {
+      if (!state.hoerenDictation || typeof state.hoerenDictation !== "object") state.hoerenDictation = {};
+      if (!state.hoerenDictation[taskId]) state.hoerenDictation[taskId] = {};
+      state.hoerenDictation[taskId][idx] = val;
+      saveState();
+    }
+
+    function playA1DictSentence(taskId, idx) {
+      const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
+      const sents = getA1DictationSentences(task.audioText);
+      if (sents[idx]) speakDE(sents[idx]);
+    }
+
+    function gradeA1DictSentence(taskId, idx) {
+      const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
+      const sents = getA1DictationSentences(task.audioText);
+      const target = sents[idx];
+      if (!target) return;
+      const draft = (state.hoerenDictation && state.hoerenDictation[taskId] && state.hoerenDictation[taskId][idx]) || "";
+      const grade = gradeDictationSentence(draft, target);
+      if (!state.hoerenDictationGrades || typeof state.hoerenDictationGrades !== "object") state.hoerenDictationGrades = {};
+      if (!state.hoerenDictationGrades[taskId]) state.hoerenDictationGrades[taskId] = {};
+      state.hoerenDictationGrades[taskId][idx] = grade;
+      saveState();
+      const fb = document.getElementById(`a1-dict-fb-${taskId}-${idx}`);
+      if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
+      const sum = document.getElementById(`a1-dict-summary-${taskId}`);
+      if (sum) sum.textContent = getA1DictSummaryText(taskId, sents.length);
+      showToast(`Câu ${idx + 1}: ${grade.score}%`, grade.score >= 75 ? "info" : "warn");
+    }
+
+    function gradeAllA1Dict(taskId) {
+      const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
+      const sents = getA1DictationSentences(task.audioText);
+      if (!state.hoerenDictationGrades || typeof state.hoerenDictationGrades !== "object") state.hoerenDictationGrades = {};
+      if (!state.hoerenDictationGrades[taskId]) state.hoerenDictationGrades[taskId] = {};
+      let graded = 0;
+      sents.forEach((target, idx) => {
+        const draft = (state.hoerenDictation && state.hoerenDictation[taskId] && state.hoerenDictation[taskId][idx]) || "";
+        if (draft.trim()) {
+          const grade = gradeDictationSentence(draft, target);
+          state.hoerenDictationGrades[taskId][idx] = grade;
+          const fb = document.getElementById(`a1-dict-fb-${taskId}-${idx}`);
+          if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
+          graded++;
+        }
+      });
+      saveState();
+      const sum = document.getElementById(`a1-dict-summary-${taskId}`);
+      if (sum) sum.textContent = getA1DictSummaryText(taskId, sents.length);
+      showToast(graded ? `Đã chấm ${graded}/${sents.length} câu chép chính tả!` : "Hãy gõ ít nhất 1 câu trước khi chấm.");
+    }
+
+    function toggleA1DictHint(taskId, idx) {
+      const key = `${taskId}-${idx}`;
+      a1DictUi.hint[key] = !a1DictUi.hint[key];
+      const el = document.getElementById(`a1-dict-hint-${taskId}-${idx}`);
+      const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
+      const sents = getA1DictationSentences(task.audioText);
+      if (el) {
+        if (a1DictUi.hint[key]) {
+          el.textContent = `Gợi ý: ${buildDictHint(sents[idx])}`;
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      }
+    }
+
+    function toggleA1DictReveal(taskId, idx) {
+      const key = `${taskId}-${idx}`;
+      a1DictUi.reveal[key] = !a1DictUi.reveal[key];
+      const el = document.getElementById(`a1-dict-ans-${taskId}-${idx}`);
+      const task = A1_HOEREN.find(x => x.id === taskId) || A1_HOEREN[0];
+      const sents = getA1DictationSentences(task.audioText);
+      if (el) {
+        if (a1DictUi.reveal[key]) {
+          el.innerHTML = `<strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sents[idx])}`;
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      }
+    }
+
+    function resetA1Dict(taskId) {
+      if (state.hoerenDictation && state.hoerenDictation[taskId]) delete state.hoerenDictation[taskId];
+      if (state.hoerenDictationGrades && state.hoerenDictationGrades[taskId]) delete state.hoerenDictationGrades[taskId];
+      saveState();
+      renderApp();
+      showToast("Đã làm mới bài chép chính tả.");
+    }
+
+    function renderA1DictationSection(task) {
+      const sents = getA1DictationSentences(task.audioText);
+      const drafts = (state.hoerenDictation && state.hoerenDictation[task.id]) || {};
+      const grades = (state.hoerenDictationGrades && state.hoerenDictationGrades[task.id]) || {};
+      return `
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">✍️ Nghe chép chính tả — Viết lại &amp; chấm từng câu</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Bấm nghe từng câu, gõ lại tiếng Đức rồi bấm <strong>Chấm câu này</strong> (mẹo: nhấn <kbd class="px-1 py-0.5 rounded bg-slate-800 border border-slate-700">Ctrl+Enter</kbd>). Tự động lưu theo tài khoản.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="a1-dict-summary-${task.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-sky-300">${getA1DictSummaryText(task.id, sents.length)}</span>
+              <button type="button" onclick="gradeAllA1Dict('${task.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">✅ Chấm tất cả</button>
+              <button type="button" onclick="resetA1Dict('${task.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">↺ Làm lại</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${sents.map((sent, idx) => {
+              const key = `${task.id}-${idx}`;
+              const val = drafts[idx] || "";
+              const g = grades[idx] || null;
+              const showHint = !!a1DictUi.hint[key];
+              const showAns = !!a1DictUi.reveal[key];
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button type="button" onclick="playA1DictSentence('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold">🔊 Nghe câu</button>
+                      <button type="button" onclick="toggleA1DictHint('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold">💡 Gợi ý</button>
+                      <button type="button" onclick="gradeA1DictSentence('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">✅ Chấm câu này</button>
+                      <button type="button" onclick="toggleA1DictReveal('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-[11px] font-bold">👁 Đáp án</button>
+                    </div>
+                  </div>
+                  <div id="a1-dict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHint(sent))}</div>
+                  <textarea rows="2"
+                    placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
+                    oninput="updateA1DictDraft('${task.id}', ${idx}, this.value)"
+                    onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1DictSentence('${task.id}', ${idx}); }"
+                    class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm text-white placeholder-slate-500">${escHtmlText(val)}</textarea>
+                  <div id="a1-dict-ans-${task.id}-${idx}" class="${showAns ? '' : 'hidden'} text-xs text-amber-200 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1.5"><strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sent)}</div>
+                  <div id="a1-dict-fb-${task.id}-${idx}">${g ? renderDictFeedbackHtml(g, true) : ""}</div>
+                </div>
+              `;
+            }).join("")}
           </div>
         </div>
       `;
