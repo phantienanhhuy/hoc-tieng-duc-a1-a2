@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# Supabase local temp files
+supabase/.temp/
+supabase/.branches/
+
+# OS files
+.DS_Store
+Thumbs.db

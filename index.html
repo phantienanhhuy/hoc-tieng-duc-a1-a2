@@ -1244,10 +1244,10 @@
           </div>
           <div id="auth-name-wrap" style="display:none;">
             <label class="field-label" for="auth-name-input">Tên hiển thị</label>
-            <input id="auth-name-input" class="field-input" type="text" maxlength="28" placeholder="Tên của bạn" />
+            <input id="auth-name-input" class="field-input" type="text" maxlength="28" placeholder="Ví dụ: Anh Huy, Bố, Mẹ..." />
           </div>
-          <label class="field-label" for="auth-email-input">Email</label>
-          <input id="auth-email-input" class="field-input" type="email" placeholder="ban@example.com" autocomplete="email" />
+          <label class="field-label" for="auth-email-input">Tên đăng nhập (không cần Gmail)</label>
+          <input id="auth-email-input" class="field-input" type="text" placeholder="Ví dụ: huy, bo, me, em (hoặc email)" autocomplete="username" autocapitalize="none" spellcheck="false" />
           <label class="field-label" for="auth-pass-input">Mật khẩu (tối thiểu 6 ký tự)</label>
           <input id="auth-pass-input" class="field-input" type="password" placeholder="••••••" autocomplete="current-password" />
           <div id="auth-error" class="form-error"></div>
@@ -1276,8 +1276,8 @@
           <div id="cfg-supabase-fields" style="display:none;">
             <label class="field-label" for="sb-url-input">Supabase Project URL</label>
             <input id="sb-url-input" class="field-input" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" />
-            <label class="field-label" for="sb-key-input">Supabase Anon Public Key</label>
-            <input id="sb-key-input" class="field-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" />
+            <label class="field-label" for="sb-key-input">Supabase Publishable / Anon Key</label>
+            <input id="sb-key-input" class="field-input" type="text" placeholder="sb_publishable_... hoặc eyJ..." autocomplete="off" />
             <div class="code-hint" id="sb-sql-snippet"></div>
             <button type="button" id="btn-copy-sb-sql" class="modal-btn btn-secondary" style="width:100%;margin-top:6px;padding:7px 10px;font-size:12px;">
               📋 Sao chép SQL tạo bảng Supabase
@@ -1436,15 +1436,58 @@
   updated_at timestamptz not null default now()
 );
 alter table public.study_profiles enable row level security;
+revoke all on table public.study_profiles from public, anon, authenticated;
+grant select, insert, update, delete on table public.study_profiles to authenticated;
 drop policy if exists "Users read own profile" on public.study_profiles;
 create policy "Users read own profile" on public.study_profiles
-  for select using (auth.uid() = user_id);
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
 drop policy if exists "Users insert own profile" on public.study_profiles;
 create policy "Users insert own profile" on public.study_profiles
-  for insert with check (auth.uid() = user_id);
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
 drop policy if exists "Users update own profile" on public.study_profiles;
 create policy "Users update own profile" on public.study_profiles
-  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);`;
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "Users delete own profile" on public.study_profiles;
+create policy "Users delete own profile" on public.study_profiles
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);`;
+
+    // Pre-configured public Supabase project (publishable key is safe for GitHub Pages with RLS enabled)
+    const DEFAULT_ONLINE_CFG = {
+      provider: "supabase",
+      supabaseUrl: "https://rxebnumjbhfqfhgufqhd.supabase.co",
+      supabaseAnonKey: "sb_publishable_NzFGAjX5lwzhNndD2j7Q8w_VxwRg7IL"
+    };
+    const FAMILY_EMAIL_DOMAIN = "hocduc.app";
+
+    function normalizeLoginIdentifier(raw) {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) return { email: "", displayId: "", isUsername: false };
+      if (trimmed.includes("@")) {
+        const lower = trimmed.toLowerCase();
+        return { email: lower, displayId: lower, isUsername: false };
+      }
+      const slug = trimmed
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, "")
+        .replace(/^[._-]+|[._-]+$/g, "");
+      if (slug.length < 2) return { email: "", displayId: "", isUsername: true };
+      return { email: `${slug}@${FAMILY_EMAIL_DOMAIN}`, displayId: slug, isUsername: true };
+    }
+
+    function formatLoginDisplay(email) {
+      const e = String(email || "");
+      const suffix = `@${FAMILY_EMAIL_DOMAIN}`;
+      return e.endsWith(suffix) ? e.slice(0, -suffix.length) : e;
+    }
 
     const FIREBASE_RULES = `rules_version = '2';
 service cloud.firestore {
@@ -1750,9 +1793,9 @@ service cloud.firestore {
     // =========================================================================
     function getOnlineCfg() {
       const def = {
-        provider: "none",
-        supabaseUrl: "",
-        supabaseAnonKey: "",
+        provider: DEFAULT_ONLINE_CFG.provider,
+        supabaseUrl: DEFAULT_ONLINE_CFG.supabaseUrl,
+        supabaseAnonKey: DEFAULT_ONLINE_CFG.supabaseAnonKey,
         firebaseApiKey: "",
         firebaseProjectId: "",
         autoSync: true,
@@ -1760,7 +1803,15 @@ service cloud.firestore {
         session: null
       };
       const saved = readJson(KEY_ONLINE_CFG);
-      return saved ? Object.assign(def, saved) : def;
+      if (!saved) return def;
+      const merged = Object.assign(def, saved);
+      // Fill default family Supabase credentials if user never configured a custom provider
+      if (!saved.supabaseUrl && !saved.supabaseAnonKey && merged.provider === "none") {
+        merged.provider = DEFAULT_ONLINE_CFG.provider;
+        merged.supabaseUrl = DEFAULT_ONLINE_CFG.supabaseUrl;
+        merged.supabaseAnonKey = DEFAULT_ONLINE_CFG.supabaseAnonKey;
+      }
+      return merged;
     }
 
     function saveOnlineCfg(cfg) {
@@ -1855,19 +1906,20 @@ service cloud.firestore {
       return s;
     }
 
-    function linkOrCreateLocalProfileForSession(session) {
+    function linkOrCreateLocalProfileForSession(session, preferLinkCurrent = false) {
       const list = getAccounts();
+      const loginLabel = formatLoginDisplay(session.email || "");
       let found = list.find(a => a.remoteUserId === session.uid && a.remoteProvider === session.provider);
       if (!found) {
         const current = getActiveAccount();
         const curStats = getAccountStats(current.id);
-        const fallbackName = (session.displayName || (session.email ? session.email.split("@")[0] : "Học viên")).slice(0, 28);
-        // If current local account is unlinked and empty, link directly to avoid clutter
-        if (!current.remoteUserId && !curStats.hasData && list.length === 1) {
+        const fallbackName = (session.displayName || loginLabel || "Học viên").slice(0, 28);
+        // Link directly when current profile is unlinked and either empty or registering from existing single profile
+        if (!current.remoteUserId && (preferLinkCurrent || (!curStats.hasData && list.length === 1))) {
           found = updateAccount(current.id, {
             name: current.name === "Học viên 1" ? fallbackName : current.name,
             remoteUserId: session.uid,
-            remoteEmail: session.email || "",
+            remoteEmail: loginLabel,
             remoteProvider: session.provider
           });
         } else {
@@ -1885,7 +1937,7 @@ service cloud.firestore {
             cloudAutoSync: true,
             cloudLastSync: "",
             remoteUserId: session.uid,
-            remoteEmail: session.email || "",
+            remoteEmail: loginLabel,
             remoteProvider: session.provider
           };
           list.push(newAcct);
@@ -1893,7 +1945,7 @@ service cloud.firestore {
           found = newAcct;
         }
       } else {
-        found = updateAccount(found.id, { remoteEmail: session.email || found.remoteEmail });
+        found = updateAccount(found.id, { remoteEmail: loginLabel || found.remoteEmail });
       }
       performSwitchAccount(found.id, true);
       return found;
@@ -1905,12 +1957,14 @@ service cloud.firestore {
       const btn = document.getElementById("btn-auth-submit");
       errEl.textContent = "";
 
-      const email = (document.getElementById("auth-email-input").value || "").trim();
+      const rawIdentifier = (document.getElementById("auth-email-input").value || "").trim();
+      const parsedId = normalizeLoginIdentifier(rawIdentifier);
+      const email = parsedId.email;
       const password = document.getElementById("auth-pass-input").value || "";
       const displayName = (document.getElementById("auth-name-input").value || "").trim();
 
-      if (!email || !email.includes("@")) {
-        errEl.textContent = "Vui lòng nhập email hợp lệ.";
+      if (!email) {
+        errEl.textContent = "Nhập tên đăng nhập (tối thiểu 2 ký tự chữ/số, không dấu cách) hoặc email.";
         return;
       }
       if (password.length < 6) {
@@ -1933,7 +1987,7 @@ service cloud.firestore {
               body: JSON.stringify({
                 email,
                 password,
-                data: { display_name: displayName || email.split("@")[0] }
+                data: { display_name: displayName || parsedId.displayId }
               })
             });
             const data = await res.json().catch(() => ({}));
@@ -1941,16 +1995,15 @@ service cloud.firestore {
               throw new Error(data.msg || data.error_description || data.message || `Lỗi đăng ký (${res.status})`);
             }
             if (!data.access_token) {
-              errEl.style.color = "#86EFAC";
-              errEl.textContent = "Đăng ký thành công! Hãy kiểm tra email để xác nhận trước khi đăng nhập.";
-              setAuthMode("login");
+              errEl.style.color = "#FCD34D";
+              errEl.textContent = "Chủ dự án cần tắt mục 'Confirm email' trong Supabase Dashboard (Authentication → Sign In / Providers → Email) để đăng ký không cần Gmail.";
               return;
             }
             session = {
               provider: "supabase",
               uid: data.user.id,
               email: data.user.email || email,
-              displayName: displayName || (data.user.user_metadata && data.user.user_metadata.display_name) || email.split("@")[0],
+              displayName: displayName || (data.user.user_metadata && data.user.user_metadata.display_name) || parsedId.displayId,
               accessToken: data.access_token,
               refreshToken: data.refresh_token || "",
               expiresAt: Date.now() + ((data.expires_in || 3600) * 1000)
@@ -1966,13 +2019,17 @@ service cloud.firestore {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-              throw new Error(data.error_description || data.msg || data.message || "Sai email hoặc mật khẩu.");
+              const rawMsg = data.error_description || data.msg || data.message || "";
+              if (/email not confirmed/i.test(rawMsg)) {
+                throw new Error("Tài khoản chưa xác nhận email. Hãy tắt 'Confirm email' trong Supabase Dashboard.");
+              }
+              throw new Error(rawMsg || "Sai tên đăng nhập hoặc mật khẩu.");
             }
             session = {
               provider: "supabase",
               uid: data.user.id,
               email: data.user.email || email,
-              displayName: (data.user.user_metadata && data.user.user_metadata.display_name) || email.split("@")[0],
+              displayName: (data.user.user_metadata && data.user.user_metadata.display_name) || parsedId.displayId,
               accessToken: data.access_token,
               refreshToken: data.refresh_token || "",
               expiresAt: Date.now() + ((data.expires_in || 3600) * 1000)
@@ -1989,10 +2046,10 @@ service cloud.firestore {
           if (!res.ok) {
             const code = (data.error && data.error.message) || "AUTH_ERROR";
             const msgMap = {
-              EMAIL_EXISTS: "Email này đã được đăng ký.",
-              INVALID_LOGIN_CREDENTIALS: "Email hoặc mật khẩu chưa đúng.",
+              EMAIL_EXISTS: "Tên đăng nhập / email này đã tồn tại.",
+              INVALID_LOGIN_CREDENTIALS: "Tên đăng nhập hoặc mật khẩu chưa đúng.",
               INVALID_PASSWORD: "Mật khẩu chưa đúng.",
-              EMAIL_NOT_FOUND: "Không tìm thấy tài khoản với email này.",
+              EMAIL_NOT_FOUND: "Không tìm thấy tài khoản này.",
               WEAK_PASSWORD: "Mật khẩu quá yếu (tối thiểu 6 ký tự)."
             };
             throw new Error(msgMap[code] || code);
@@ -2001,7 +2058,7 @@ service cloud.firestore {
             provider: "firebase",
             uid: data.localId,
             email: data.email || email,
-            displayName: displayName || data.displayName || email.split("@")[0],
+            displayName: displayName || data.displayName || parsedId.displayId,
             accessToken: data.idToken,
             refreshToken: data.refreshToken || "",
             expiresAt: Date.now() + (Number(data.expiresIn || 3600) * 1000)
@@ -2010,7 +2067,7 @@ service cloud.firestore {
 
         if (!session) throw new Error("Chưa cấu hình máy chủ đăng nhập Online.");
         saveOnlineCfg(Object.assign(cfg, { session }));
-        const acct = linkOrCreateLocalProfileForSession(session);
+        const acct = linkOrCreateLocalProfileForSession(session, authMode === "register");
         document.getElementById("auth-pass-input").value = "";
         errEl.style.color = "#FCA5A5";
         showHubToast(`Xin chào ${acct.name}! Đã đăng nhập Online.`);
@@ -2678,18 +2735,18 @@ service cloud.firestore {
 
       if (isOnlineSignedIn(cfg)) {
         banner.className = "online-banner connected";
-        banner.innerHTML = `✅ Đã kết nối <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong>. Tài khoản của bạn đồng bộ được trên mọi điện thoại, iPad &amp; máy tính.`;
+        banner.innerHTML = `✅ Đã kết nối <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong>. Tiến độ A1 &amp; A2 tự động đồng bộ trên mọi điện thoại, iPad &amp; máy tính.`;
         signedInBox.style.display = "block";
         authBox.style.display = "none";
         document.getElementById("online-user-provider").textContent = cfg.provider === "supabase" ? "SUPABASE CLOUD" : "FIREBASE CLOUD";
-        document.getElementById("online-user-email").textContent = cfg.session.email || cfg.session.uid;
+        document.getElementById("online-user-email").textContent = formatLoginDisplay(cfg.session.email) || cfg.session.uid;
         document.getElementById("online-user-sync").textContent = cfg.lastSync
           ? `Đồng bộ gần nhất lúc ${cfg.lastSync}`
           : "Sẵn sàng đồng bộ lên Cloud";
         document.getElementById("online-autosync-check").checked = cfg.autoSync !== false;
       } else if (isOnlineConfigured(cfg)) {
         banner.className = "online-banner";
-        banner.innerHTML = `🌐 Máy chủ <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong> đã sẵn sàng! Đăng ký hoặc đăng nhập để học tiếp trên mọi thiết bị.`;
+        banner.innerHTML = `🌐 Đồng bộ gia đình qua <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong> đã bật sẵn! Chỉ cần nhập <strong>tên đăng nhập</strong> (không cần Gmail) + <strong>mật khẩu</strong> là đồng bộ được mọi thiết bị.`;
         signedInBox.style.display = "none";
         authBox.style.display = "block";
       } else {
