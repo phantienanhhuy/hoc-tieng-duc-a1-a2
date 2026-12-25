@@ -300,6 +300,7 @@
         teil: "Lesen Teil 1 – Email ngắn (Đúng / Sai)",
         title: "Email mời tiệc sinh nhật của Lisa",
         passage: "Liebe Minh,\n\nam kommenden Sonntag habe ich Geburtstag. Ich möchte gern mit dir feiern und lade dich herzlich zu meiner Party am Samstagabend ein. Wir fangen um 20 Uhr an. Es kommen viele Freunde aus dem Deutschkurs. Kannst du vielleicht einen Salat mitbringen? Getränke und Kuchen habe ich schon gekauft. Und vergiss bitte eine Jacke nicht – wir feiern draußen im Garten!\n\nBis Samstag!\nDeine Lisa",
+        translationVi: "Minh thân mến,\n\nChủ Nhật tới là sinh nhật của mình. Mình rất muốn ăn mừng cùng cậu và thân mời cậu đến dự bữa tiệc của mình vào tối thứ Bảy. Chúng mình bắt đầu lúc 20 giờ. Có rất nhiều bạn ở lớp tiếng Đức đến tham gia. Cậu có thể mang theo một đĩa salad được không? Đồ uống và bánh ngọt mình đã mua sẵn rồi. À đừng quên mang áo khoác nhé – chúng mình tổ chức ngoài trời trong vườn đấy!\n\nHẹn gặp thứ Bảy nhé!\nLisa của cậu",
         questions: [
           {
             id: "al1-q1", q: "Die Party von Lisa ist am Sonntagabend.",
@@ -322,6 +323,8 @@
         teil: "Lesen Teil 2 – Chọn trang web đúng (A hoặc B)",
         title: "Tìm thông tin thời tiết & lớp học tiếng Đức",
         passage: "Tình huống: Bạn muốn tìm một khóa học tiếng Đức buổi tối cho người mới bắt đầu (Anfänger) ở Berlin.\n\n[Trang A] www.sprachschule-berlin-mitte.de\nIntensivkurse Deutsch A1–C1. Unterricht: Montag bis Freitag von 9:00 bis 13:00 Uhr. Kleine Gruppen, zentrale Lage.\n\n[Trang B] www.abendkurs-deutsch.de\nDeutsch für Berufstätige und Studenten in Berlin! Kurse für Anfänger (A1) und Fortgeschrittene. Montag und Mittwoch, 18:30–21:00 Uhr.",
+        audioText: "Intensivkurse Deutsch A1 bis C1. Unterricht: Montag bis Freitag von 9:00 bis 13:00 Uhr. Kleine Gruppen, zentrale Lage. Deutsch für Berufstätige und Studenten in Berlin! Kurse für Anfänger A1 und Fortgeschrittene. Montag und Mittwoch, 18:30 bis 21:00 Uhr.",
+        translationVi: "Tình huống: Bạn muốn tìm một khóa học tiếng Đức buổi tối cho người mới bắt đầu (Anfänger) ở Berlin.\n\n[Trang A] www.sprachschule-berlin-mitte.de\nCác khóa học cấp tốc tiếng Đức A1–C1. Giờ học: Thứ Hai đến Thứ Sáu từ 9:00 đến 13:00. Lớp nhỏ, vị trí trung tâm.\n\n[Trang B] www.abendkurs-deutsch.de\nTiếng Đức dành cho người đi làm và sinh viên tại Berlin! Có các khóa cho người mới bắt đầu (A1) và trình độ nâng cao. Thứ Hai và Thứ Tư, 18:30–21:00.",
         questions: [
           {
             id: "al2-q1", q: "Welche Webseite passt für Sie? (Khóa buổi tối cho người mới bắt đầu)",
@@ -337,6 +340,8 @@
         teil: "Lesen Teil 3 – Biển báo công cộng (Đúng / Sai)",
         title: "Biển báo tại trường học & nhà ga",
         passage: "[Biển báo 1 – Tại trung tâm tiếng Đức]\nSPRACHZENTRUM: In der 10-Uhr-Pause bekommen Sie an der Rezeption belegte Brötchen und Kaffee für 2 Euro.\n\n[Biển báo 2 – Tại phòng khám bác sĩ]\nWichtiger Hinweis: Vom 15. bis 22. August machen wir Urlaub. In dringenden Fällen gehen Sie bitte zu Dr. Weber, Bahnhofstraße 12.",
+        audioText: "In der 10-Uhr-Pause bekommen Sie an der Rezeption belegte Brötchen und Kaffee für 2 Euro. Wichtiger Hinweis: Vom 15. bis 22. August machen wir Urlaub. In dringenden Fällen gehen Sie bitte zu Dr. Weber, Bahnhofstraße 12.",
+        translationVi: "[Biển báo 1 – Tại trung tâm tiếng Đức]\nTRUNG TÂM NGOẠI NGỮ: Vào giờ giải lao lúc 10 giờ, quý học viên có thể mua bánh mì kẹp và cà phê tại quầy lễ tân với giá 2 Euro.\n\n[Biển báo 2 – Tại phòng khám bác sĩ]\nThông báo quan trọng: Từ ngày 15 đến 22 tháng 8 chúng tôi nghỉ phép. Trong trường hợp khẩn cấp, xin vui lòng đến phòng khám Bác sĩ Weber, số 12 đường Bahnhofstraße.",
         questions: [
           {
             id: "al3-q1", q: "In der Sprachschule kann man etwas zu essen kaufen.",
@@ -710,8 +715,11 @@
         selectedHoeren: "ah1",
         selectedLesen: "al1",
         showTranscript: {},
+        showLesenTranslation: {},
         hoerenDictation: {},
         hoerenDictationGrades: {},
+        lesenDictation: {},
+        lesenDictationGrades: {},
         quizAnswers: {},
         formValues: {},
         formChecked: false,
@@ -1882,8 +1890,342 @@
       `;
     }
 
+    // =========================================================================
+    // LESEN AUDIO PLAYER (STOP / REPEAT PER SEGMENT) & DICTATION — A1
+    // =========================================================================
+    let a1LesenPlayer = {
+      taskId: null,
+      segments: [],
+      currentIdx: 0,
+      status: "idle", // idle | playing | paused
+      loopSegment: false,
+      runToken: 0,
+      timer: null
+    };
+    let a1LesenDictUi = { reveal: {}, hint: {} };
+
+    function getA1LesenSentences(task) {
+      if (!task) return [];
+      const src = task.audioText || task.passage || "";
+      const cleaned = src.replace(/\n+/g, " ").replace(/\s+/g, " ").trim();
+      const raw = cleaned.split(/(?<=[.!?])\s+/g).map(s => s.trim()).filter(Boolean);
+      return raw.length ? raw : (cleaned ? [cleaned] : []);
+    }
+
+    function ensureA1LesenLoaded(task) {
+      if (!task) return;
+      if (a1LesenPlayer.taskId !== task.id) {
+        stopA1LesenPlayer(false);
+        a1LesenPlayer.taskId = task.id;
+        a1LesenPlayer.segments = getA1LesenSentences(task);
+        a1LesenPlayer.currentIdx = 0;
+        a1LesenPlayer.status = "idle";
+      }
+    }
+
+    function updateA1LesenPlayerDOM() {
+      const total = a1LesenPlayer.segments.length || 1;
+      const curNum = Math.min(total, a1LesenPlayer.currentIdx + 1);
+      const badge = document.getElementById("a1-lesen-status-badge");
+      if (badge) {
+        const label = a1LesenPlayer.status === "playing"
+          ? (a1LesenPlayer.loopSegment ? `🔁 Đang lặp đoạn ${curNum}/${total}` : `▶ Đang phát · Đoạn ${curNum}/${total}`)
+          : a1LesenPlayer.status === "paused"
+            ? `⏸ Tạm dừng tại đoạn ${curNum}/${total}`
+            : `Sẵn sàng · ${total} đoạn`;
+        badge.textContent = label;
+      }
+      const playBtn = document.getElementById("a1-lesen-play-btn");
+      if (playBtn) {
+        playBtn.innerHTML = a1LesenPlayer.status === "playing"
+          ? "⏸ Tạm dừng"
+          : a1LesenPlayer.status === "paused"
+            ? `▶ Tiếp tục đoạn ${curNum}`
+            : "▶ Phát bài đọc";
+      }
+      const loopBtn = document.getElementById("a1-lesen-loop-btn");
+      if (loopBtn) {
+        loopBtn.className = `px-3 py-2 rounded-xl text-xs font-bold transition ${a1LesenPlayer.loopSegment ? "bg-emerald-500 text-slate-950 shadow" : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"}`;
+      }
+      const prev = document.getElementById("a1-lesen-active-preview");
+      if (prev) {
+        prev.textContent = a1LesenPlayer.status === "idle"
+          ? 'Bấm "Phát bài đọc" hoặc chọn một đoạn bên dưới để nghe & lặp lại.'
+          : `Đoạn ${curNum}: "${a1LesenPlayer.segments[a1LesenPlayer.currentIdx] || ""}"`;
+      }
+      document.querySelectorAll("[data-a1-lesen-pill]").forEach(el => {
+        const idx = Number(el.getAttribute("data-a1-lesen-pill"));
+        const active = idx === a1LesenPlayer.currentIdx && a1LesenPlayer.status !== "idle";
+        el.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? "bg-amber-500 text-slate-950 shadow" : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"}`;
+      });
+    }
+
+    function stopA1LesenPlayer(updateDom = true) {
+      a1LesenPlayer.runToken += 1;
+      if (a1LesenPlayer.timer) { clearTimeout(a1LesenPlayer.timer); a1LesenPlayer.timer = null; }
+      a1LesenPlayer.status = "idle";
+      a1LesenPlayer.currentIdx = 0;
+      stopDE();
+      if (updateDom) updateA1LesenPlayerDOM();
+    }
+
+    function pauseA1LesenPlayer() {
+      a1LesenPlayer.runToken += 1;
+      if (a1LesenPlayer.timer) { clearTimeout(a1LesenPlayer.timer); a1LesenPlayer.timer = null; }
+      a1LesenPlayer.status = "paused";
+      stopDE();
+      updateA1LesenPlayerDOM();
+    }
+
+    function toggleA1LesenLoop() {
+      a1LesenPlayer.loopSegment = !a1LesenPlayer.loopSegment;
+      updateA1LesenPlayerDOM();
+      showToast(a1LesenPlayer.loopSegment ? "Đã bật lặp lại từng đoạn." : "Đã tắt lặp đoạn.");
+    }
+
+    function playA1LesenFromSegment(taskId, idx, singleOnly = false) {
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      ensureA1LesenLoaded(task);
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ giọng đọc TTS.", "warn");
+        return;
+      }
+      unlockA1Audio();
+      if (a1LesenPlayer.timer) { clearTimeout(a1LesenPlayer.timer); a1LesenPlayer.timer = null; }
+      const clampedIdx = Math.max(0, Math.min(a1LesenPlayer.segments.length - 1, idx));
+      a1LesenPlayer.runToken += 1;
+      const token = a1LesenPlayer.runToken;
+      a1LesenPlayer.currentIdx = clampedIdx;
+      a1LesenPlayer.status = "playing";
+      updateA1LesenPlayerDOM();
+
+      const synth = window.speechSynthesis;
+      const wasBusy = synth.speaking || synth.pending;
+      if (wasBusy) { try { synth.cancel(); } catch (e) {} }
+      if (synth.paused) { try { synth.resume(); } catch (e) {} }
+
+      const speakNow = () => {
+        if (token !== a1LesenPlayer.runToken) return;
+        const segText = a1LesenPlayer.segments[clampedIdx];
+        if (!segText) return;
+        const u = new SpeechSynthesisUtterance(segText);
+        u.lang = "de-DE";
+        u.rate = ttsRate;
+        u.volume = 1;
+        const de = pickGermanVoice();
+        if (de) u.voice = de;
+        __activeUtterance = u;
+        u.onend = () => {
+          if (__activeUtterance === u) __activeUtterance = null;
+          if (token !== a1LesenPlayer.runToken) return;
+          if (a1LesenPlayer.loopSegment) {
+            a1LesenPlayer.timer = setTimeout(() => {
+              if (token === a1LesenPlayer.runToken) playA1LesenFromSegment(taskId, clampedIdx, singleOnly);
+            }, 450);
+          } else if (!singleOnly && clampedIdx + 1 < a1LesenPlayer.segments.length) {
+            a1LesenPlayer.timer = setTimeout(() => {
+              if (token === a1LesenPlayer.runToken) playA1LesenFromSegment(taskId, clampedIdx + 1, false);
+            }, 350);
+          } else {
+            a1LesenPlayer.status = "idle";
+            updateA1LesenPlayerDOM();
+          }
+        };
+        u.onerror = (ev) => {
+          if (__activeUtterance === u) __activeUtterance = null;
+          const err = ev && ev.error ? String(ev.error) : "";
+          if (err === "canceled" || err === "interrupted") return;
+          if (token === a1LesenPlayer.runToken) {
+            a1LesenPlayer.status = "paused";
+            updateA1LesenPlayerDOM();
+          }
+        };
+        if (synth.paused) { try { synth.resume(); } catch (e) {} }
+        synth.speak(u);
+      };
+
+      if (!IS_IOS_SAFARI && wasBusy) {
+        a1LesenPlayer.timer = setTimeout(speakNow, 70);
+      } else {
+        speakNow();
+      }
+    }
+
+    function toggleA1LesenPlay(taskId) {
+      if (a1LesenPlayer.status === "playing") {
+        pauseA1LesenPlayer();
+      } else {
+        playA1LesenFromSegment(taskId, a1LesenPlayer.currentIdx || 0, false);
+      }
+    }
+
+    function stepA1LesenSegment(taskId, delta) {
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      ensureA1LesenLoaded(task);
+      const next = Math.max(0, Math.min(a1LesenPlayer.segments.length - 1, (a1LesenPlayer.currentIdx || 0) + delta));
+      playA1LesenFromSegment(taskId, next, true);
+    }
+
+    function toggleA1LesenTranslation(id) {
+      if (!state.showLesenTranslation || typeof state.showLesenTranslation !== "object") state.showLesenTranslation = {};
+      state.showLesenTranslation[id] = !state.showLesenTranslation[id];
+      saveState();
+      renderApp();
+    }
+
+    function getA1LesenDictSummaryText(taskId, total) {
+      const grades = (state.lesenDictationGrades && state.lesenDictationGrades[taskId]) || {};
+      const vals = Object.values(grades).filter(g => g && typeof g.score === "number");
+      if (!vals.length) return `0/${total} câu đã chấm`;
+      const avg = Math.round(vals.reduce((s, g) => s + g.score, 0) / vals.length);
+      return `${vals.length}/${total} câu đã chấm · Điểm TB: ${avg}%`;
+    }
+
+    function updateA1LesenDictDraft(taskId, idx, val) {
+      if (!state.lesenDictation || typeof state.lesenDictation !== "object") state.lesenDictation = {};
+      if (!state.lesenDictation[taskId]) state.lesenDictation[taskId] = {};
+      state.lesenDictation[taskId][idx] = val;
+      saveState();
+    }
+
+    function gradeA1LesenDictSentence(taskId, idx) {
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      const sents = getA1LesenSentences(task);
+      const target = sents[idx];
+      if (!target) return;
+      const draft = (state.lesenDictation && state.lesenDictation[taskId] && state.lesenDictation[taskId][idx]) || "";
+      const grade = gradeDictationSentence(draft, target);
+      if (!state.lesenDictationGrades || typeof state.lesenDictationGrades !== "object") state.lesenDictationGrades = {};
+      if (!state.lesenDictationGrades[taskId]) state.lesenDictationGrades[taskId] = {};
+      state.lesenDictationGrades[taskId][idx] = grade;
+      saveState();
+      const fb = document.getElementById(`a1-ldict-fb-${taskId}-${idx}`);
+      if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
+      const sum = document.getElementById(`a1-ldict-summary-${taskId}`);
+      if (sum) sum.textContent = getA1LesenDictSummaryText(taskId, sents.length);
+      showToast(`Câu ${idx + 1}: ${grade.score}%`, grade.score >= 75 ? "info" : "warn");
+    }
+
+    function gradeAllA1LesenDict(taskId) {
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      const sents = getA1LesenSentences(task);
+      if (!state.lesenDictationGrades || typeof state.lesenDictationGrades !== "object") state.lesenDictationGrades = {};
+      if (!state.lesenDictationGrades[taskId]) state.lesenDictationGrades[taskId] = {};
+      let graded = 0;
+      sents.forEach((target, idx) => {
+        const draft = (state.lesenDictation && state.lesenDictation[taskId] && state.lesenDictation[taskId][idx]) || "";
+        if (draft.trim()) {
+          const grade = gradeDictationSentence(draft, target);
+          state.lesenDictationGrades[taskId][idx] = grade;
+          const fb = document.getElementById(`a1-ldict-fb-${taskId}-${idx}`);
+          if (fb) fb.innerHTML = renderDictFeedbackHtml(grade, true);
+          graded++;
+        }
+      });
+      saveState();
+      const sum = document.getElementById(`a1-ldict-summary-${taskId}`);
+      if (sum) sum.textContent = getA1LesenDictSummaryText(taskId, sents.length);
+      showToast(graded ? `Đã chấm ${graded}/${sents.length} câu chép chính tả Lesen!` : "Hãy gõ ít nhất 1 câu trước khi chấm.");
+    }
+
+    function toggleA1LesenDictHint(taskId, idx) {
+      const key = `${taskId}-${idx}`;
+      a1LesenDictUi.hint[key] = !a1LesenDictUi.hint[key];
+      const el = document.getElementById(`a1-ldict-hint-${taskId}-${idx}`);
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      const sents = getA1LesenSentences(task);
+      if (el) {
+        if (a1LesenDictUi.hint[key]) {
+          el.textContent = `Gợi ý: ${buildDictHint(sents[idx])}`;
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      }
+    }
+
+    function toggleA1LesenDictReveal(taskId, idx) {
+      const key = `${taskId}-${idx}`;
+      a1LesenDictUi.reveal[key] = !a1LesenDictUi.reveal[key];
+      const el = document.getElementById(`a1-ldict-ans-${taskId}-${idx}`);
+      const task = A1_LESEN.find(x => x.id === taskId) || A1_LESEN[0];
+      const sents = getA1LesenSentences(task);
+      if (el) {
+        if (a1LesenDictUi.reveal[key]) {
+          el.innerHTML = `<strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sents[idx])}`;
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      }
+    }
+
+    function resetA1LesenDict(taskId) {
+      if (state.lesenDictation && state.lesenDictation[taskId]) delete state.lesenDictation[taskId];
+      if (state.lesenDictationGrades && state.lesenDictationGrades[taskId]) delete state.lesenDictationGrades[taskId];
+      saveState();
+      renderApp();
+      showToast("Đã làm mới bài chép chính tả Lesen.");
+    }
+
+    function renderA1LesenDictationSection(task) {
+      const sents = getA1LesenSentences(task);
+      const drafts = (state.lesenDictation && state.lesenDictation[task.id]) || {};
+      const grades = (state.lesenDictationGrades && state.lesenDictationGrades[task.id]) || {};
+      return `
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">✍️ Nghe chép chính tả bài đọc — Viết lại &amp; chấm từng câu</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Bấm <strong>Nghe câu</strong> (có thể bật <strong>🔁 Lặp đoạn</strong> ở trên), gõ lại câu tiếng Đức rồi bấm <strong>Chấm câu này</strong> (mẹo: <kbd class="px-1 py-0.5 rounded bg-slate-800 border border-slate-700">Ctrl+Enter</kbd>).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="a1-ldict-summary-${task.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-sky-300">${getA1LesenDictSummaryText(task.id, sents.length)}</span>
+              <button type="button" onclick="gradeAllA1LesenDict('${task.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">✅ Chấm tất cả</button>
+              <button type="button" onclick="resetA1LesenDict('${task.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">↺ Làm lại</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${sents.map((sent, idx) => {
+              const key = `${task.id}-${idx}`;
+              const val = drafts[idx] || "";
+              const g = grades[idx] || null;
+              const showHint = !!a1LesenDictUi.hint[key];
+              const showAns = !!a1LesenDictUi.reveal[key];
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-white">Câu ${idx + 1}/${sents.length}</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button type="button" onclick="playA1LesenFromSegment('${task.id}', ${idx}, true)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold">🔊 Nghe câu</button>
+                      <button type="button" onclick="toggleA1LesenDictHint('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold">💡 Gợi ý</button>
+                      <button type="button" onclick="gradeA1LesenDictSentence('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">✅ Chấm câu này</button>
+                      <button type="button" onclick="toggleA1LesenDictReveal('${task.id}', ${idx})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-[11px] font-bold">👁 Đáp án</button>
+                    </div>
+                  </div>
+                  <div id="a1-ldict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHint(sent))}</div>
+                  <textarea rows="2"
+                    placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
+                    oninput="updateA1LesenDictDraft('${task.id}', ${idx}, this.value)"
+                    onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1LesenDictSentence('${task.id}', ${idx}); }"
+                    class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm text-white placeholder-slate-500">${escHtmlText(val)}</textarea>
+                  <div id="a1-ldict-ans-${task.id}-${idx}" class="${showAns ? '' : 'hidden'} text-xs text-amber-200 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1.5"><strong>Đáp án câu ${idx + 1}:</strong> ${escHtmlText(sent)}</div>
+                  <div id="a1-ldict-fb-${task.id}-${idx}">${g ? renderDictFeedbackHtml(g, true) : ""}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderLesen() {
       const task = A1_LESEN.find(x => x.id === state.selectedLesen) || A1_LESEN[0];
+      ensureA1LesenLoaded(task);
+      const showVi = !!(state.showLesenTranslation && state.showLesenTranslation[task.id]);
+      const totalSegs = a1LesenPlayer.segments.length || 1;
+      const curSegNum = Math.min(totalSegs, a1LesenPlayer.currentIdx + 1);
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 space-y-2.5">
@@ -1899,17 +2241,57 @@
           </div>
 
           <div class="lg:col-span-8 card-night rounded-2xl p-6 space-y-5">
-            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-amber-300 uppercase">${task.teil}</span>
-                <button type="button" onclick="speakDE('${escJsAttr(task.passage)}')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc bài
-                </button>
+            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-700 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold text-amber-300 uppercase">${task.teil}</span>
+                  <h3 class="text-lg font-extrabold text-white mt-0.5">${task.title}</h3>
+                </div>
+                <div class="flex bg-black/30 p-1 rounded-lg border border-slate-700">
+                  <button type="button" onclick="setRate(0.75)" class="px-2.5 py-1 rounded text-xs font-bold ${ttsRate === 0.75 ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">0.75x Chậm</button>
+                  <button type="button" onclick="setRate(0.95)" class="px-2.5 py-1 rounded text-xs font-bold ${ttsRate !== 0.75 ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">1.0x Chuẩn</button>
+                </div>
               </div>
-              <h3 class="text-lg font-extrabold text-white">${task.title}</h3>
+
+              <!-- Segment Audio Controls -->
+              <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-sky-300">
+                  <span id="a1-lesen-status-badge">${a1LesenPlayer.status === 'playing' ? (a1LesenPlayer.loopSegment ? `🔁 Đang lặp đoạn ${curSegNum}/${totalSegs}` : `▶ Đang phát · Đoạn ${curSegNum}/${totalSegs}`) : a1LesenPlayer.status === 'paused' ? `⏸ Tạm dừng tại đoạn ${curSegNum}/${totalSegs}` : `Sẵn sàng · ${totalSegs} đoạn`}</span>
+                  <button type="button" onclick="toggleA1LesenTranslation('${task.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold">
+                    🌐 ${showVi ? "Ẩn dịch tiếng Việt" : "Xem dịch tiếng Việt"}
+                  </button>
+                </div>
+                <div id="a1-lesen-active-preview" class="text-xs text-slate-300 italic truncate">
+                  ${a1LesenPlayer.status === "idle" ? 'Bấm "Phát bài đọc" hoặc chọn một đoạn bên dưới để nghe & lặp lại.' : `Đoạn ${curSegNum}: "${a1LesenPlayer.segments[a1LesenPlayer.currentIdx] || ''}"`}
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="stepA1LesenSegment('${task.id}', -1)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">◀ Trước</button>
+                  <button id="a1-lesen-play-btn" type="button" onclick="toggleA1LesenPlay('${task.id}')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold">
+                    ${a1LesenPlayer.status === "playing" ? "⏸ Tạm dừng" : a1LesenPlayer.status === "paused" ? `▶ Tiếp tục đoạn ${curSegNum}` : "▶ Phát bài đọc"}
+                  </button>
+                  <button type="button" onclick="stepA1LesenSegment('${task.id}', 1)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">Sau ▶</button>
+                  <button id="a1-lesen-loop-btn" type="button" onclick="toggleA1LesenLoop()" class="px-3 py-2 rounded-xl text-xs font-bold transition ${a1LesenPlayer.loopSegment ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'}">🔁 Lặp đoạn</button>
+                  <button type="button" onclick="stopA1LesenPlayer(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">⏹ Về đầu</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-800">
+                  ${a1LesenPlayer.segments.map((seg, idx) => {
+                    const active = idx === a1LesenPlayer.currentIdx && a1LesenPlayer.status !== "idle";
+                    return `<button type="button" data-a1-lesen-pill="${idx}" onclick="playA1LesenFromSegment('${task.id}', ${idx}, true)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'}" title="${escHtmlText(seg)}">Đoạn ${idx + 1}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+
               <p class="text-sm sm:text-base text-slate-200 whitespace-pre-line leading-relaxed">${task.passage}</p>
+
+              ${showVi && task.translationVi ? `
+                <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm space-y-1.5 animate-fade">
+                  <div class="text-[11px] font-extrabold text-emerald-300 uppercase">🇻🇳 Bản dịch tiếng Việt</div>
+                  <p class="text-emerald-100 whitespace-pre-line leading-relaxed">${escHtmlText(task.translationVi)}</p>
+                </div>
+              ` : ""}
             </div>
             <div class="space-y-4">${renderQuizList(task.questions)}</div>
+            ${renderA1LesenDictationSection(task)}
           </div>
         </div>
       `;
@@ -4428,8 +4810,8 @@
       el.currentTime = Math.max(0, Math.min(el.duration || 999, (el.currentTime || 0) + delta));
       if (el.paused) el.play().catch(() => {});
     }
-    function selectHoeren(id) { stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
-    function selectLesen(id) { stopDE(); state.selectedLesen = id; saveState(); renderApp(); }
+    function selectHoeren(id) { stopA1LesenPlayer(false); stopDE(); state.selectedHoeren = id; saveState(); renderApp(); }
+    function selectLesen(id) { stopA1LesenPlayer(false); stopDE(); state.selectedLesen = id; saveState(); renderApp(); }
     function toggleTr(id) { state.showTranscript[id] = !state.showTranscript[id]; saveState(); renderApp(); }
     function setRate(r) {
       ttsRate = r;
