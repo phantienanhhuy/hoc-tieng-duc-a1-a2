@@ -1990,7 +1990,7 @@
       { id: "slot-3", time: "09:30 – 09:45", startMin: 570, endMin: 585, durationMin: 15, isBreak: true, title: "Nghỉ giải lao sáng (Nghe nhạc / Vận động)", skill: "Pause", color: "amber", actionLabel: "Mở Radio / Nhạc Đức giải lao", actionTab: "schedule", actionSub: "break_sites", detail: "Rời màn hình, uống nước, đi lại 15 phút và bật nhẹ Deutschlandfunk Nova hoặc Easy German để não thư giãn." },
       { id: "slot-4", time: "09:45 – 11:30", startMin: 585, endMin: 690, durationMin: 105, isBreak: false, title: "Luyện Nghe chuyên sâu & Chép chính tả", skill: "Hören (Chủ động)", color: "emerald", actionLabel: "Vào phòng luyện Nghe", actionTab: "hoeren_lesen", actionSub: "hoeren", detail: "Làm toàn bộ bài Hören trong KB & ÜB. Nghe 2 lần không nhìn lời thoại -> làm bài -> nghe lần 3 chép chính tả (Diktat) đoạn khó -> đối chiếu Transkript." },
       { id: "slot-5", time: "11:30 – 13:30", startMin: 690, endMin: 810, durationMin: 120, isBreak: true, title: "Ăn trưa & Ngủ trưa tái tạo năng lượng", skill: "Pause", color: "amber", actionLabel: "Nghe nhẹ thư giãn", actionTab: "schedule", actionSub: "break_sites", detail: "Nghỉ hoàn toàn khỏi việc học (ngủ trưa 30–45 phút) để buổi chiều đủ tỉnh táo luyện viết và nói." },
-      { id: "slot-6", time: "13:30 – 15:00", startMin: 810, endMin: 900, durationMin: 90, isBreak: false, title: "Übungsbuch (ÜB) & Luyện Viết (2 Teil/ngày)", skill: "Übung & Schreiben", color: "violet", actionLabel: "Vào phòng luyện Viết", actionTab: "schreiben", actionSub: "", detail: "Làm sạch bài tập ngữ pháp trong Übungsbuch. Phần Viết (Thứ 2–Thứ 6): mỗi ngày viết ĐÚNG 2 bài (1 Teil 1 SMS + 1 Teil 2 E-Mail, ~30 phút) rồi bấm Chấm tự động và sửa lỗi. Thứ 7 & Chủ Nhật: KHÔNG viết đề mới, chỉ ôn lại!" },
+      { id: "slot-6", time: "13:30 – 15:00", startMin: 810, endMin: 900, durationMin: 90, isBreak: false, title: "Übungsbuch (ÜB) & Luyện Viết (1 Teil/ngày)", skill: "Übung & Schreiben", color: "violet", actionLabel: "Vào phòng luyện Viết", actionTab: "schreiben", actionSub: "", detail: "Làm sạch bài tập ngữ pháp trong Übungsbuch. Phần Viết (Thứ 2–Thứ 6): mỗi ngày CHỈ viết ĐÚNG 1 bài nhỏ (~15 phút, xen kẽ Teil 1 SMS ↔ Teil 2 E-Mail, không trùng đề suốt 2 tuần) rồi bấm Chấm tự động và sửa lỗi. Thứ 7 & Chủ Nhật: KHÔNG viết đề mới, chỉ ôn lại!" },
       { id: "slot-7", time: "15:00 – 15:15", startMin: 900, endMin: 915, durationMin: 15, isBreak: true, title: "Nghỉ giải lao chiều (Nghe Podcast/Nhạc)", skill: "Pause", color: "amber", actionLabel: "Mở web nghe giải lao", actionTab: "schedule", actionSub: "break_sites", detail: "Thư giãn mắt, pha trà và nghe 1 đoạn ngắn Slow German hoặc nhạc Pop Đức nhẹ nhàng." },
       { id: "slot-8", time: "15:15 – 16:30", startMin: 915, endMin: 990, durationMin: 75, isBreak: false, title: "Luyện Nói phản xạ 3 phần thi A2", skill: "Sprechen", color: "rose", actionLabel: "Vào phòng luyện Nói", actionTab: "sprechen", actionSub: "teil1", detail: "Đặt 4 câu hỏi theo thẻ (Teil 1), tự thuyết trình 3 phút theo sơ đồ (Teil 2), tự đóng vai lập kế hoạch (Teil 3). Ghi âm điện thoại và nghe lại sửa phát âm." },
       { id: "slot-9", time: "16:30 – 17:00", startMin: 990, endMin: 1020, durationMin: 30, isBreak: false, title: "Tổng kết ngày, Ôn xen kẽ & Sổ lỗi sai", skill: "Review", color: "slate", actionLabel: "Mở Ôn xen kẽ & Sổ lỗi sai", actionTab: "curriculum", actionSub: "interleaved", detail: "Làm 1 lượt bài kiểm tra xen kẽ từ vựng/ngữ pháp các chương trước, xem lại Sổ lỗi sai tự động lưu trong ngày và đánh dấu hoàn thành." }
@@ -5854,19 +5854,55 @@
       }
     ];
 
-    const WRITING_WEEK_PLAN = [
-      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-1", "t2-1"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
-      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-2", "t2-2"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
-      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-3", "t2-3"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
-      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-4", "t2-4"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
-      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "write", teilTag: "2 Teil (T1 + T2)", promptIds: ["t1-5", "t2-5"], desc: "Viết đúng 2 bài: 1 bài Teil 1 (SMS) + 1 bài Teil 2 (E-Mail)" },
-      { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", teilFilter: "t1-", desc: "KHÔNG viết đề mới — ôn lại toàn bộ các bài Teil 1 (SMS) đã viết & sửa sạch lỗi trong tuần" },
-      { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", teilFilter: "t2-", desc: "KHÔNG viết đề mới — ôn lại toàn bộ các bài Teil 2 (E-Mail) & Redemittel trong tuần" }
-    ];
+    // Strictly 1 SMALL Teil / day — 10 unique prompts across 2 alternating weeks (Tuần A & Tuần B), ZERO repeats!
+    const WRITING_WEEK_PLANS = {
+      A: [
+        { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2 (Tuần A)", mode: "write", teilTag: "1 bài: Teil 1", promptIds: ["t1-1"], desc: "Chỉ viết 1 bài nhỏ: Teil 1 (SMS) — Hủy hẹn đi xem phim (~15 phút)" },
+        { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3 (Tuần A)", mode: "write", teilTag: "1 bài: Teil 2", promptIds: ["t2-1"], desc: "Chỉ viết 1 bài nhỏ: Teil 2 (E-Mail) — Xin dời lịch hẹn tư vấn/phỏng vấn (~15 phút)" },
+        { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4 (Tuần A)", mode: "write", teilTag: "1 bài: Teil 1", promptIds: ["t1-2"], desc: "Chỉ viết 1 bài nhỏ: Teil 1 (SMS) — Chúc mừng bạn đậu bằng lái (~15 phút)" },
+        { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5 (Tuần A)", mode: "write", teilTag: "1 bài: Teil 2", promptIds: ["t2-2"], desc: "Chỉ viết 1 bài nhỏ: Teil 2 (E-Mail) — Hỏi thông tin khóa học (~15 phút)" },
+        { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6 (Tuần A)", mode: "write", teilTag: "1 bài: Teil 1", promptIds: ["t1-3"], desc: "Chỉ viết 1 bài nhỏ: Teil 1 (SMS) — Mời bạn ăn tối nhà mới (~15 phút)" },
+        { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", teilFilter: "t1-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 1 (SMS) đã viết & sửa sạch lỗi" },
+        { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", teilFilter: "t2-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 2 (E-Mail) & Redemittel" }
+      ],
+      B: [
+        { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2 (Tuần B)", mode: "write", teilTag: "1 bài: Teil 2", promptIds: ["t2-3"], desc: "Chỉ viết 1 bài nhỏ: Teil 2 (E-Mail) — Xin phép cô giáo nghỉ 1 buổi (~15 phút)" },
+        { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3 (Tuần B)", mode: "write", teilTag: "1 bài: Teil 1", promptIds: ["t1-4"], desc: "Chỉ viết 1 bài nhỏ: Teil 1 (SMS) — Báo đến muộn quán cà phê (~15 phút)" },
+        { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4 (Tuần B)", mode: "write", teilTag: "1 bài: Teil 2", promptIds: ["t2-4"], desc: "Chỉ viết 1 bài nhỏ: Teil 2 (E-Mail) — Hỏi & đặt phòng khách sạn (~15 phút)" },
+        { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5 (Tuần B)", mode: "write", teilTag: "1 bài: Teil 1", promptIds: ["t1-5"], desc: "Chỉ viết 1 bài nhỏ: Teil 1 (SMS) — Nhờ bạn giúp chuyển nhà (~15 phút)" },
+        { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6 (Tuần B)", mode: "write", teilTag: "1 bài: Teil 2", promptIds: ["t2-5"], desc: "Chỉ viết 1 bài nhỏ: Teil 2 (E-Mail) — Xác nhận lịch phỏng vấn (~15 phút)" },
+        { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", teilFilter: "t1-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 1 (SMS) đã viết & sửa sạch lỗi" },
+        { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", teilFilter: "t2-", desc: "KHÔNG viết đề mới — ôn lại các bài Teil 2 (E-Mail) & Redemittel" }
+      ]
+    };
+
+    function getAutoWritingCycle() {
+      const weekNum = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+      return (weekNum % 2 === 0) ? "A" : "B";
+    }
+    let selectedWritingCycle = getAutoWritingCycle();
+
+    function getActiveWritingWeekPlan() {
+      return WRITING_WEEK_PLANS[selectedWritingCycle] || WRITING_WEEK_PLANS.A;
+    }
+
+    function setWritingCycle(cycle) {
+      selectedWritingCycle = cycle === "B" ? "B" : "A";
+      writingWeekendRewriting = false;
+      writingManualPrompt = false;
+      const plan = getActiveWritingWeekPlan().find(d => d.key === selectedWritingWeekKey) || getActiveWritingWeekPlan()[0];
+      if (plan && plan.mode === "write" && Array.isArray(plan.promptIds) && plan.promptIds[0]) {
+        state.selectedWriting = plan.promptIds[0];
+        saveState();
+      }
+      renderApp();
+    }
+
+    const WRITING_WEEK_PLAN = WRITING_WEEK_PLANS.A;
 
     function getTodayWritingWeekKey() {
       const dow = new Date().getDay();
-      const found = WRITING_WEEK_PLAN.find(d => d.dow === dow);
+      const found = getActiveWritingWeekPlan().find(d => d.dow === dow);
       return found ? found.key : "mon";
     }
     let selectedWritingWeekKey = getTodayWritingWeekKey();
@@ -10094,16 +10130,14 @@
     }
 
     function selectWritingWeekDay(dayKey) {
-      const plan = WRITING_WEEK_PLAN.find(d => d.key === dayKey);
+      const plan = getActiveWritingWeekPlan().find(d => d.key === dayKey);
       if (!plan) return;
       selectedWritingWeekKey = dayKey;
       writingWeekendRewriting = false;
       writingManualPrompt = false;
       if (plan.mode === "write" && Array.isArray(plan.promptIds) && plan.promptIds.length) {
-        if (!plan.promptIds.includes(state.selectedWriting)) {
-          state.selectedWriting = plan.promptIds[0];
-          saveState();
-        }
+        state.selectedWriting = plan.promptIds[0];
+        saveState();
       }
       renderApp();
     }
@@ -10118,7 +10152,8 @@
 
     function renderSchreiben() {
       const todayKey = getTodayWritingWeekKey();
-      const activeDay = WRITING_WEEK_PLAN.find(d => d.key === selectedWritingWeekKey) || WRITING_WEEK_PLAN[0];
+      const curWeekPlan = getActiveWritingWeekPlan();
+      const activeDay = curWeekPlan.find(d => d.key === selectedWritingWeekKey) || curWeekPlan[0];
       const isWeekendReviewView = activeDay.mode === "review" && !writingWeekendRewriting;
       if (!isWeekendReviewView && activeDay.mode === "write" && Array.isArray(activeDay.promptIds) && !writingManualPrompt) {
         if (!activeDay.promptIds.includes(state.selectedWriting)) {
@@ -10135,15 +10170,21 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Lịch luyện Viết chuẩn (2 Teil / ngày · Cuối tuần ôn lại)</div>
-              <p class="text-xs text-slate-600 mt-0.5"><strong>Thứ 2 – Thứ 6:</strong> Mỗi ngày viết <strong>đúng 2 Teil</strong> (1 bài Teil 1 SMS + 1 bài Teil 2 E-Mail). <strong>Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại &amp; sửa sạch lỗi trong tuần!</p>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Lịch luyện Viết chuẩn Goethe A2 (Đúng 1 bài nhỏ / ngày · 10 đề không trùng)</div>
+              <p class="text-xs text-slate-600 mt-0.5"><strong>Thứ 2 – Thứ 6:</strong> Mỗi ngày CHỈ viết <strong>đúng 1 Teil nhỏ</strong> (~15 phút, xen kẽ Teil 1 SMS ↔ Teil 2 E-Mail). <strong>Thứ 7 &amp; CN:</strong> Chỉ ôn lại!</p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-100 text-amber-900' : 'bg-violet-100 text-violet-900'}">
-              ${activeDay.label}: ${activeDay.teilTag}
-            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                <button type="button" onclick="setWritingCycle('A')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold transition ${selectedWritingCycle === 'A' ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Tuần A (Đề 1–5)</button>
+                <button type="button" onclick="setWritingCycle('B')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold transition ${selectedWritingCycle === 'B' ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Tuần B (Đề 6–10)</button>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-100 text-amber-900' : 'bg-violet-100 text-violet-900'}">
+                ${activeDay.label}: ${activeDay.teilTag}
+              </span>
+            </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-            ${WRITING_WEEK_PLAN.map(d => {
+            ${curWeekPlan.map(d => {
               const isSelected = d.key === activeDay.key;
               const isToday = d.key === todayKey;
               const doneCount = Array.isArray(d.promptIds)
@@ -10162,7 +10203,7 @@
                   <div class="text-[11px] font-bold mt-1 ${isSelected ? (isReview ? 'text-amber-100' : 'text-amber-300') : (isReview ? 'text-amber-800' : 'text-violet-700')}">
                     ${isReview ? '🔁 ' : '✍️ '}${d.teilTag}
                   </div>
-                  ${!isReview ? `<div class="text-[10px] font-bold mt-0.5 ${isSelected ? (doneCount === 2 ? 'text-emerald-200' : 'text-blue-200') : (doneCount === 2 ? 'text-emerald-700' : 'text-slate-500')}">${doneCount === 2 ? '✓ Đủ 2/2 bài' : `Đã chấm: ${doneCount}/2`}</div>` : ''}
+                  ${!isReview ? `<div class="text-[10px] font-bold mt-0.5 ${isSelected ? (doneCount >= 1 ? 'text-emerald-200' : 'text-blue-200') : (doneCount >= 1 ? 'text-emerald-700' : 'text-slate-500')}">${doneCount >= 1 ? '✓ Đã xong 1/1' : 'Chưa chấm'}</div>` : ''}
                 </button>
               `;
             }).join("")}
@@ -10238,13 +10279,16 @@
       ` : "";
 
       const promptDayBadge = (id) => {
-        const slot = WRITING_WEEK_PLAN.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
-        return slot ? `${slot.short} · ` : '';
+        const slotA = WRITING_WEEK_PLANS.A.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+        if (slotA) return `A · ${slotA.short} · `;
+        const slotB = WRITING_WEEK_PLANS.B.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+        if (slotB) return `B · ${slotB.short} · `;
+        return '';
       };
 
-      const dayPairPrompts = activeDay.mode === "write" && Array.isArray(activeDay.promptIds)
-        ? activeDay.promptIds.map(id => WRITING_PROMPTS.find(x => x.id === id)).filter(Boolean)
-        : [];
+      const daySinglePrompt = activeDay.mode === "write" && Array.isArray(activeDay.promptIds)
+        ? WRITING_PROMPTS.find(x => x.id === activeDay.promptIds[0])
+        : null;
 
       return `
         <div class="space-y-5">
@@ -10253,8 +10297,8 @@
             <!-- Prompt Selector -->
             <div class="lg:col-span-4 space-y-2.5">
               <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <h2 class="text-sm font-extrabold text-slate-900 mb-1">Kho đề Viết A2 (2 Teil / ngày)</h2>
-                <p class="text-[11px] text-slate-500 mb-3">Thứ 2–Thứ 6: mỗi ngày viết đúng 2 bài (1 Teil 1 + 1 Teil 2). Thứ 7 &amp; CN bấm ô màu vàng để ôn lại.</p>
+                <h2 class="text-sm font-extrabold text-slate-900 mb-1">Kho 10 đề Viết A2 (1 Teil nhỏ / ngày)</h2>
+                <p class="text-[11px] text-slate-500 mb-3">Tuần A (Đề 1–5) &amp; Tuần B (Đề 6–10): mỗi ngày đúng 1 bài nhỏ (~15 phút), không trùng đề. Thứ 7 &amp; CN ôn lại.</p>
                 <div class="space-y-2">
                   ${WRITING_PROMPTS.map(item => {
                     const isActive = !isWeekendReviewView && item.id === p.id;
@@ -10282,25 +10326,12 @@
                   <span>🔁 Bạn đang ôn &amp; viết lại bài trong lịch ${activeDay.label} (không cần viết đề mới).</span>
                   <button type="button" onclick="selectWritingWeekDay('${activeDay.key}')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[11px]">← Về danh sách ôn ${activeDay.label}</button>
                 </div>
-              ` : dayPairPrompts.length === 2 ? `
-                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
-                  <div class="text-xs font-extrabold text-blue-950">✍️ Nhiệm vụ ${activeDay.label}: Viết ĐÚNG 2 bài (1 Teil 1 SMS + 1 Teil 2 E-Mail · ~30 phút)</div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${dayPairPrompts.map((dp, idx) => {
-                      const activeCard = dp.id === p.id;
-                      const dg = state.writingGrades && state.writingGrades[dp.id];
-                      return `
-                        <button type="button" onclick="selectWriting('${dp.id}')"
-                          class="p-2.5 rounded-xl border text-left transition ${activeCard ? 'bg-blue-900 text-white border-blue-900 shadow-xs' : 'bg-white text-slate-800 border-blue-200 hover:border-blue-400'}">
-                          <div class="flex items-center justify-between gap-1">
-                            <span class="text-[11px] font-extrabold ${activeCard ? 'text-amber-300' : 'text-violet-700'}">Bài ${idx + 1}/2 · ${dp.id.startsWith('t1-') ? 'Teil 1 (SMS)' : 'Teil 2 (E-Mail)'}</span>
-                            ${dg ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${activeCard ? 'bg-white/20 text-emerald-200' : 'bg-emerald-100 text-emerald-800'}">✓ ${dg.total10}/10</span>` : ''}
-                          </div>
-                          <div class="text-xs font-bold mt-0.5 truncate">${dp.title}</div>
-                        </button>
-                      `;
-                    }).join("")}
-                  </div>
+              ` : daySinglePrompt ? `
+                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-blue-950 flex flex-wrap items-center justify-between gap-2">
+                  <span>🎯 <strong>Nhiệm vụ ${activeDay.label}:</strong> ${activeDay.desc}</span>
+                  ${state.writingGrades && state.writingGrades[daySinglePrompt.id]
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[11px]">✓ Đã chấm ${state.writingGrades[daySinglePrompt.id].total10}/10</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-white border border-blue-200 text-blue-800 font-extrabold text-[11px]">Chỉ 1 bài hôm nay</span>`}
                 </div>
               ` : ''}
               <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/75 border-2 border-violet-200 space-y-3">
@@ -12897,14 +12928,10 @@
 
     function getDefaultSkillTaskForDay(tasks, meta) {
       if (!tasks || !tasks.length) return null;
-      if (meta) {
-        if (meta.vocabPart === 1 || meta.vocabPart === 2) {
-          const exact = tasks.find(t => t.chapterId === meta.chapterId && t.part === meta.vocabPart);
-          if (exact) return exact;
-        }
-        const byCh = tasks.find(t => t.chapterId === meta.chapterId);
-        if (byCh) return byCh;
-        return tasks[Math.max(0, meta.dayNum - 1) % tasks.length];
+      if (meta && typeof meta.dayNum === "number") {
+        // Strictly rotate across all tasks by day number so consecutive days NEVER repeat the same task!
+        const idx = Math.max(0, meta.dayNum - 1) % tasks.length;
+        return tasks[idx];
       }
       return tasks[0];
     }
@@ -12940,14 +12967,17 @@
 
     function selectWriting(id) {
       state.selectedWriting = id;
-      const slot = WRITING_WEEK_PLAN.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+      const slotA = WRITING_WEEK_PLANS.A.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+      const slotB = WRITING_WEEK_PLANS.B.find(d => Array.isArray(d.promptIds) && d.promptIds.includes(id));
+      const slot = slotA || slotB;
       if (slot) {
+        selectedWritingCycle = slotA ? "A" : "B";
         selectedWritingWeekKey = slot.key;
         writingWeekendRewriting = false;
         writingManualPrompt = false;
       } else {
         writingManualPrompt = true;
-        if (WRITING_WEEK_PLAN.find(d => d.key === selectedWritingWeekKey && d.mode === "review")) {
+        if (getActiveWritingWeekPlan().find(d => d.key === selectedWritingWeekKey && d.mode === "review")) {
           writingWeekendRewriting = true;
         }
       }

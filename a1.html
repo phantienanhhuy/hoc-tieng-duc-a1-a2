@@ -147,11 +147,11 @@
     // 1. GROUNDED DATA: GOETHE-ZERTIFIKAT A1 (22:00 - 00:00, 30 NIGHTS)
     // =========================================================================
     const NIGHT_SLOTS = [
-      { id: "ns-0", time: "22:00 – 22:25", startMin: 1320, endMin: 1345, durationMin: 25, isBreak: false, title: "Ca 1: Luyện Nghe A1 (Hören Teil 1–3)", skill: "Hören", actionLabel: "Vào phòng Nghe A1", tab: "hoeren", detail: "Khởi động tai với số đếm, giờ giấc, giá tiền và làm 1 bài nghe chuẩn Start Deutsch 1 (nghe 2 lần -> kiểm tra bẫy)." },
-      { id: "ns-1", time: "22:25 – 22:50", startMin: 1345, endMin: 1370, durationMin: 25, isBreak: false, title: "Ca 2: Luyện Đọc A1 (Lesen Teil 1–3)", skill: "Lesen", actionLabel: "Vào phòng Đọc A1", tab: "lesen", detail: "Đọc nhanh Email ngắn, chọn Website A/B và biển báo Richtig/Falsch. Gạch chân từ khóa phủ định (nicht, kein, nur)." },
+      { id: "ns-0", time: "22:00 – 22:25", startMin: 1320, endMin: 1345, durationMin: 25, isBreak: false, title: "Ca 1: Luyện Nghe A1 (1 Teil nhỏ/đêm)", skill: "Hören", actionLabel: "Vào phòng Nghe A1", tab: "hoeren", detail: "Mỗi đêm chỉ làm ĐÚNG 1 bài nhỏ chuẩn Start Deutsch 1 (xoay vòng Teil 1 → Teil 2 → Teil 3, không trùng đêm trước): nghe 2 lần → làm trắc nghiệm → chép chính tả." },
+      { id: "ns-1", time: "22:25 – 22:50", startMin: 1345, endMin: 1370, durationMin: 25, isBreak: false, title: "Ca 2: Luyện Đọc A1 (1 Teil nhỏ/đêm)", skill: "Lesen", actionLabel: "Vào phòng Đọc A1", tab: "lesen", detail: "Mỗi đêm chỉ đọc ĐÚNG 1 bài nhỏ (xoay vòng Teil 1 → Teil 2 → Teil 3). Gạch chân từ khóa phủ định (nicht, kein, nur), xem dịch & nghe lặp đoạn." },
       { id: "ns-2", time: "22:50 – 23:00", startMin: 1370, endMin: 1380, durationMin: 10, isBreak: true, title: "Nghỉ giải lao mắt & Nghe nhẹ", skill: "Pause 10'", actionLabel: "Mở web nghe thư giãn", tab: "plan", sub: "break", detail: "Rời màn hình 10 phút, uống ngụm nước ấm, nghe nhẹ Slow German hoặc Deutschlandfunk Nova để giữ tỉnh táo." },
-      { id: "ns-3", time: "23:00 – 23:25", startMin: 1380, endMin: 1405, durationMin: 25, isBreak: false, title: "Ca 3: Luyện Viết A1 (Formular & Thư 30 từ)", skill: "Schreiben", actionLabel: "Vào phòng Viết A1", tab: "schreiben", detail: "10 phút điền chuẩn 5 ô Formular (Teil 1) + 15 phút viết 1 bức thư/tin nhắn ~30 từ đủ 3 ý bắt buộc (Teil 2)." },
-      { id: "ns-4", time: "23:25 – 23:50", startMin: 1405, endMin: 1430, durationMin: 25, isBreak: false, title: "Ca 4: Luyện Nói A1 (Sprechen Teil 1–2–3)", skill: "Sprechen", actionLabel: "Vào phòng Nói A1", tab: "sprechen", detail: "Tập tự giới thiệu + đánh vần tên + đọc số điện thoại (Teil 1), đặt câu hỏi thẻ chủ đề (Teil 2) và câu nhờ vả lịch sự (Teil 3)." },
+      { id: "ns-3", time: "23:00 – 23:25", startMin: 1380, endMin: 1405, durationMin: 25, isBreak: false, title: "Ca 3: Luyện Viết A1 (1 Teil nhỏ/đêm)", skill: "Schreiben", actionLabel: "Vào phòng Viết A1", tab: "schreiben", detail: "KHÔNG nhồi 2 Teil trong 1 đêm: Thứ 2 làm Formular (Teil 1); Thứ 3–6 mỗi ngày viết ĐÚNG 1 đề Teil 2 (~30 từ, không trùng đề); Thứ 7 & CN ôn lại." },
+      { id: "ns-4", time: "23:25 – 23:50", startMin: 1405, endMin: 1430, durationMin: 25, isBreak: false, title: "Ca 4: Luyện Nói A1 (1 Teil nhỏ/đêm)", skill: "Sprechen", actionLabel: "Vào phòng Nói A1", tab: "sprechen", detail: "Mỗi đêm tập trung ĐÚNG 1 phần (xoay vòng Teil 1 giới thiệu/đánh vần → Teil 2 hỏi đáp thẻ → Teil 3 nhờ vả lịch sự)." },
       { id: "ns-5", time: "23:50 – 00:00", startMin: 1430, endMin: 1440, durationMin: 10, isBreak: false, title: "Ôn Từ mới & Ngữ pháp bài trước · Chốt đêm", skill: "Review", actionLabel: "Mở Ôn Từ & Ngữ pháp A1", tab: "review", detail: "Làm nhanh bộ bài tập ôn từ mới & ngữ pháp các đêm trước rồi tích hoàn thành đêm nay đi ngủ đúng 00:00." }
     ];
 
@@ -291,6 +291,78 @@
             vocab: "die Nummer (con số), zurückrufen (gọi lại)"
           }
         ]
+      },
+      {
+        id: "ah4",
+        ttsOnly: true,
+        teil: "Hören Teil 1 – Hội thoại ngắn (Đề 2 · Nghe 2 lần)",
+        title: "Mua sắm quần áo & Hỏi giờ mở cửa",
+        audioText: "Entschuldigung, was kostet dieser blaue Pullover? – Der Pullover kostet eigentlich 59 Euro, aber diese Woche ist er im Ausverkauf für 39 Euro. – Sehr gut, gibt es ihn auch in Größe M? – Einen Moment, ich schaue nach. Ja, hier bitte! ... Und wann machen Sie samstags zu? – Von Montag bis Freitag sind wir bis 20 Uhr geöffnet, aber am Samstag schließen wir schon um 18 Uhr.",
+        transcriptVi: "Xin lỗi, chiếc áo len xanh này giá bao nhiêu ạ? – Chiếc áo này bình thường giá 59 Euro, nhưng tuần này đang giảm giá còn 39 Euro. – Tốt quá, có cỡ M không ạ? – Đợi một chút để tôi kiểm tra. Có đây ạ! ... Với lại thứ Bảy cửa hàng đóng cửa lúc mấy giờ? – Từ thứ Hai đến thứ Sáu chúng tôi mở đến 20 giờ, nhưng thứ Bảy chúng tôi đóng cửa sớm lúc 18 giờ.",
+        questions: [
+          {
+            id: "ah4-q1", q: "Wie viel kostet der blaue Pullover diese Woche?",
+            options: ["39 Euro.", "59 Euro.", "20 Euro."], correct: 0,
+            explanation: "Nhân viên nói: 'diese Woche ist er im Ausverkauf für 39 Euro.'",
+            trap: "59 Euro là giá gốc ('eigentlich'), còn giá giảm tuần này là 39 Euro.",
+            vocab: "der Ausverkauf (đợt giảm giá), die Größe (kích cỡ)"
+          },
+          {
+            id: "ah4-q2", q: "Wann schließt das Geschäft am Samstag?",
+            options: ["Um 20:00 Uhr.", "Um 18:00 Uhr.", "Um 19:00 Uhr."], correct: 1,
+            explanation: "Câu cuối: 'aber am Samstag schließen wir schon um 18 Uhr.'",
+            trap: "20 Uhr là giờ đóng cửa từ thứ Hai đến thứ Sáu.",
+            vocab: "zumachen / schließen (đóng cửa), geöffnet sein (mở cửa)"
+          }
+        ]
+      },
+      {
+        id: "ah5",
+        ttsOnly: true,
+        teil: "Hören Teil 2 – Thông báo công cộng (Đề 2 · Đúng / Sai)",
+        title: "Thông báo tại sân bay & cửa hàng bách hóa",
+        audioText: "Achtung, eine Durchsage für die Passagiere nach Wien! Der Flug LH 428 hat leider 30 Minuten Verspätung. Der neue Abflug ist um 16 Uhr 45 von Gate B12. ... Liebe Kundinnen und Kunden, heute finden Sie unsere frischen Äpfel und Orangen im Erdgeschoss neben der Bäckerei zum Sonderpreis.",
+        transcriptVi: "Chú ý, thông báo cho hành khách đi Wien! Chuyến bay LH 428 tiếc là bị trễ 30 phút. Giờ khởi hành mới là 16:45 tại cổng B12. ... Kính thưa quý khách, hôm nay táo và cam tươi của chúng tôi được bán giá ưu đãi tại tầng trệt cạnh tiệm bánh.",
+        questions: [
+          {
+            id: "ah5-q1", q: "Der Flug nach Wien startet jetzt um 16:45 Uhr.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 0,
+            explanation: "Richtig – 'Der neue Abflug ist um 16 Uhr 45 von Gate B12.'",
+            trap: "Chú ý phân biệt giờ khởi hành mới (16:45) và số phút trễ (30 Minuten).",
+            vocab: "der Abflug (giờ cất cánh), die Verspätung (sự chậm trễ)"
+          },
+          {
+            id: "ah5-q2", q: "Das Obst im Sonderangebot gibt es im ersten Stock.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch – Hoa quả giảm giá ở tầng trệt ('im Erdgeschoss'), không phải tầng 1.",
+            trap: "Lưu ý cặp từ vị trí: Erdgeschoss (tầng trệt) ≠ erster Stock (tầng 1).",
+            vocab: "das Erdgeschoss (tầng trệt), der Sonderpreis (giá ưu đãi)"
+          }
+        ]
+      },
+      {
+        id: "ah6",
+        ttsOnly: true,
+        teil: "Hören Teil 3 – Tin nhắn thoại (Đề 2 · Chọn A, B hoặc C)",
+        title: "Tin nhắn của bạn bè về buổi học nhóm & sinh nhật",
+        audioText: "Hallo Lan, hier ist Julia. Ich rufe wegen morgen an. Wir wollten doch zusammen für die Deutschprüfung lernen. Ich bin aber erst um 15 Uhr 30 zu Hause, nicht um 14 Uhr. Kommst du bitte direkt zu mir in die Gartenstraße 8? Bring bitte dein Kursbuch und zwei Stifte mit. Ich koche Tee für uns! Tschüss, bis morgen!",
+        transcriptVi: "Chào Lan, mình là Julia đây. Mình gọi về việc ngày mai. Mình định cùng nhau ôn thi tiếng Đức mà. Nhưng tận 15:30 mình mới về nhà, không phải 14 giờ đâu. Cậu qua thẳng nhà mình ở số 8 đường Gartenstraße nhé? Nhớ mang sách giáo khoa và hai cây bút theo. Mình sẽ pha trà cho tụi mình! Tạm biệt, hẹn gặp ngày mai!",
+        questions: [
+          {
+            id: "ah6-q1", q: "Wann ist Julia morgen zu Hause?",
+            options: ["Um 14:00 Uhr.", "Um 15:30 Uhr.", "Um 16:00 Uhr."], correct: 1,
+            explanation: "Julia nói rõ: 'Ich bin aber erst um 15 Uhr 30 zu Hause, nicht um 14 Uhr.'",
+            trap: "14 Uhr là giờ cũ bị phủ định bằng 'nicht'.",
+            vocab: "wegen (vì/liên quan đến), direkt (trực tiếp/thẳng)"
+          },
+          {
+            id: "ah6-q2", q: "Was soll Lan mitbringen?",
+            options: ["Tee und Kuchen.", "Kursbuch und zwei Stifte.", "Nur ein Wörterbuch."], correct: 1,
+            explanation: "Julia dặn: 'Bring bitte dein Kursbuch und zwei Stifte mit.'",
+            trap: "Trà là thứ Julia sẽ tự pha ('Ich koche Tee für uns!').",
+            vocab: "der Stift (cây bút), mitbringen (mang theo)"
+          }
+        ]
       }
     ];
 
@@ -356,6 +428,70 @@
             explanation: "Falsch (Sai) – Từ ngày 15 đến 22 tháng 8 phòng khám nghỉ phép ('machen wir Urlaub'), nên ngày 18/8 đóng cửa.",
             trap: "Bẫy khoảng thời gian: Ngày 18 nằm trong khoảng 15–22/8.",
             vocab: "der Urlaub (kỳ nghỉ), geöffnet (mở cửa), der Hinweis (lưu ý/thông báo)"
+          }
+        ]
+      },
+      {
+        id: "al4",
+        teil: "Lesen Teil 1 – Email ngắn (Đề 2 · Đúng / Sai)",
+        title: "Email báo đổi lịch học tiếng Đức của cô Anna",
+        passage: "Liebe Kursteilnehmer,\n\nunser Deutschkurs am Mittwoch findet nicht im Raum 104 statt. Wir treffen uns diesmal in der Bibliothek im dritten Stock. Der Unterricht beginnt wie immer um 9:00 Uhr, endet aber schon um 11:30 Uhr, weil wir anschließend ins Stadtmuseum gehen. Bitte bringen Sie Ihren Studentenausweis mit – damit ist der Eintritt frei!\n\nViele Grüße\nAnna Weber",
+        translationVi: "Các học viên thân mến,\n\nBuổi học tiếng Đức thứ Tư của chúng ta không diễn ra ở phòng 104. Lần này chúng ta gặp nhau tại thư viện ở tầng 3. Giờ học vẫn bắt đầu như mọi khi lúc 9:00, nhưng kết thúc sớm lúc 11:30 vì sau đó chúng ta sẽ đi Bảo tàng Thành phố. Vui lòng mang theo thẻ sinh viên – có thẻ thì vé vào cửa miễn phí!\n\nThân mến,\nAnna Weber",
+        questions: [
+          {
+            id: "al4-q1", q: "Der Unterricht am Mittwoch ist in der Bibliothek.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 0,
+            explanation: "Richtig – 'Wir treffen uns diesmal in der Bibliothek im dritten Stock.'",
+            trap: "Phòng 104 là phòng cũ bị phủ định bằng 'nicht'.",
+            vocab: "die Bibliothek (thư viện), anschließend (sau đó)"
+          },
+          {
+            id: "al4-q2", q: "Die Schüler müssen im Museum Eintritt bezahlen, wenn sie einen Ausweis haben.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch – Có thẻ sinh viên thì vào cửa miễn phí ('damit ist der Eintritt frei!').",
+            trap: "Cụm 'der Eintritt ist frei' nghĩa là miễn phí vé vào cửa.",
+            vocab: "der Studentenausweis (thẻ sinh viên), der Eintritt (vé vào cửa)"
+          }
+        ]
+      },
+      {
+        id: "al5",
+        teil: "Lesen Teil 2 – Chọn trang web đúng (Đề 2 · A hoặc B)",
+        title: "Tìm căn hộ nhỏ giá rẻ gần ga trung tâm",
+        passage: "Tình huống: Bạn cần thuê 1 căn hộ nhỏ 1 phòng (1-Zimmer-Wohnung) giá dưới 600 Euro ở trung tâm.\n\n[Trang A] www.luxus-wohnen-muenchen.de\nModerne 3-Zimmer-Wohnungen mit Balkon und Garage im Stadtzentrum. Miete ab 1.450 Euro monatlich.\n\n[Trang B] www.studenten-zimmer-fair.de\nKleine 1-Zimmer-Wohnungen und WG-Zimmer in der Nähe vom Hauptbahnhof. Warmmiete ab 480 Euro pro Monat!",
+        audioText: "Moderne 3-Zimmer-Wohnungen mit Balkon und Garage im Stadtzentrum. Miete ab 1450 Euro monatlich. Kleine 1-Zimmer-Wohnungen und WG-Zimmer in der Nähe vom Hauptbahnhof. Warmmiete ab 480 Euro pro Monat!",
+        translationVi: "Tình huống: Bạn cần thuê 1 căn hộ nhỏ 1 phòng (1-Zimmer-Wohnung) giá dưới 600 Euro ở trung tâm.\n\n[Trang A] www.luxus-wohnen-muenchen.de\nCăn hộ 3 phòng hiện đại có ban công và nhà để xe ở trung tâm thành phố. Giá thuê từ 1.450 Euro/tháng.\n\n[Trang B] www.studenten-zimmer-fair.de\nCăn hộ nhỏ 1 phòng và phòng ghép (WG) gần ga trung tâm. Giá thuê trọn gói từ 480 Euro mỗi tháng!",
+        questions: [
+          {
+            id: "al5-q1", q: "Welche Webseite passt für Sie?",
+            options: ["Trang A (luxus-wohnen-muenchen.de)", "Trang B (studenten-zimmer-fair.de)"], correct: 1,
+            explanation: "Chọn Trang B vì có căn hộ 1 phòng gần ga trung tâm giá 480 Euro (< 600 Euro).",
+            trap: "Trang A ở trung tâm nhưng có 3 phòng và giá tới 1.450 Euro.",
+            vocab: "die Warmmiete (tiền thuê bao gồm phụ phí), in der Nähe von (gần với)"
+          }
+        ]
+      },
+      {
+        id: "al6",
+        teil: "Lesen Teil 3 – Biển báo công cộng (Đề 2 · Đúng / Sai)",
+        title: "Biển báo tại hồ bơi & hiệu sách",
+        passage: "[Biển báo 1 – Tại hồ bơi]\nSCHWIMMBAD: Kinder unter 6 Jahren dürfen nur mit ihren Eltern ins Wasser. Das Springen vom Beckenrand ist verboten!\n\n[Biển báo 2 – Tại hiệu sách]\nAchtung: Heute bekommen alle Studierenden 20 Prozent Rabatt auf deutsche Wörterbücher und Grammatikbücher.",
+        audioText: "Kinder unter 6 Jahren dürfen nur mit ihren Eltern ins Wasser. Das Springen vom Beckenrand ist verboten! Heute bekommen alle Studierenden 20 Prozent Rabatt auf deutsche Wörterbücher und Grammatikbücher.",
+        translationVi: "[Biển báo 1 – Tại hồ bơi]\nHỒ BƠI: Trẻ em dưới 6 tuổi chỉ được xuống nước khi có bố mẹ đi cùng. Cấm nhảy từ thành bể bơi!\n\n[Biển báo 2 – Tại hiệu sách]\nChú ý: Hôm nay tất cả sinh viên được giảm 20% khi mua từ điển tiếng Đức và sách ngữ pháp.",
+        questions: [
+          {
+            id: "al6-q1", q: "Ein vierjähriges Kind darf allein im Schwimmbad schwimmen.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 1,
+            explanation: "Falsch – Trẻ dưới 6 tuổi ('unter 6 Jahren') bắt buộc có bố mẹ đi cùng ('nur mit ihren Eltern').",
+            trap: "Từ khóa giới hạn 'nur' (chỉ khi).",
+            vocab: "verboten (bị cấm), die Eltern (bố mẹ)"
+          },
+          {
+            id: "al6-q2", q: "Studenten kaufen heute ein Wörterbuch billiger.",
+            options: ["Richtig (Đúng)", "Falsch (Sai)"], correct: 0,
+            explanation: "Richtig – '20 Prozent Rabatt' = giảm giá 20% (billiger).",
+            trap: "Từ đồng nghĩa: 'Rabatt bekommen' = 'billiger kaufen'.",
+            vocab: "der Rabatt (giảm giá), das Wörterbuch (từ điển)"
           }
         ]
       }
@@ -425,6 +561,84 @@
         ],
         model: "Lieber Tom,\n\nvielen Dank für deine nette Einladung! Es tut mir sehr leid, aber am Samstag kann ich leider nicht kommen, weil ich meine Eltern besuche. Hast du nächste Woche Zeit? Ich wünsche dir eine tolle Party!\n\nLiebe Grüße,\nMinh",
         modelVi: "Tom thân mến, cảm ơn lời mời dễ thương của cậu nhé! Mình rất xin lỗi nhưng thứ Bảy mình không thể đến được vì mình đi thăm bố mẹ. Tuần sau cậu có rảnh không? Chúc cậu một bữa tiệc thật vui! Thân mến, Minh."
+      },
+      {
+        id: "aw3",
+        title: "Đề 3: Email đặt phòng khách sạn ở München (Trang trọng – Sie)",
+        scenarioDe: "Sie möchten vom 10. bis 14. Juni nach München fahren. Schreiben Sie eine E-Mail an das Hotel „Sonne“:",
+        pointsDe: [
+          "Schreiben Sie, wann und wie lange Sie bleiben möchten.",
+          "Fragen Sie nach dem Preis für ein Einzelzimmer mit Frühstück.",
+          "Fragen Sie, ob es einen Parkplatz beim Hotel gibt."
+        ],
+        examHintDe: "Schreiben Sie circa 30 Wörter. Schreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie Anrede und Gruß nicht.",
+        scenario: "Bạn muốn đi München từ 10 đến 14 tháng 6. Hãy viết Email (~30 từ) gửi khách sạn Sonne:",
+        points: [
+          "Nói rõ ngày đến và số đêm bạn muốn ở.",
+          "Hỏi giá phòng đơn có bữa sáng.",
+          "Hỏi khách sạn có chỗ đỗ xe không."
+        ],
+        redemittel: [
+          "Sehr geehrte Damen und Herren,",
+          "vom 10. bis 14. Juni möchte ich ein Einzelzimmer buchen.",
+          "Was kostet ein Zimmer mit Frühstück pro Nacht?",
+          "Gibt es einen Parkplatz beim Hotel?",
+          "Vielen Dank! Mit freundlichen Grüßen,"
+        ],
+        model: "Sehr geehrte Damen und Herren,\n\nvom 10. bis 14. Juni möchte ich in Ihrem Hotel ein Einzelzimmer buchen. Was kostet das Zimmer mit Frühstück pro Nacht? Gibt es auch einen Parkplatz? Vielen Dank für Ihre Antwort!\n\nMit freundlichen Grüßen\nMinh Nguyen",
+        modelVi: "Kính gửi Quý Ông/Bà, từ ngày 10 đến 14 tháng 6 tôi muốn đặt một phòng đơn tại khách sạn. Phòng có bữa sáng giá bao nhiêu một đêm ạ? Khách sạn có chỗ đỗ xe không? Xin cảm ơn câu trả lời của Quý vị! Trân trọng, Minh Nguyen."
+      },
+      {
+        id: "aw4",
+        title: "Đề 4: Mời bạn thân đến nhà ăn tối cuối tuần (Thân mật – du)",
+        scenarioDe: "Sie haben eine neue Wohnung und möchten Ihre Freundin Lisa am Freitagabend einladen. Schreiben Sie an Lisa:",
+        pointsDe: [
+          "Laden Sie Lisa zum Essen in Ihre neue Wohnung ein.",
+          "Schreiben Sie die Uhrzeit und Ihre neue Adresse.",
+          "Fragen Sie, ob Lisa etwas zu trinken mitbringen kann."
+        ],
+        examHintDe: "Schreiben Sie circa 30 Wörter. Schreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie Anrede und Gruß nicht.",
+        scenario: "Bạn vừa chuyển sang căn hộ mới và muốn mời bạn Lisa tối thứ Sáu đến ăn tối (~30 từ):",
+        points: [
+          "Mời Lisa đến nhà mới ăn tối.",
+          "Ghi rõ giờ và địa chỉ mới.",
+          "Hỏi Lisa có thể mang chút đồ uống không."
+        ],
+        redemittel: [
+          "Liebe Lisa,",
+          "ich habe eine neue Wohnung und lade dich herzlich zum Essen ein!",
+          "Wir treffen uns am Freitag um 19 Uhr in der Parkstraße 12.",
+          "Kannst du bitte eine Flasche Saft mitbringen?",
+          "Bis Freitag! Liebe Grüße,"
+        ],
+        model: "Liebe Lisa,\n\nich habe endlich eine neue Wohnung! Möchtest du am Freitag um 19 Uhr zum Essen kommen? Meine Adresse ist Parkstraße 12. Kannst du bitte eine Flasche Apfelsaft mitbringen?\n\nBis Freitag!\nDein Minh",
+        modelVi: "Lisa thân mến, cuối cùng mình cũng có căn hộ mới rồi! Tối thứ Sáu lúc 19 giờ cậu qua ăn tối nhé? Địa chỉ nhà mình là Parkstraße 12. Cậu mang giúp mình một chai nước táo được không? Hẹn gặp thứ Sáu! Minh."
+      },
+      {
+        id: "aw5",
+        title: "Đề 5: Báo giáo viên nghỉ học vì bị ốm (Trang trọng – Sie)",
+        scenarioDe: "Sie sind krank und können heute nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin Frau Klein:",
+        pointsDe: [
+          "Entschuldigen Sie sich und schreiben Sie, warum Sie nicht kommen können.",
+          "Fragen Sie nach den Hausaufgaben.",
+          "Schreiben Sie, wann Sie wieder in den Kurs kommen."
+        ],
+        examHintDe: "Schreiben Sie circa 30 Wörter. Schreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie Anrede und Gruß nicht.",
+        scenario: "Bạn bị ốm nên hôm nay không thể đi học tiếng Đức. Hãy viết Email (~30 từ) gửi cô giáo Klein:",
+        points: [
+          "Xin lỗi và nói lý do bạn vắng mặt (bị ốm/sốt).",
+          "Hỏi bài tập về nhà.",
+          "Nói khi nào bạn quay lại lớp."
+        ],
+        redemittel: [
+          "Sehr geehrte Frau Klein,",
+          "es tut mir leid, aber heute kann ich leider nicht kommen, weil ich Fieber habe.",
+          "Können Sie mir bitte die Hausaufgaben schicken?",
+          "Am Montag komme ich wieder zum Kurs.",
+          "Vielen Dank! Mit freundlichen Grüßen,"
+        ],
+        model: "Sehr geehrte Frau Klein,\n\nes tut mir sehr leid, aber ich bin heute krank und kann nicht zum Kurs kommen. Können Sie mir bitte die Hausaufgaben schicken? Am Montag komme ich wieder.\n\nVielen Dank und herzliche Grüße\nMinh Nguyen",
+        modelVi: "Kính gửi cô Klein, em rất xin lỗi nhưng hôm nay em bị ốm không thể đến lớp được. Cô có thể gửi giúp em bài tập về nhà được không ạ? Thứ Hai em sẽ đi học lại. Em cảm ơn cô nhiều! Trân trọng, Minh Nguyen."
       }
     ];
 
@@ -1527,17 +1741,29 @@
                 </div>
               </div>
               <div class="space-y-3">
-                <audio id="a1-hoeren-audio" src="./audio/a1/${task.id}.mp3" controls playsinline preload="metadata" class="w-full h-10 rounded-lg" onloadedmetadata="this.playbackRate=${ttsRate === 0.75 ? 0.75 : 1.0}"></audio>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="seekA1Hoeren(-10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">-10s</button>
-                  <button type="button" onclick="toggleA1HoerenPlay()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
-                    <i data-lucide="play" class="w-4 h-4"></i> Phát / Dừng (MP3 Đức chuẩn)
-                  </button>
-                  <button type="button" onclick="seekA1Hoeren(10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">+10s</button>
-                  <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
-                    ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
-                  </button>
-                </div>
+                ${task.ttsOnly ? `
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="speakDE('${escJsAttr(task.audioText)}')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                      <i data-lucide="volume-2" class="w-4 h-4"></i> Phát bài nghe (Giọng Đức TTS)
+                    </button>
+                    <button type="button" onclick="stopDE()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">⏹ Dừng</button>
+                    <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
+                      ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
+                    </button>
+                  </div>
+                ` : `
+                  <audio id="a1-hoeren-audio" src="./audio/a1/${task.id}.mp3" controls playsinline preload="metadata" class="w-full h-10 rounded-lg" onloadedmetadata="this.playbackRate=${ttsRate === 0.75 ? 0.75 : 1.0}"></audio>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="seekA1Hoeren(-10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">-10s</button>
+                    <button type="button" onclick="toggleA1HoerenPlay()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                      <i data-lucide="play" class="w-4 h-4"></i> Phát / Dừng (MP3 Đức chuẩn)
+                    </button>
+                    <button type="button" onclick="seekA1Hoeren(10)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">+10s</button>
+                    <button type="button" onclick="toggleTr('${task.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-bold ml-auto">
+                      ${showTr ? "Ẩn Transkript" : "Xem Transkript & Dịch"}
+                    </button>
+                  </div>
+                `}
               </div>
               ${showTr ? `
                 <div class="p-4 rounded-xl bg-black/40 border border-slate-700 text-xs sm:text-sm space-y-2 animate-fade">
@@ -2297,12 +2523,13 @@
       `;
     }
 
+    // 1 SMALL Teil per day — zero duplicate prompts across the week!
     const A1_WRITING_WEEK_PLAN = [
-      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Email du lịch Dresden ~30 từ)" },
-      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw2", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tin nhắn từ chối sinh nhật ~30 từ)" },
-      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Email trang trọng ~30 từ)" },
-      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw2", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tin nhắn thân mật ~30 từ)" },
-      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "both", teilTag: "2 Teil (T1 + T2)", promptId: "aw1", desc: "Viết đủ 2 Teil: Teil 1 (Formular) + Teil 2 (Tự chọn đề & chấm tự động)" },
+      { key: "mon", dow: 1, short: "Thứ 2", label: "Thứ 2", mode: "teil1", teilTag: "1 bài: Teil 1", promptId: null, desc: "Chỉ làm 1 bài nhỏ: Điền biểu mẫu Formular (5 ô thông tin ~10 phút)" },
+      { key: "tue", dow: 2, short: "Thứ 3", label: "Thứ 3", mode: "teil2", teilTag: "1 bài: T2 · Đề 1", promptId: "aw1", desc: "Chỉ làm 1 bài nhỏ: Viết Email hỏi du lịch Dresden (~30 từ)" },
+      { key: "wed", dow: 3, short: "Thứ 4", label: "Thứ 4", mode: "teil2", teilTag: "1 bài: T2 · Đề 2", promptId: "aw2", desc: "Chỉ làm 1 bài nhỏ: Viết thư từ chối sinh nhật bạn Tom (~30 từ)" },
+      { key: "thu", dow: 4, short: "Thứ 5", label: "Thứ 5", mode: "teil2", teilTag: "1 bài: T2 · Đề 3", promptId: "aw3", desc: "Chỉ làm 1 bài nhỏ: Viết Email đặt phòng khách sạn (~30 từ)" },
+      { key: "fri", dow: 5, short: "Thứ 6", label: "Thứ 6", mode: "teil2", teilTag: "1 bài: T2 · Đề 4", promptId: "aw4", desc: "Chỉ làm 1 bài nhỏ: Mời bạn Lisa đến nhà mới ăn tối (~30 từ)" },
       { key: "sat", dow: 6, short: "Thứ 7", label: "Thứ 7", mode: "review", teilTag: "Ôn lại Teil 1", desc: "KHÔNG viết đề mới — ôn lại Formular & cách điền ngày tháng, số người, địa chỉ" },
       { key: "sun", dow: 0, short: "Chủ Nhật", label: "Chủ Nhật", mode: "review", teilTag: "Ôn lại Teil 2", desc: "KHÔNG viết đề mới — ôn lại các bài viết Teil 2 đã chấm & nghe lại bài chuẩn" }
     ];
@@ -2315,7 +2542,6 @@
     let selectedA1WritingDay = getTodayA1WritingWeekKey();
     let a1WeekendRewritingMode = "";
     let a1ManualPrompt = false;
-    let selectedA1SubTeil = "teil1";
 
     function selectA1WritingDay(dayKey) {
       const plan = A1_WRITING_WEEK_PLAN.find(d => d.key === dayKey);
@@ -2323,15 +2549,10 @@
       selectedA1WritingDay = dayKey;
       a1WeekendRewritingMode = "";
       a1ManualPrompt = false;
-      if (plan.mode === "both" && plan.promptId) {
+      if (plan.mode === "teil2" && plan.promptId) {
         state.selectedWriting = plan.promptId;
         saveState();
       }
-      renderApp();
-    }
-
-    function selectA1SubTeil(sub) {
-      selectedA1SubTeil = sub === "teil2" ? "teil2" : "teil1";
       renderApp();
     }
 
@@ -2348,8 +2569,8 @@
     function renderSchreiben() {
       const todayKey = getTodayA1WritingWeekKey();
       const activeDay = A1_WRITING_WEEK_PLAN.find(d => d.key === selectedA1WritingDay) || A1_WRITING_WEEK_PLAN[0];
-      const effectiveMode = activeDay.mode === "review" ? (a1WeekendRewritingMode || "review") : selectedA1SubTeil;
-      if (activeDay.mode === "both" && activeDay.promptId && !a1ManualPrompt) {
+      const effectiveMode = activeDay.mode === "review" ? (a1WeekendRewritingMode || "review") : activeDay.mode;
+      if (activeDay.mode === "teil2" && activeDay.promptId && !a1ManualPrompt) {
         state.selectedWriting = activeDay.promptId;
       }
       const p = A1_WRITING_PROMPTS.find(x => x.id === state.selectedWriting) || A1_WRITING_PROMPTS[0];
@@ -2378,8 +2599,8 @@
         <div class="card-night rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Lịch luyện Viết A1 (Mỗi ngày 2 Teil · Cuối tuần ôn lại)</div>
-              <p class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-200">Thứ 2 – Thứ 6:</strong> Mỗi ngày làm <strong class="text-white">đúng 2 Teil</strong> (Teil 1 Formular + Teil 2 Viết thư ~30 từ). <strong class="text-amber-300">Thứ 7 &amp; Chủ Nhật:</strong> Không viết đề mới, chỉ ôn lại!</p>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Lịch luyện Viết A1 (Đúng 1 bài nhỏ / ngày · Không trùng đề)</div>
+              <p class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-200">Thứ 2:</strong> Chỉ làm <strong class="text-white">Teil 1 (Formular)</strong>. <strong class="text-slate-200">Thứ 3 – Thứ 6:</strong> Mỗi ngày viết <strong class="text-white">đúng 1 đề Teil 2 mới</strong> (~30 từ). <strong class="text-amber-300">Thứ 7 &amp; CN:</strong> Chỉ ôn lại!</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-extrabold ${activeDay.mode === 'review' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
               ${activeDay.label}: ${activeDay.teilTag}
@@ -2406,16 +2627,9 @@
               `;
             }).join("")}
           </div>
-          ${activeDay.mode === "both" ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="selectA1SubTeil('teil1')"
-                class="p-2.5 rounded-xl border text-left transition ${effectiveMode === 'teil1' ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-amber-400'}">
-                <div class="text-xs font-extrabold">Bài 1/2 · Teil 1 (Điền biểu mẫu Formular) ${state.formChecked ? `· ✓ ${formScore}/5` : ''}</div>
-              </button>
-              <button type="button" onclick="selectA1SubTeil('teil2')"
-                class="p-2.5 rounded-xl border text-left transition ${effectiveMode === 'teil2' ? 'bg-sky-500 text-slate-950 border-sky-400 font-extrabold' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-sky-400'}">
-                <div class="text-xs font-extrabold">Bài 2/2 · Teil 2 (Viết thư ngắn ~30 từ) ${state.writingGrades && state.writingGrades[p.id] ? `· ✓ ${state.writingGrades[p.id].total10}/10` : ''}</div>
-              </button>
+          ${activeDay.mode === "teil1" || activeDay.mode === "teil2" ? `
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-sky-200 font-semibold">
+              🎯 Nhiệm vụ ${activeDay.label}: <strong>${activeDay.desc}</strong> — không cần làm thêm Teil khác hôm nay!
             </div>
           ` : ''}
         </div>
