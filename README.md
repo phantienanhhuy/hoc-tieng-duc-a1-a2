@@ -1,14 +1,20 @@
 # Học Tiếng Đức A1 & A2 — Lộ Trình Tích Hợp
 
-Ứng dụng web tích hợp hai lộ trình tự học tiếng Đức trong cùng một giao diện với thanh chuyển đổi nhanh ở phía trên:
+Ứng dụng web tích hợp hai lộ trình tự học tiếng Đức trong cùng một giao diện với thanh chuyển đổi nhanh ở phía trên (hoặc phía dưới trên điện thoại):
 
 - **☀️ Netzwerk neu A2 (Ban ngày · 06:00 – 17:00):** Lộ trình 60 ngày, đủ 12 chương, 72 bài tập ngữ pháp & sửa lỗi, ôn xen kẽ bài cũ, luyện nghe/đọc/viết/nói.
 - **🌙 Goethe A1 Ca Tối (Buổi tối · 22:00 – 00:00):** Lộ trình 30 đêm, giao diện tối bảo vệ mắt, 6 chặng tự động luyện đủ 4 kỹ năng Start Deutsch 1.
 
+## Chế độ nhiều tài khoản (Multi-Account)
+
+- **Tài khoản trên thiết bị (hoạt động ngay, không cần server):** Bấm nút hồ sơ ở góc phải thanh điều hướng để tạo, chỉnh sửa (tên, avatar, màu, mục tiêu, mã PIN 4 số tùy chọn), chuyển đổi nhanh hoặc xóa tài khoản. Mỗi người học có tiến độ A1, A2, từ vựng đã thuộc, lịch ôn SRS và bài viết nháp tách riêng hoàn toàn.
+- **🏆 Bảng tiến độ:** So sánh % hoàn thành, ngày/đêm đã học và từ vựng đã thuộc giữa các thành viên trên thiết bị.
+- **🌐 Đăng nhập Online đa thiết bị (Supabase / Firebase):** Mở tab **Online** → **Cấu hình Server Online** để kết nối dự án Supabase hoặc Firebase miễn phí (kèm sẵn SQL tạo bảng + Firestore Security Rules và link mời chia sẻ nhanh cho bạn bè). Khi bật, nhiều người có thể tự đăng ký bằng Email/Mật khẩu và đồng bộ tiến độ giữa điện thoại, iPad và máy tính.
+
 ## Tính năng lưu dữ liệu
 
-- **Tự động lưu (`localStorage`):** Toàn bộ tiến độ ngày/đêm học, từ vựng đã thuộc, đáp án trắc nghiệm và bài viết nháp của cả A1 và A2 đều được tự động lưu trên trình duyệt.
-- **Sao lưu & Khôi phục (`💾 Dữ liệu`):** Bấm nút **Dữ liệu** trên thanh trên cùng để tải file sao lưu `.json` hoặc khôi phục lại tiến độ khi chuyển thiết bị (điện thoại ↔ máy tính).
+- **Tự động lưu (`localStorage`):** Tiến độ của tài khoản đầu tiên giữ nguyên ở key cũ (`netzwerk_neu_a2_state_v1`, `goethe_a1_night_state_v1`) để không mất dữ liệu đã học; các tài khoản mới được lưu tách riêng theo ID.
+- **Sao lưu & Đồng bộ (`☁️ Dữ liệu`):** Hỗ trợ đồng bộ GitHub Gist riêng tư theo từng tài khoản, xuất/khôi phục file `.json` cho **1 hồ sơ** hoặc **tất cả tài khoản**.
 
 ## Cách bật GitHub Pages
 

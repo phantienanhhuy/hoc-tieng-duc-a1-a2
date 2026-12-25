@@ -47,6 +47,34 @@
       order: 0;
     }
 
+    /* Optional invite config banner */
+    .invite-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0C4A6E;
+      border-bottom: 1px solid #0284C7;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #E0F2FE;
+      z-index: 1200;
+      order: 0;
+    }
+    .invite-banner.show { display: flex; }
+    .invite-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .invite-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .invite-btn.accept { background: #38BDF8; color: #082F49; }
+    .invite-btn.dismiss { background: rgba(15, 23, 42, 0.4); color: #E0F2FE; }
+
     /* Switcher Bar: Bottom tab bar on mobile (avoids Dynamic Island), top bar on desktop */
     .hub-bar {
       flex-shrink: 0;
@@ -55,12 +83,12 @@
       border-top: 1px solid var(--border-bar);
       padding-top: 8px;
       padding-bottom: max(10px, env(safe-area-inset-bottom));
-      padding-left: max(10px, env(safe-area-inset-left));
-      padding-right: max(10px, env(safe-area-inset-right));
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       position: relative;
       z-index: 1000;
       touch-action: manipulation;
@@ -95,7 +123,7 @@
       border: 1px solid #334155;
       border-radius: 13px;
       padding: 3px;
-      gap: 4px;
+      gap: 3px;
       flex: 1;
       max-width: 520px;
       min-width: 0;
@@ -107,16 +135,16 @@
       background: transparent;
       color: #CBD5E1;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       min-height: 38px;
-      padding: 6px 8px;
+      padding: 6px 6px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       white-space: nowrap;
       min-width: 0;
@@ -126,10 +154,7 @@
       -webkit-user-select: none;
     }
 
-    .switch-btn:active {
-      transform: scale(0.97);
-    }
-
+    .switch-btn:active { transform: scale(0.97); }
     .switch-btn:hover:not(.active-a2):not(.active-a1) {
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
@@ -155,18 +180,16 @@
     }
 
     .pill-stat {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.14);
       line-height: 1.2;
       pointer-events: none;
     }
 
-    .switch-btn > span {
-      pointer-events: none;
-    }
+    .switch-btn > span { pointer-events: none; }
 
     .switch-btn:not(.active-a2):not(.active-a1) .pill-stat {
       background: rgba(148, 163, 184, 0.16);
@@ -177,8 +200,76 @@
     .hub-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+    }
+
+    .account-btn {
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 4px 7px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      max-width: 170px;
+    }
+
+    .account-btn:hover {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    .nav-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #3B82F6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-avatar .online-pip {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22C55E;
+      border: 1.5px solid #0F172A;
+      display: none;
+    }
+    .nav-avatar .online-pip.show { display: block; }
+
+    .account-name-label {
+      display: none;
+      max-width: 95px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .account-caret {
+      display: none;
+      font-size: 9px;
+      color: #94A3B8;
     }
 
     .data-btn {
@@ -189,12 +280,12 @@
       font-size: 12.5px;
       font-weight: 700;
       min-height: 38px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
       touch-action: manipulation;
@@ -244,46 +335,46 @@
       background: transparent;
     }
 
-    .app-frame.visible {
-      display: block;
-    }
+    .app-frame.visible { display: block; }
 
-    /* Data Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.78);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.nested { z-index: 2500; }
 
     .modal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       background: #111827;
       border: 1px solid #334155;
       border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+      padding: 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
       color: #F8FAFC;
       max-height: 90dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
+    .modal-card.compact { max-width: 380px; }
+
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
 
     .modal-head h2 {
@@ -307,26 +398,442 @@
       align-items: center;
       justify-content: center;
       touch-action: manipulation;
+      flex-shrink: 0;
     }
 
     .close-btn:hover { background: #334155; color: #FFFFFF; }
 
-    .status-banner {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #86EFAC;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
+    /* Account Modal Tabs */
+    .acct-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      border-radius: 11px;
+      padding: 3px;
+      gap: 4px;
       margin-bottom: 14px;
     }
 
+    .acct-tab {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .acct-tab.active {
+      background: #1E293B;
+      color: #F8FAFC;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .acct-pane { display: none; }
+    .acct-pane.active { display: block; }
+
+    /* Active Learner Hero */
+    .active-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+    }
+    .avatar-circle.sm { width: 38px; height: 38px; font-size: 18px; }
+
+    .active-info { flex: 1; min-width: 0; }
+    .active-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .active-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #F8FAFC;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 210px;
+    }
+    .mini-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .mini-badge.green {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86EFAC;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .mini-badge.amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .active-meta {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 3px;
+    }
+    .active-sub {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    /* Account List */
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .acct-row {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .acct-row.is-active {
+      border-color: #38BDF8;
+      background: rgba(14, 165, 233, 0.09);
+    }
+    .acct-row-info { flex: 1; min-width: 0; }
+    .acct-row-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .acct-row-stats {
+      font-size: 11.5px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+    .mini-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: #CBD5E1;
+      font-weight: 700;
+    }
+    .mini-bar-track {
+      flex: 1;
+      height: 5px;
+      background: #0F172A;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .mini-bar-fill.a2 { background: #38BDF8; }
+    .mini-bar-fill.a1 { background: #F59E0B; }
+
+    .acct-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0F172A;
+      color: #CBD5E1;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .icon-btn:hover:not(:disabled) { background: #334155; color: #FFFFFF; }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .icon-btn.danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5); color: #FCA5A5; }
+
+    .switch-pill-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      background: #2563EB;
+      color: #FFFFFF;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .switch-pill-btn:hover { background: #1D4ED8; }
+    .switch-pill-btn.current {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86EFAC;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      cursor: default;
+    }
+
+    /* Create / Edit Account Form */
+    .form-box {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .form-box.open { display: block; }
+    .form-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .emoji-opt {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid #334155;
+      background: #1E293B;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+    .emoji-opt.selected {
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.2);
+      transform: scale(1.06);
+    }
+
+    .color-opt {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .color-opt.selected {
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px #38BDF8;
+      transform: scale(1.1);
+    }
+
+    /* Leaderboard */
+    .group-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .gstat-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .gstat-val { font-size: 18px; font-weight: 900; color: #F8FAFC; }
+    .gstat-lbl { font-size: 10.5px; color: #94A3B8; font-weight: 700; margin-top: 2px; }
+
+    .lb-row {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .lb-row.is-active {
+      border-color: #38BDF8;
+      background: rgba(14, 165, 233, 0.08);
+    }
+    .lb-rank {
+      width: 26px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #CBD5E1;
+      flex-shrink: 0;
+    }
+    .lb-body { flex: 1; min-width: 0; }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lb-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lb-pct { font-size: 13px; font-weight: 900; color: #38BDF8; flex-shrink: 0; }
+    .lb-track {
+      height: 7px;
+      background: #0F172A;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 5px 0 4px;
+    }
+    .lb-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38BDF8, #F59E0B);
+    }
+    .lb-sub { font-size: 11px; color: #94A3B8; }
+
+    /* Online Auth Tab */
+    .online-banner {
+      background: rgba(14, 165, 233, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+    .online-banner.connected {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #DCFCE7;
+    }
+    .online-banner strong { color: #F8FAFC; }
+
+    .auth-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+    .auth-toggle button {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .auth-toggle button.active { background: #1E293B; color: #F8FAFC; }
+
+    details.cfg-details {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    details.cfg-details summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7DD3FC;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.cfg-details summary::-webkit-details-marker { display: none; }
+    details.cfg-details[open] summary { margin-bottom: 8px; }
+
+    .code-hint {
+      background: #020617;
+      border: 1px solid #1E293B;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 8px;
+      line-height: 1.45;
+      max-height: 130px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    /* Data Modal Elements */
     .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
@@ -345,25 +852,15 @@
       margin-bottom: 4px;
     }
 
-    .stat-box .v {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #F8FAFC;
-    }
+    .stat-box .v { font-size: 15px; font-weight: 800; color: #F8FAFC; }
+    .stat-box .s { font-size: 11.5px; color: #CBD5E1; margin-top: 3px; }
 
-    .stat-box .s {
-      font-size: 11.5px;
-      color: #CBD5E1;
-      margin-top: 3px;
-    }
-
-    /* Cloud Sync Section */
     .cloud-box {
       background: rgba(14, 165, 233, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
     }
 
     .cloud-head {
@@ -374,11 +871,7 @@
       margin-bottom: 8px;
     }
 
-    .cloud-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #7DD3FC;
-    }
+    .cloud-title { font-size: 13px; font-weight: 800; color: #7DD3FC; }
 
     .cloud-status {
       font-size: 11px;
@@ -388,24 +881,15 @@
       background: rgba(148, 163, 184, 0.16);
       color: #CBD5E1;
     }
-
-    .cloud-status.ok {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86EFAC;
-    }
+    .cloud-status.ok { background: rgba(34, 197, 94, 0.18); color: #86EFAC; }
 
     .cloud-desc {
       font-size: 12px;
       color: #CBD5E1;
       line-height: 1.45;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-
-    .cloud-desc a {
-      color: #38BDF8;
-      font-weight: 700;
-      text-decoration: underline;
-    }
+    .cloud-desc a { color: #38BDF8; font-weight: 700; text-decoration: underline; }
 
     .field-label {
       display: block;
@@ -416,7 +900,7 @@
       margin-top: 8px;
     }
 
-    .field-input {
+    .field-input, .field-select {
       width: 100%;
       background: #0F172A;
       border: 1px solid #334155;
@@ -427,10 +911,7 @@
       padding: 9px 10px;
       outline: none;
     }
-
-    .field-input:focus {
-      border-color: #38BDF8;
-    }
+    .field-input:focus, .field-select:focus { border-color: #38BDF8; }
 
     .checkbox-row {
       display: flex;
@@ -441,33 +922,19 @@
       color: #E2E8F0;
       cursor: pointer;
     }
-
-    .checkbox-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: #38BDF8;
-    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: #38BDF8; }
 
     .section-divider {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #94A3B8;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin: 14px 0 8px;
+      margin: 12px 0 8px;
     }
 
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .action-stack { display: flex; flex-direction: column; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .modal-btn {
       border: none;
@@ -484,26 +951,49 @@
       transition: opacity 0.15s ease, transform 0.1s ease;
       touch-action: manipulation;
     }
-
     .modal-btn:active { transform: scale(0.98); }
     .modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sky { background: #0284C7; color: #FFFFFF; }
     .btn-emerald { background: #059669; color: #FFFFFF; }
     .btn-primary { background: #2563EB; color: #FFFFFF; }
     .btn-amber { background: #F59E0B; color: #0B1120; }
+    .btn-danger { background: #DC2626; color: #FFFFFF; }
     .btn-secondary { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
     .btn-secondary:hover { background: #334155; }
 
+    .form-error {
+      color: #FCA5A5;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
     .modal-note {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 11.5px;
       color: #94A3B8;
       line-height: 1.5;
     }
 
+    .pin-input {
+      text-align: center;
+      letter-spacing: 0.5em;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 12px;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shakeX 0.3s ease; }
+
     .hub-toast {
       position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0F172A;
@@ -521,17 +1011,18 @@
       max-width: 92vw;
       text-align: center;
     }
+    .hub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .hub-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    @media (min-width: 480px) {
+      .account-name-label { display: inline; }
+      .account-caret { display: inline; }
+      .switch-btn { font-size: 13px; gap: 5px; padding: 6px 8px; }
+      .pill-stat { font-size: 10.5px; padding: 2px 6px; }
     }
 
     @media (min-width: 640px) {
-      .hub-bar {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
+      .hub-bar { padding-left: 16px; padding-right: 16px; gap: 8px; }
+      .hub-actions { gap: 6px; }
       .switch-sub { display: inline; }
       .data-label-full { display: inline; }
     }
@@ -545,15 +1036,26 @@
         padding-top: 8px;
         padding-bottom: 8px;
       }
+      .hub-toast { bottom: 20px; }
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 920px) {
       .hub-brand { display: flex; }
+      .account-name-label { max-width: 120px; }
     }
   </style>
 </head>
 <body>
   <div class="safe-top" aria-hidden="true"></div>
+
+  <!-- Optional Shared Server Config Banner -->
+  <div id="invite-banner" class="invite-banner" role="region" aria-label="Cấu hình đồng bộ được chia sẻ">
+    <span id="invite-banner-text">🔗 Link này có sẵn cấu hình đăng nhập Online. Bật ngay để đồng bộ đa thiết bị?</span>
+    <div class="invite-actions">
+      <button type="button" id="btn-invite-accept" class="invite-btn accept">Bật ngay</button>
+      <button type="button" id="btn-invite-dismiss" class="invite-btn dismiss">Bỏ qua</button>
+    </div>
+  </div>
 
   <!-- Unified Selection Bar -->
   <header class="hub-bar">
@@ -589,6 +1091,15 @@
     </div>
 
     <div class="hub-actions">
+      <button type="button" id="btn-account-modal" class="account-btn" title="Tài khoản học viên &amp; chuyển người học">
+        <span id="nav-avatar" class="nav-avatar" aria-hidden="true">
+          <span id="nav-avatar-emoji">🇩🇪</span>
+          <span id="nav-online-pip" class="online-pip"></span>
+        </span>
+        <span id="nav-account-name" class="account-name-label">Học viên 1</span>
+        <span class="account-caret" aria-hidden="true">▾</span>
+      </button>
+
       <button type="button" id="btn-data-modal" class="data-btn" title="Sao lưu &amp; đồng bộ dữ liệu học tập">
         <span id="save-dot" class="save-dot" aria-hidden="true"></span>
         <span>☁️ <span class="data-label-full">Dữ liệu</span></span>
@@ -602,13 +1113,207 @@
     <iframe id="frame-a1" class="app-frame" title="Goethe A1 Ca Tối (30 Đêm)"></iframe>
   </main>
 
+  <!-- Account Hub Modal -->
+  <div id="account-modal" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <div class="modal-head">
+        <h2 id="account-modal-title">👥 Tài Khoản Học Viên</h2>
+        <button type="button" id="btn-close-account-modal" class="close-btn" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="acct-tabs" role="tablist">
+        <button type="button" class="acct-tab active" data-acct-tab="profiles">👥 Tài khoản</button>
+        <button type="button" class="acct-tab" data-acct-tab="board">🏆 Bảng tiến độ</button>
+        <button type="button" class="acct-tab" data-acct-tab="online">🌐 Online</button>
+      </div>
+
+      <!-- Tab 1: Local Multi-Account Profiles -->
+      <div id="acct-pane-profiles" class="acct-pane active">
+        <div id="active-account-hero"></div>
+
+        <div class="section-divider" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
+          <span>Danh sách người học trên máy</span>
+          <span id="acct-count-label">1 tài khoản</span>
+        </div>
+        <div id="account-list" class="account-list"></div>
+
+        <!-- Inline Create / Edit Profile Form -->
+        <div id="acct-form-box" class="form-box">
+          <div class="form-box-title">
+            <span id="acct-form-title">➕ Tạo tài khoản mới</span>
+            <button type="button" id="btn-cancel-acct-form" class="close-btn" style="width:28px;height:28px;font-size:15px;" aria-label="Hủy">×</button>
+          </div>
+          <input type="hidden" id="acct-form-id" value="" />
+
+          <label class="field-label" for="acct-name-input">Tên người học</label>
+          <input id="acct-name-input" class="field-input" type="text" maxlength="28" placeholder="Ví dụ: Anh Huy, Minh Anh, Bạn Lan..." />
+
+          <label class="field-label" for="acct-goal-select">Mục tiêu học tập</label>
+          <select id="acct-goal-select" class="field-select">
+            <option value="A1 & A2">Song song A1 &amp; A2</option>
+            <option value="Tập trung A2">Tập trung Netzwerk neu A2</option>
+            <option value="Tập trung A1">Tập trung Goethe A1</option>
+          </select>
+
+          <label class="field-label">Chọn biểu tượng (Avatar)</label>
+          <div id="avatar-picker" class="picker-grid"></div>
+
+          <label class="field-label">Màu nhận diện</label>
+          <div id="color-picker" class="picker-grid"></div>
+
+          <label class="field-label" for="acct-pin-input" id="acct-pin-label">Mã PIN khóa hồ sơ (tùy chọn, 4 chữ số)</label>
+          <input id="acct-pin-input" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="Để trống nếu không cần khóa" autocomplete="new-password" />
+          <label id="acct-remove-pin-wrap" class="checkbox-row" style="display:none;margin:6px 0 4px;">
+            <input id="acct-remove-pin-check" type="checkbox" />
+            <span>Gỡ mã PIN hiện tại</span>
+          </label>
+
+          <div id="acct-form-error" class="form-error"></div>
+
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" id="btn-save-acct-form" class="modal-btn btn-emerald">💾 Lưu tài khoản</button>
+            <button type="button" id="btn-cancel-acct-form-2" class="modal-btn btn-secondary">Hủy</button>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" id="btn-open-create-acct" class="modal-btn btn-primary">
+            ➕ Tạo tài khoản học viên mới
+          </button>
+          <button type="button" id="btn-share-site-link" class="modal-btn btn-secondary">
+            🔗 Sao chép link mời bạn bè cùng học
+          </button>
+        </div>
+
+        <p class="modal-note">
+          Mỗi tài khoản có tiến độ A1 &amp; A2, từ vựng đã thuộc, lịch ôn SRS và bài viết nháp <strong>hoàn toàn tách riêng</strong>. Dữ liệu cũ của bạn đã được giữ nguyên ở tài khoản đầu tiên.
+        </p>
+      </div>
+
+      <!-- Tab 2: Group Progress / Leaderboard -->
+      <div id="acct-pane-board" class="acct-pane">
+        <div class="group-stats">
+          <div class="gstat-box">
+            <div class="gstat-val" id="lb-stat-users">1</div>
+            <div class="gstat-lbl">Người học</div>
+          </div>
+          <div class="gstat-box">
+            <div class="gstat-val" id="lb-stat-days">0</div>
+            <div class="gstat-lbl">Ngày/đêm xong</div>
+          </div>
+          <div class="gstat-box">
+            <div class="gstat-val" id="lb-stat-vocab">0</div>
+            <div class="gstat-lbl">Từ A2 thuộc</div>
+          </div>
+        </div>
+        <div id="leaderboard-list"></div>
+        <p class="modal-note">
+          Điểm xếp hạng tính trên <strong>% hoàn thành lộ trình</strong> (50% A2 + 50% A1). Thêm nhiều hồ sơ hoặc đăng nhập Online để học cùng gia đình và bạn bè!
+        </p>
+      </div>
+
+      <!-- Tab 3: Online Multi-Device Accounts (Supabase / Firebase) -->
+      <div id="acct-pane-online" class="acct-pane">
+        <div id="online-status-banner" class="online-banner"></div>
+
+        <!-- Signed-in view -->
+        <div id="online-signed-in-box" style="display:none;">
+          <div class="stat-box" style="margin-bottom:10px;">
+            <div class="k" id="online-user-provider">ĐANG ĐĂNG NHẬP</div>
+            <div class="v" id="online-user-email" style="font-size:14px;word-break:break-all;">—</div>
+            <div class="s" id="online-user-sync">Chưa đồng bộ lần nào</div>
+          </div>
+          <label class="checkbox-row">
+            <input id="online-autosync-check" type="checkbox" checked />
+            <span>Tự động đồng bộ tiến độ lên Cloud sau khi học</span>
+          </label>
+          <div class="action-stack">
+            <div class="btn-row">
+              <button type="button" id="btn-online-push" class="modal-btn btn-sky">☁️ Đẩy lên Cloud</button>
+              <button type="button" id="btn-online-pull" class="modal-btn btn-emerald">📥 Tải từ Cloud</button>
+            </div>
+            <button type="button" id="btn-online-logout" class="modal-btn btn-secondary">🚪 Đăng xuất Online (giữ dữ liệu trên máy)</button>
+          </div>
+        </div>
+
+        <!-- Auth form (shown when provider is configured & signed out) -->
+        <div id="online-auth-box" style="display:none;">
+          <div class="auth-toggle">
+            <button type="button" id="btn-auth-mode-login" class="active">Đăng nhập</button>
+            <button type="button" id="btn-auth-mode-register">Đăng ký mới</button>
+          </div>
+          <div id="auth-name-wrap" style="display:none;">
+            <label class="field-label" for="auth-name-input">Tên hiển thị</label>
+            <input id="auth-name-input" class="field-input" type="text" maxlength="28" placeholder="Tên của bạn" />
+          </div>
+          <label class="field-label" for="auth-email-input">Email</label>
+          <input id="auth-email-input" class="field-input" type="email" placeholder="ban@example.com" autocomplete="email" />
+          <label class="field-label" for="auth-pass-input">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input id="auth-pass-input" class="field-input" type="password" placeholder="••••••" autocomplete="current-password" />
+          <div id="auth-error" class="form-error"></div>
+          <button type="button" id="btn-auth-submit" class="modal-btn btn-sky" style="width:100%;margin-top:8px;">
+            🔑 Đăng nhập
+          </button>
+        </div>
+
+        <!-- Collapsible Backend Server Setup -->
+        <details id="online-cfg-details" class="cfg-details">
+          <summary>
+            <span>⚙️ Cấu hình Server Online (Supabase / Firebase)</span>
+            <span>▾</span>
+          </summary>
+          <p class="cloud-desc" style="margin-bottom:6px;">
+            Web chạy tĩnh trên GitHub Pages. Để nhiều người tự đăng ký bằng Email/Mật khẩu &amp; đồng bộ giữa nhiều điện thoại/máy tính, bạn chỉ cần tạo 1 dự án miễn phí trên <strong>Supabase</strong> (khuyến nghị) hoặc <strong>Firebase</strong> rồi dán thông tin công khai bên dưới.
+          </p>
+
+          <label class="field-label" for="online-provider-select">Nền tảng Cloud</label>
+          <select id="online-provider-select" class="field-select">
+            <option value="none">Tắt (chỉ dùng tài khoản trên thiết bị)</option>
+            <option value="supabase">Supabase Auth + Database (Khuyến nghị)</option>
+            <option value="firebase">Firebase Auth + Firestore</option>
+          </select>
+
+          <div id="cfg-supabase-fields" style="display:none;">
+            <label class="field-label" for="sb-url-input">Supabase Project URL</label>
+            <input id="sb-url-input" class="field-input" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" />
+            <label class="field-label" for="sb-key-input">Supabase Anon Public Key</label>
+            <input id="sb-key-input" class="field-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" />
+            <div class="code-hint" id="sb-sql-snippet"></div>
+            <button type="button" id="btn-copy-sb-sql" class="modal-btn btn-secondary" style="width:100%;margin-top:6px;padding:7px 10px;font-size:12px;">
+              📋 Sao chép SQL tạo bảng Supabase
+            </button>
+          </div>
+
+          <div id="cfg-firebase-fields" style="display:none;">
+            <label class="field-label" for="fb-key-input">Firebase Web API Key</label>
+            <input id="fb-key-input" class="field-input" type="text" placeholder="AIzaSy..." autocomplete="off" />
+            <label class="field-label" for="fb-project-input">Firebase Project ID</label>
+            <input id="fb-project-input" class="field-input" type="text" placeholder="hoc-tieng-duc-12345" autocomplete="off" />
+            <div class="code-hint" id="fb-rules-snippet"></div>
+            <button type="button" id="btn-copy-fb-rules" class="modal-btn btn-secondary" style="width:100%;margin-top:6px;padding:7px 10px;font-size:12px;">
+              📋 Sao chép Firestore Security Rules
+            </button>
+          </div>
+
+          <div id="cfg-error" class="form-error"></div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" id="btn-save-online-cfg" class="modal-btn btn-emerald">💾 Lưu cấu hình</button>
+            <button type="button" id="btn-copy-invite-cfg" class="modal-btn btn-secondary">🔗 Link mời có sẵn</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
   <!-- Data Backup & Cloud Sync Modal -->
   <div id="data-modal" class="modal-backdrop">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
       <div class="modal-head">
-        <h2 id="data-modal-title">☁️ Lưu &amp; Đồng Bộ Online</h2>
+        <h2 id="data-modal-title">☁️ Lưu &amp; Đồng Bộ Dữ Liệu</h2>
         <button type="button" id="btn-close-modal" class="close-btn" aria-label="Đóng">×</button>
       </div>
+
+      <div id="data-active-acct-bar" class="online-banner" style="padding:9px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;"></div>
 
       <div class="stat-grid">
         <div class="stat-box">
@@ -623,81 +1328,168 @@
         </div>
       </div>
 
-      <!-- Cloud Sync via Private GitHub Gist -->
+      <!-- Cloud Sync via Private GitHub Gist (per account) -->
       <div class="cloud-box">
         <div class="cloud-head">
-          <span class="cloud-title">☁️ Đồng bộ Cloud (GitHub Gist riêng tư)</span>
+          <span class="cloud-title">☁️ GitHub Gist riêng tư (tài khoản này)</span>
           <span id="cloud-status-badge" class="cloud-status">Chưa bật</span>
         </div>
         <p class="cloud-desc">
-          Miễn phí &amp; riêng tư bằng tài khoản GitHub của bạn.
-          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Hoc-Tieng-Duc-A1-A2-Sync" target="_blank" rel="noopener">Bấm vào đây để tạo Token (đã tích sẵn quyền gist)</a>, cuộn xuống bấm <strong>Generate token</strong> rồi dán vào ô bên dưới.
+          Sao lưu riêng từng học viên qua tài khoản GitHub.
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Hoc-Tieng-Duc-A1-A2-Sync" target="_blank" rel="noopener">Tạo Token (quyền gist)</a>, rồi dán vào ô bên dưới.
         </p>
 
         <label class="field-label" for="gist-token-input">GitHub Token (chỉ lưu trên máy bạn)</label>
         <input id="gist-token-input" class="field-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
 
-        <label class="field-label" for="gist-id-input">Gist ID (để trống lần đầu để tự tạo, dán cùng ID trên máy khác)</label>
+        <label class="field-label" for="gist-id-input">Gist ID (để trống lần đầu để tự tạo)</label>
         <input id="gist-id-input" class="field-input" type="text" placeholder="Tự động điền sau khi bấm Đẩy lên Cloud" autocomplete="off" />
 
         <label class="checkbox-row">
           <input id="cloud-autosync-check" type="checkbox" checked />
-          <span>Tự động lưu lên Cloud mỗi khi học xong</span>
+          <span>Tự động lưu lên Gist mỗi khi học xong</span>
         </label>
 
         <div class="btn-row">
-          <button type="button" id="btn-cloud-push" class="modal-btn btn-sky">
-            ☁️ Đẩy lên Cloud
-          </button>
-          <button type="button" id="btn-cloud-pull" class="modal-btn btn-emerald">
-            📥 Tải từ Cloud
-          </button>
+          <button type="button" id="btn-cloud-push" class="modal-btn btn-sky">☁️ Đẩy lên Gist</button>
+          <button type="button" id="btn-cloud-pull" class="modal-btn btn-emerald">📥 Tải từ Gist</button>
         </div>
       </div>
 
       <div class="section-divider">Sao lưu thủ công (Offline)</div>
       <div class="action-stack">
         <div class="btn-row">
-          <button type="button" id="btn-export-file" class="modal-btn btn-primary">
-            ⬇️ Tải file .json
-          </button>
-          <button type="button" id="btn-import-file" class="modal-btn btn-amber">
-            ⬆️ Khôi phục file
-          </button>
+          <button type="button" id="btn-export-file" class="modal-btn btn-primary">⬇️ Xuất hồ sơ này</button>
+          <button type="button" id="btn-export-all" class="modal-btn btn-emerald">📦 Xuất tất cả</button>
         </div>
-        <button type="button" id="btn-copy-backup" class="modal-btn btn-secondary">
-          📋 Sao chép mã sao lưu
-        </button>
+        <div class="btn-row">
+          <button type="button" id="btn-import-file" class="modal-btn btn-amber">⬆️ Khôi phục file</button>
+          <button type="button" id="btn-copy-backup" class="modal-btn btn-secondary">📋 Sao chép mã</button>
+        </div>
         <input id="import-file-input" type="file" accept=".json,application/json" style="display:none" />
       </div>
 
       <p class="modal-note">
-        Tiến độ A1 &amp; A2 luôn tự động lưu trên trình duyệt này. Khi bật đồng bộ Cloud, bạn chỉ cần nhập cùng <strong>Token</strong> &amp; <strong>Gist ID</strong> trên điện thoại và máy tính để dữ liệu luôn khớp nhau.
+        Hỗ trợ khôi phục cả file sao lưu cũ (1 tài khoản) và file sao lưu tất cả học viên. Token GitHub luôn lưu cục bộ trên trình duyệt này.
       </p>
+    </div>
+  </div>
+
+  <!-- PIN Entry Modal -->
+  <div id="pin-modal" class="modal-backdrop nested">
+    <div class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+      <div class="modal-head">
+        <h2 id="pin-modal-title">🔒 Nhập mã PIN</h2>
+        <button type="button" id="btn-close-pin-modal" class="close-btn" aria-label="Đóng">×</button>
+      </div>
+      <p id="pin-modal-desc" class="cloud-desc">Nhập mã PIN 4 chữ số để mở tài khoản.</p>
+      <input id="pin-prompt-input" class="field-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+      <div id="pin-modal-error" class="form-error" style="text-align:center;"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button type="button" id="btn-pin-confirm" class="modal-btn btn-primary">Mở khóa</button>
+        <button type="button" id="btn-pin-cancel" class="modal-btn btn-secondary">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop nested">
+    <div class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-head">
+        <h2 id="confirm-modal-title">⚠️ Xác nhận</h2>
+        <button type="button" id="btn-close-confirm-modal" class="close-btn" aria-label="Đóng">×</button>
+      </div>
+      <p id="confirm-modal-desc" class="cloud-desc" style="font-size:13px;line-height:1.55;"></p>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="btn-confirm-ok" class="modal-btn btn-danger">Xác nhận</button>
+        <button type="button" id="btn-confirm-cancel" class="modal-btn btn-secondary">Hủy</button>
+      </div>
     </div>
   </div>
 
   <div id="hub-toast" class="hub-toast" role="status" aria-live="polite"></div>
 
   <script>
+    // =========================================================================
+    // CONSTANTS & KEYS
+    // =========================================================================
     const KEY_A2 = "netzwerk_neu_a2_state_v1";
     const KEY_A1 = "goethe_a1_night_state_v1";
     const KEY_HUB = "german_hub_active_course_v1";
-    const KEY_CLOUD = "german_hub_cloud_cfg_v1";
+    const KEY_CLOUD = "german_hub_cloud_cfg_v1"; // legacy default account Gist cfg
+    const KEY_ACCOUNTS = "german_hub_accounts_v1";
+    const KEY_ACTIVE_ACCOUNT = "german_hub_active_account_v1";
+    const KEY_ONLINE_CFG = "german_hub_online_cfg_v1";
     const GIST_FILENAME = "hoc-tieng-duc-a1-a2-backup.json";
 
+    const AVATAR_CHOICES = ["🇩🇪", "🎓", "🚀", "🌟", "🦉", "🐻", "🐱", "🐼", "🦊", "⚡", "☕", "🎧"];
+    const COLOR_CHOICES = ["#3B82F6", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6", "#EC4899", "#06B6D4", "#64748B"];
+
+    const SUPABASE_SQL = `create table if not exists public.study_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '',
+  avatar text not null default '🇩🇪',
+  color text not null default '#3B82F6',
+  goal text not null default 'A1 & A2',
+  a2_state jsonb,
+  a1_state jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.study_profiles enable row level security;
+drop policy if exists "Users read own profile" on public.study_profiles;
+create policy "Users read own profile" on public.study_profiles
+  for select using (auth.uid() = user_id);
+drop policy if exists "Users insert own profile" on public.study_profiles;
+create policy "Users insert own profile" on public.study_profiles
+  for insert with check (auth.uid() = user_id);
+drop policy if exists "Users update own profile" on public.study_profiles;
+create policy "Users update own profile" on public.study_profiles
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);`;
+
+    const FIREBASE_RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /study_profiles/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}`;
+
+    // =========================================================================
+    // RUNTIME STATE
+    // =========================================================================
     let activeCourse = null;
     const loadedFrames = { a2: false, a1: false };
     let toastTimer = null;
-    let autoSyncTimer = null;
-    let isSyncing = false;
+    let gistAutoSyncTimer = null;
+    let onlineAutoSyncTimer = null;
+    let isGistSyncing = false;
+    let isOnlineSyncing = false;
+    let authMode = "login";
+    let formAvatar = "🇩🇪";
+    let formColor = "#3B82F6";
+    let pinResolve = null;
+    let confirmResolve = null;
+    let pendingInviteCfg = null;
+
+    // =========================================================================
+    // SAFE HELPERS
+    // =========================================================================
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function showHubToast(msg) {
       const el = document.getElementById("hub-toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function readJson(key) {
@@ -713,40 +1505,8 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
-    function getCloudCfg() {
-      const def = { token: "", gistId: "", autoSync: true, lastSync: "" };
-      const saved = readJson(KEY_CLOUD);
-      return saved ? Object.assign(def, saved) : def;
-    }
-
-    function saveCloudCfgFromInputs() {
-      const cur = getCloudCfg();
-      const token = (document.getElementById("gist-token-input").value || "").trim();
-      const gistId = (document.getElementById("gist-id-input").value || "").trim();
-      const autoSync = Boolean(document.getElementById("cloud-autosync-check").checked);
-      const next = Object.assign(cur, { token, gistId, autoSync });
-      writeJson(KEY_CLOUD, next);
-      updateCloudIndicator();
-      return next;
-    }
-
-    function updateCloudIndicator() {
-      const cfg = getCloudCfg();
-      const dot = document.getElementById("save-dot");
-      const badge = document.getElementById("cloud-status-badge");
-      if (cfg.token && cfg.gistId) {
-        dot.classList.add("cloud");
-        badge.classList.add("ok");
-        badge.textContent = cfg.lastSync ? `Đã đồng bộ ${cfg.lastSync}` : "Đã kết nối";
-      } else if (cfg.token) {
-        dot.classList.remove("cloud");
-        badge.classList.remove("ok");
-        badge.textContent = "Sẵn sàng đẩy";
-      } else {
-        dot.classList.remove("cloud");
-        badge.classList.remove("ok");
-        badge.textContent = "Chưa bật";
-      }
+    function removeKey(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
     }
 
     function countTrue(obj) {
@@ -754,31 +1514,1472 @@
       return Object.values(obj).filter(Boolean).length;
     }
 
-    function refreshStats() {
-      const a2 = readJson(KEY_A2) || {};
-      const a1 = readJson(KEY_A1) || {};
+    function generateId() {
+      return "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    }
 
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return "Mới tạo";
+      try {
+        return new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    async function hashPin(pin) {
+      const clean = String(pin || "").trim();
+      if (!clean) return "";
+      const salted = `htd_pin_v1:${clean}`;
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(salted));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Deterministic fallback hash for non-HTTPS contexts
+      let h = 2166136261;
+      for (let i = 0; i < salted.length; i++) {
+        h ^= salted.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "fb_" + (h >>> 0).toString(16);
+    }
+
+    // =========================================================================
+    // ACCOUNTS STORE (MULTI-PROFILE LOCAL)
+    // =========================================================================
+    function getA2Key(accountId) {
+      const id = accountId || getActiveAccountId();
+      return (!id || id === "default") ? KEY_A2 : `${KEY_A2}__acct_${id}`;
+    }
+
+    function getA1Key(accountId) {
+      const id = accountId || getActiveAccountId();
+      return (!id || id === "default") ? KEY_A1 : `${KEY_A1}__acct_${id}`;
+    }
+
+    function ensureAccountsInitialized() {
+      let list = readJson(KEY_ACCOUNTS);
+      if (!Array.isArray(list) || list.length === 0) {
+        const legacyCloud = readJson(KEY_CLOUD) || {};
+        list = [{
+          id: "default",
+          name: "Học viên 1",
+          avatar: "🇩🇪",
+          color: "#3B82F6",
+          pinHash: "",
+          goal: "A1 & A2",
+          createdAt: new Date().toISOString(),
+          lastActiveAt: new Date().toISOString(),
+          cloudToken: legacyCloud.token || "",
+          cloudGistId: legacyCloud.gistId || "",
+          cloudAutoSync: legacyCloud.autoSync !== false,
+          cloudLastSync: legacyCloud.lastSync || "",
+          remoteUserId: "",
+          remoteEmail: "",
+          remoteProvider: ""
+        }];
+        writeJson(KEY_ACCOUNTS, list);
+      }
+      let activeId = null;
+      try { activeId = localStorage.getItem(KEY_ACTIVE_ACCOUNT); } catch (e) {}
+      if (!activeId || !list.some(a => a.id === activeId)) {
+        activeId = list[0].id;
+        try { localStorage.setItem(KEY_ACTIVE_ACCOUNT, activeId); } catch (e) {}
+      }
+      return list;
+    }
+
+    function getAccounts() {
+      return ensureAccountsInitialized();
+    }
+
+    function saveAccounts(list) {
+      writeJson(KEY_ACCOUNTS, list);
+    }
+
+    function getActiveAccountId() {
+      const list = ensureAccountsInitialized();
+      try {
+        const saved = localStorage.getItem(KEY_ACTIVE_ACCOUNT);
+        if (saved && list.some(a => a.id === saved)) return saved;
+      } catch (e) {}
+      return list[0].id;
+    }
+
+    function getActiveAccount() {
+      const list = getAccounts();
+      const id = getActiveAccountId();
+      return list.find(a => a.id === id) || list[0];
+    }
+
+    function updateAccount(accountId, patch) {
+      const list = getAccounts();
+      const idx = list.findIndex(a => a.id === accountId);
+      if (idx === -1) return null;
+      list[idx] = Object.assign({}, list[idx], patch);
+      saveAccounts(list);
+      // Mirror legacy cloud cfg for default account backward compatibility
+      if (accountId === "default" && ("cloudToken" in patch || "cloudGistId" in patch || "cloudAutoSync" in patch || "cloudLastSync" in patch)) {
+        writeJson(KEY_CLOUD, {
+          token: list[idx].cloudToken || "",
+          gistId: list[idx].cloudGistId || "",
+          autoSync: list[idx].cloudAutoSync !== false,
+          lastSync: list[idx].cloudLastSync || ""
+        });
+      }
+      return list[idx];
+    }
+
+    function getAccountStats(accountId) {
+      const a2 = readJson(getA2Key(accountId)) || {};
+      const a1 = readJson(getA1Key(accountId)) || {};
       const a2Days = countTrue(a2.completedDays);
       const a2Pct = Math.round((a2Days / 60) * 100);
       const a2Chapters = countTrue(a2.completedChapters);
       const a2Vocab = countTrue(a2.knownVocab);
-
       const a1Nights = countTrue(a1.completedNights);
+      const a1Pct = Math.round((a1Nights / 30) * 100);
       const a1Quizzes = a1.quizAnswers ? Object.keys(a1.quizAnswers).length : 0;
       const a1Drafts = a1.writingDrafts
         ? Object.values(a1.writingDrafts).filter(v => typeof v === "string" && v.trim().length > 0).length
         : 0;
-
-      document.getElementById("badge-a2").textContent = `${a2Pct}%`;
-      document.getElementById("badge-a1").textContent = `${a1Nights}/30`;
-
-      document.getElementById("modal-a2-main").textContent = `${a2Days}/60 ngày (${a2Pct}%)`;
-      document.getElementById("modal-a2-sub").textContent = `${a2Chapters}/12 chương · ${a2Vocab} từ thuộc`;
-
-      document.getElementById("modal-a1-main").textContent = `${a1Nights}/30 đêm`;
-      document.getElementById("modal-a1-sub").textContent = `${a1Quizzes} câu đã làm · ${a1Drafts} bài viết nháp`;
+      const totalPct = Math.round((a2Days / 60) * 50 + (a1Nights / 30) * 50);
+      const hasData = a2Days > 0 || a2Vocab > 0 || a1Nights > 0 || a1Quizzes > 0 || a1Drafts > 0;
+      return { a2Days, a2Pct, a2Chapters, a2Vocab, a1Nights, a1Pct, a1Quizzes, a1Drafts, totalPct, hasData };
     }
 
+    function broadcastReloadState(accountId) {
+      const targetId = accountId || getActiveAccountId();
+      ["frame-a2", "frame-a1"].forEach(id => {
+        const f = document.getElementById(id);
+        try {
+          if (f && f.contentWindow) {
+            f.contentWindow.postMessage({ type: "reload-state", accountId: targetId }, "*");
+          }
+        } catch (e) {}
+      });
+    }
+
+    function performSwitchAccount(accountId, silent = false) {
+      const list = getAccounts();
+      const target = list.find(a => a.id === accountId);
+      if (!target) return;
+      try { localStorage.setItem(KEY_ACTIVE_ACCOUNT, accountId); } catch (e) {}
+      updateAccount(accountId, { lastActiveAt: new Date().toISOString() });
+      broadcastReloadState(accountId);
+      refreshAllUI();
+      if (!silent) {
+        showHubToast(`Đã chuyển sang tài khoản ${target.avatar} ${target.name}!`);
+      }
+    }
+
+    async function requestSwitchAccount(accountId) {
+      const target = getAccounts().find(a => a.id === accountId);
+      if (!target) return;
+      if (target.id === getActiveAccountId()) return;
+      if (target.pinHash) {
+        const ok = await verifyAccountPin(target, `Nhập mã PIN của "${target.name}" để chuyển tài khoản.`);
+        if (!ok) return;
+      }
+      performSwitchAccount(accountId, false);
+    }
+
+    // =========================================================================
+    // PIN & CONFIRM MODALS
+    // =========================================================================
+    function openPinPrompt(title, desc) {
+      return new Promise(resolve => {
+        pinResolve = resolve;
+        document.getElementById("pin-modal-title").textContent = title || "🔒 Nhập mã PIN";
+        document.getElementById("pin-modal-desc").textContent = desc || "Nhập mã PIN 4 chữ số.";
+        const inp = document.getElementById("pin-prompt-input");
+        inp.value = "";
+        document.getElementById("pin-modal-error").textContent = "";
+        document.getElementById("pin-modal").classList.add("open");
+        setTimeout(() => inp.focus(), 60);
+      });
+    }
+
+    function closePinPrompt(val) {
+      document.getElementById("pin-modal").classList.remove("open");
+      if (pinResolve) {
+        const fn = pinResolve;
+        pinResolve = null;
+        fn(val);
+      }
+    }
+
+    async function verifyAccountPin(acct, desc) {
+      if (!acct.pinHash) return true;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const entered = await openPinPrompt(`🔒 Khóa hồ sơ: ${acct.name}`, desc);
+        if (entered === null) return false;
+        const h = await hashPin(entered);
+        if (h === acct.pinHash) return true;
+        showHubToast("Mã PIN chưa đúng — thử lại nhé!");
+      }
+      showHubToast("Đã nhập sai PIN 3 lần.");
+      return false;
+    }
+
+    function openConfirmModal(title, desc, okLabel = "Xác nhận") {
+      return new Promise(resolve => {
+        confirmResolve = resolve;
+        document.getElementById("confirm-modal-title").textContent = title;
+        document.getElementById("confirm-modal-desc").textContent = desc;
+        document.getElementById("btn-confirm-ok").textContent = okLabel;
+        document.getElementById("confirm-modal").classList.add("open");
+      });
+    }
+
+    function closeConfirmModal(val) {
+      document.getElementById("confirm-modal").classList.remove("open");
+      if (confirmResolve) {
+        const fn = confirmResolve;
+        confirmResolve = null;
+        fn(val);
+      }
+    }
+
+    // =========================================================================
+    // ONLINE CLOUD AUTH & SYNC (SUPABASE / FIREBASE REST API)
+    // =========================================================================
+    function getOnlineCfg() {
+      const def = {
+        provider: "none",
+        supabaseUrl: "",
+        supabaseAnonKey: "",
+        firebaseApiKey: "",
+        firebaseProjectId: "",
+        autoSync: true,
+        lastSync: "",
+        session: null
+      };
+      const saved = readJson(KEY_ONLINE_CFG);
+      return saved ? Object.assign(def, saved) : def;
+    }
+
+    function saveOnlineCfg(cfg) {
+      writeJson(KEY_ONLINE_CFG, cfg);
+      updateOnlineIndicator();
+    }
+
+    function isOnlineConfigured(cfg = getOnlineCfg()) {
+      if (cfg.provider === "supabase") {
+        return Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
+      }
+      if (cfg.provider === "firebase") {
+        return Boolean(cfg.firebaseApiKey && cfg.firebaseProjectId);
+      }
+      return false;
+    }
+
+    function isOnlineSignedIn(cfg = getOnlineCfg()) {
+      return isOnlineConfigured(cfg) && Boolean(cfg.session && cfg.session.uid && cfg.session.accessToken);
+    }
+
+    function updateOnlineIndicator() {
+      const cfg = getOnlineCfg();
+      const pip = document.getElementById("nav-online-pip");
+      if (pip) pip.classList.toggle("show", isOnlineSignedIn(cfg));
+      updateCloudIndicator();
+    }
+
+    function normalizeSupabaseUrl(url) {
+      return String(url || "").trim().replace(/\/+$/, "");
+    }
+
+    async function ensureValidSessionToken() {
+      const cfg = getOnlineCfg();
+      if (!isOnlineSignedIn(cfg)) return null;
+      const s = cfg.session;
+      const now = Date.now();
+      if (s.expiresAt && s.expiresAt - now > 60_000) {
+        return s;
+      }
+      if (!s.refreshToken) return s;
+
+      try {
+        if (cfg.provider === "supabase") {
+          const url = `${normalizeSupabaseUrl(cfg.supabaseUrl)}/auth/v1/token?grant_type=refresh_token`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: {
+              "apikey": cfg.supabaseAnonKey,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ refresh_token: s.refreshToken })
+          });
+          if (!res.ok) throw new Error("refresh_failed");
+          const data = await res.json();
+          const nextSession = {
+            provider: "supabase",
+            uid: data.user ? data.user.id : s.uid,
+            email: data.user ? data.user.email : s.email,
+            displayName: (data.user && data.user.user_metadata && data.user.user_metadata.display_name) || s.displayName || "",
+            accessToken: data.access_token,
+            refreshToken: data.refresh_token || s.refreshToken,
+            expiresAt: Date.now() + ((data.expires_in || 3600) * 1000)
+          };
+          saveOnlineCfg(Object.assign(cfg, { session: nextSession }));
+          return nextSession;
+        }
+        if (cfg.provider === "firebase") {
+          const url = `https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(cfg.firebaseApiKey)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(s.refreshToken)}`
+          });
+          if (!res.ok) throw new Error("refresh_failed");
+          const data = await res.json();
+          const nextSession = {
+            provider: "firebase",
+            uid: data.user_id || s.uid,
+            email: s.email,
+            displayName: s.displayName || "",
+            accessToken: data.id_token,
+            refreshToken: data.refresh_token || s.refreshToken,
+            expiresAt: Date.now() + (Number(data.expires_in || 3600) * 1000)
+          };
+          saveOnlineCfg(Object.assign(cfg, { session: nextSession }));
+          return nextSession;
+        }
+      } catch (e) {
+        return s;
+      }
+      return s;
+    }
+
+    function linkOrCreateLocalProfileForSession(session) {
+      const list = getAccounts();
+      let found = list.find(a => a.remoteUserId === session.uid && a.remoteProvider === session.provider);
+      if (!found) {
+        const current = getActiveAccount();
+        const curStats = getAccountStats(current.id);
+        const fallbackName = (session.displayName || (session.email ? session.email.split("@")[0] : "Học viên")).slice(0, 28);
+        // If current local account is unlinked and empty, link directly to avoid clutter
+        if (!current.remoteUserId && !curStats.hasData && list.length === 1) {
+          found = updateAccount(current.id, {
+            name: current.name === "Học viên 1" ? fallbackName : current.name,
+            remoteUserId: session.uid,
+            remoteEmail: session.email || "",
+            remoteProvider: session.provider
+          });
+        } else {
+          const newAcct = {
+            id: generateId(),
+            name: fallbackName,
+            avatar: AVATAR_CHOICES[list.length % AVATAR_CHOICES.length],
+            color: COLOR_CHOICES[list.length % COLOR_CHOICES.length],
+            pinHash: "",
+            goal: "A1 & A2",
+            createdAt: new Date().toISOString(),
+            lastActiveAt: new Date().toISOString(),
+            cloudToken: "",
+            cloudGistId: "",
+            cloudAutoSync: true,
+            cloudLastSync: "",
+            remoteUserId: session.uid,
+            remoteEmail: session.email || "",
+            remoteProvider: session.provider
+          };
+          list.push(newAcct);
+          saveAccounts(list);
+          found = newAcct;
+        }
+      } else {
+        found = updateAccount(found.id, { remoteEmail: session.email || found.remoteEmail });
+      }
+      performSwitchAccount(found.id, true);
+      return found;
+    }
+
+    async function handleOnlineAuthSubmit() {
+      const cfg = getOnlineCfg();
+      const errEl = document.getElementById("auth-error");
+      const btn = document.getElementById("btn-auth-submit");
+      errEl.textContent = "";
+
+      const email = (document.getElementById("auth-email-input").value || "").trim();
+      const password = document.getElementById("auth-pass-input").value || "";
+      const displayName = (document.getElementById("auth-name-input").value || "").trim();
+
+      if (!email || !email.includes("@")) {
+        errEl.textContent = "Vui lòng nhập email hợp lệ.";
+        return;
+      }
+      if (password.length < 6) {
+        errEl.textContent = "Mật khẩu cần tối thiểu 6 ký tự.";
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        let session = null;
+        if (cfg.provider === "supabase") {
+          const base = normalizeSupabaseUrl(cfg.supabaseUrl);
+          if (authMode === "register") {
+            const res = await fetch(`${base}/auth/v1/signup`, {
+              method: "POST",
+              headers: {
+                "apikey": cfg.supabaseAnonKey,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                email,
+                password,
+                data: { display_name: displayName || email.split("@")[0] }
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.msg || data.error_description || data.message || `Lỗi đăng ký (${res.status})`);
+            }
+            if (!data.access_token) {
+              errEl.style.color = "#86EFAC";
+              errEl.textContent = "Đăng ký thành công! Hãy kiểm tra email để xác nhận trước khi đăng nhập.";
+              setAuthMode("login");
+              return;
+            }
+            session = {
+              provider: "supabase",
+              uid: data.user.id,
+              email: data.user.email || email,
+              displayName: displayName || (data.user.user_metadata && data.user.user_metadata.display_name) || email.split("@")[0],
+              accessToken: data.access_token,
+              refreshToken: data.refresh_token || "",
+              expiresAt: Date.now() + ((data.expires_in || 3600) * 1000)
+            };
+          } else {
+            const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+              method: "POST",
+              headers: {
+                "apikey": cfg.supabaseAnonKey,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({ email, password })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.error_description || data.msg || data.message || "Sai email hoặc mật khẩu.");
+            }
+            session = {
+              provider: "supabase",
+              uid: data.user.id,
+              email: data.user.email || email,
+              displayName: (data.user.user_metadata && data.user.user_metadata.display_name) || email.split("@")[0],
+              accessToken: data.access_token,
+              refreshToken: data.refresh_token || "",
+              expiresAt: Date.now() + ((data.expires_in || 3600) * 1000)
+            };
+          }
+        } else if (cfg.provider === "firebase") {
+          const endpoint = authMode === "register" ? "accounts:signUp" : "accounts:signInWithPassword";
+          const res = await fetch(`https://identitytoolkit.googleapis.com/v1/${endpoint}?key=${encodeURIComponent(cfg.firebaseApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password, returnSecureToken: true })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const code = (data.error && data.error.message) || "AUTH_ERROR";
+            const msgMap = {
+              EMAIL_EXISTS: "Email này đã được đăng ký.",
+              INVALID_LOGIN_CREDENTIALS: "Email hoặc mật khẩu chưa đúng.",
+              INVALID_PASSWORD: "Mật khẩu chưa đúng.",
+              EMAIL_NOT_FOUND: "Không tìm thấy tài khoản với email này.",
+              WEAK_PASSWORD: "Mật khẩu quá yếu (tối thiểu 6 ký tự)."
+            };
+            throw new Error(msgMap[code] || code);
+          }
+          session = {
+            provider: "firebase",
+            uid: data.localId,
+            email: data.email || email,
+            displayName: displayName || data.displayName || email.split("@")[0],
+            accessToken: data.idToken,
+            refreshToken: data.refreshToken || "",
+            expiresAt: Date.now() + (Number(data.expiresIn || 3600) * 1000)
+          };
+        }
+
+        if (!session) throw new Error("Chưa cấu hình máy chủ đăng nhập Online.");
+        saveOnlineCfg(Object.assign(cfg, { session }));
+        const acct = linkOrCreateLocalProfileForSession(session);
+        document.getElementById("auth-pass-input").value = "";
+        errEl.style.color = "#FCA5A5";
+        showHubToast(`Xin chào ${acct.name}! Đã đăng nhập Online.`);
+        renderOnlineTab();
+        // Pull existing remote progress first; if none on cloud and local has data, push it
+        const pulled = await pullFromOnline(true);
+        if (!pulled && getAccountStats(acct.id).hasData) {
+          await pushToOnline(true);
+        }
+        refreshAllUI();
+      } catch (err) {
+        errEl.style.color = "#FCA5A5";
+        errEl.textContent = err.message || "Không thể kết nối máy chủ đăng nhập.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function pushToOnline(silent = false) {
+      if (isOnlineSyncing) return false;
+      const cfg = getOnlineCfg();
+      const acct = getActiveAccount();
+      if (!isOnlineSignedIn(cfg) || acct.remoteUserId !== cfg.session.uid) {
+        if (!silent) showHubToast("Hãy chuyển về đúng tài khoản đã đăng nhập Online để đồng bộ.");
+        return false;
+      }
+      isOnlineSyncing = true;
+      const pushBtn = document.getElementById("btn-online-push");
+      if (!silent && pushBtn) pushBtn.disabled = true;
+
+      try {
+        const session = await ensureValidSessionToken();
+        const a2Data = readJson(getA2Key(acct.id));
+        const a1Data = readJson(getA1Key(acct.id));
+        const nowIso = new Date().toISOString();
+
+        if (cfg.provider === "supabase") {
+          const base = normalizeSupabaseUrl(cfg.supabaseUrl);
+          const res = await fetch(`${base}/rest/v1/study_profiles?on_conflict=user_id`, {
+            method: "POST",
+            headers: {
+              "apikey": cfg.supabaseAnonKey,
+              "Authorization": `Bearer ${session.accessToken}`,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify({
+              user_id: session.uid,
+              display_name: acct.name,
+              avatar: acct.avatar,
+              color: acct.color,
+              goal: acct.goal || "A1 & A2",
+              a2_state: a2Data || null,
+              a1_state: a1Data || null,
+              updated_at: nowIso
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } else if (cfg.provider === "firebase") {
+          const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.firebaseProjectId)}/databases/(default)/documents/study_profiles/${encodeURIComponent(session.uid)}`;
+          const payloadJson = JSON.stringify({ version: 2, updatedAt: nowIso, a2: a2Data || null, a1: a1Data || null });
+          const res = await fetch(docUrl, {
+            method: "PATCH",
+            headers: {
+              "Authorization": `Bearer ${session.accessToken}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              fields: {
+                displayName: { stringValue: acct.name },
+                avatar: { stringValue: acct.avatar },
+                color: { stringValue: acct.color },
+                goal: { stringValue: acct.goal || "A1 & A2" },
+                updatedAt: { stringValue: nowIso },
+                payloadJson: { stringValue: payloadJson }
+              }
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        }
+
+        const nowStr = formatTimeNow();
+        saveOnlineCfg(Object.assign(getOnlineCfg(), { lastSync: nowStr }));
+        renderOnlineTab();
+        if (!silent) showHubToast(`Đã đồng bộ lên Cloud Online lúc ${nowStr}!`);
+        return true;
+      } catch (err) {
+        if (!silent) showHubToast("Lỗi đẩy dữ liệu lên Cloud Online — kiểm tra lại cấu hình/SQL/Rules.");
+        return false;
+      } finally {
+        isOnlineSyncing = false;
+        if (pushBtn) pushBtn.disabled = false;
+      }
+    }
+
+    async function pullFromOnline(silent = false) {
+      if (isOnlineSyncing) return false;
+      const cfg = getOnlineCfg();
+      const acct = getActiveAccount();
+      if (!isOnlineSignedIn(cfg) || acct.remoteUserId !== cfg.session.uid) {
+        if (!silent) showHubToast("Hãy chuyển về tài khoản đã đăng nhập Online để tải dữ liệu.");
+        return false;
+      }
+      isOnlineSyncing = true;
+      const pullBtn = document.getElementById("btn-online-pull");
+      if (!silent && pullBtn) pullBtn.disabled = true;
+
+      try {
+        const session = await ensureValidSessionToken();
+        let remoteA2 = null;
+        let remoteA1 = null;
+        let remoteMeta = null;
+        let foundDoc = false;
+
+        if (cfg.provider === "supabase") {
+          const base = normalizeSupabaseUrl(cfg.supabaseUrl);
+          const url = `${base}/rest/v1/study_profiles?user_id=eq.${encodeURIComponent(session.uid)}&select=*`;
+          const res = await fetch(url, {
+            headers: {
+              "apikey": cfg.supabaseAnonKey,
+              "Authorization": `Bearer ${session.accessToken}`
+            }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0) {
+            foundDoc = true;
+            const row = rows[0];
+            remoteA2 = row.a2_state;
+            remoteA1 = row.a1_state;
+            remoteMeta = { name: row.display_name, avatar: row.avatar, color: row.color, goal: row.goal };
+          }
+        } else if (cfg.provider === "firebase") {
+          const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.firebaseProjectId)}/databases/(default)/documents/study_profiles/${encodeURIComponent(session.uid)}`;
+          const res = await fetch(docUrl, {
+            headers: { "Authorization": `Bearer ${session.accessToken}` }
+          });
+          if (res.status === 404) {
+            foundDoc = false;
+          } else {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const doc = await res.json();
+            if (doc && doc.fields) {
+              foundDoc = true;
+              const f = doc.fields;
+              remoteMeta = {
+                name: f.displayName && f.displayName.stringValue,
+                avatar: f.avatar && f.avatar.stringValue,
+                color: f.color && f.color.stringValue,
+                goal: f.goal && f.goal.stringValue
+              };
+              if (f.payloadJson && f.payloadJson.stringValue) {
+                const parsed = JSON.parse(f.payloadJson.stringValue);
+                remoteA2 = parsed.a2 || null;
+                remoteA1 = parsed.a1 || null;
+              }
+            }
+          }
+        }
+
+        if (!foundDoc) {
+          if (!silent) showHubToast("Chưa có dữ liệu lưu trên Cloud Online cho tài khoản này.");
+          return false;
+        }
+
+        if (remoteA2 && typeof remoteA2 === "object") writeJson(getA2Key(acct.id), remoteA2);
+        if (remoteA1 && typeof remoteA1 === "object") writeJson(getA1Key(acct.id), remoteA1);
+        if (remoteMeta) {
+          updateAccount(acct.id, {
+            name: remoteMeta.name ? String(remoteMeta.name).slice(0, 28) : acct.name,
+            avatar: remoteMeta.avatar || acct.avatar,
+            color: remoteMeta.color || acct.color,
+            goal: remoteMeta.goal || acct.goal
+          });
+        }
+        broadcastReloadState(acct.id);
+        const nowStr = formatTimeNow();
+        saveOnlineCfg(Object.assign(getOnlineCfg(), { lastSync: nowStr }));
+        refreshAllUI();
+        if (!silent) showHubToast(`Đã tải tiến độ từ Cloud Online (${nowStr})!`);
+        return true;
+      } catch (err) {
+        if (!silent) showHubToast("Không tải được dữ liệu từ Cloud Online.");
+        return false;
+      } finally {
+        isOnlineSyncing = false;
+        if (pullBtn) pullBtn.disabled = false;
+      }
+    }
+
+    function logoutOnline() {
+      const cfg = getOnlineCfg();
+      saveOnlineCfg(Object.assign(cfg, { session: null }));
+      renderOnlineTab();
+      refreshAllUI();
+      showHubToast("Đã đăng xuất Online (dữ liệu trên máy vẫn được giữ nguyên).");
+    }
+
+    function scheduleOnlineAutoSync() {
+      const cfg = getOnlineCfg();
+      const acct = getActiveAccount();
+      if (!cfg.autoSync || !isOnlineSignedIn(cfg) || acct.remoteUserId !== cfg.session.uid) return;
+      clearTimeout(onlineAutoSyncTimer);
+      onlineAutoSyncTimer = setTimeout(() => pushToOnline(true), 4000);
+    }
+
+    // =========================================================================
+    // PER-ACCOUNT GITHUB GIST CLOUD SYNC
+    // =========================================================================
+    function getActiveGistCfg() {
+      const acct = getActiveAccount();
+      return {
+        token: acct.cloudToken || "",
+        gistId: acct.cloudGistId || "",
+        autoSync: acct.cloudAutoSync !== false,
+        lastSync: acct.cloudLastSync || ""
+      };
+    }
+
+    function saveGistCfgFromInputs() {
+      const acct = getActiveAccount();
+      const token = (document.getElementById("gist-token-input").value || "").trim();
+      const gistId = (document.getElementById("gist-id-input").value || "").trim();
+      const autoSync = Boolean(document.getElementById("cloud-autosync-check").checked);
+      updateAccount(acct.id, {
+        cloudToken: token,
+        cloudGistId: gistId,
+        cloudAutoSync: autoSync
+      });
+      updateCloudIndicator();
+      return getActiveGistCfg();
+    }
+
+    function updateCloudIndicator() {
+      const gist = getActiveGistCfg();
+      const online = getOnlineCfg();
+      const acct = getActiveAccount();
+      const onlineLinked = isOnlineSignedIn(online) && acct.remoteUserId === online.session.uid;
+
+      const dot = document.getElementById("save-dot");
+      const badge = document.getElementById("cloud-status-badge");
+      if (dot) {
+        dot.classList.toggle("cloud", Boolean((gist.token && gist.gistId) || onlineLinked));
+      }
+      if (!badge) return;
+      if (gist.token && gist.gistId) {
+        badge.classList.add("ok");
+        badge.textContent = gist.lastSync ? `Đã đồng bộ ${gist.lastSync}` : "Đã kết nối";
+      } else if (gist.token) {
+        badge.classList.remove("ok");
+        badge.textContent = "Sẵn sàng đẩy";
+      } else {
+        badge.classList.remove("ok");
+        badge.textContent = "Chưa bật";
+      }
+    }
+
+    async function pushToGist(silent = false) {
+      if (isGistSyncing) return;
+      const acct = getActiveAccount();
+      const cfg = silent ? getActiveGistCfg() : saveGistCfgFromInputs();
+      if (!cfg.token) {
+        if (!silent) showHubToast("Hãy dán GitHub Token trước khi đẩy lên Gist.");
+        return;
+      }
+      isGistSyncing = true;
+      const pushBtn = document.getElementById("btn-cloud-push");
+      if (!silent && pushBtn) pushBtn.disabled = true;
+
+      try {
+        const content = JSON.stringify(buildSingleAccountBackup(acct.id), null, 2);
+        const body = {
+          description: `Sao lưu Học Tiếng Đức A1 & A2 — ${acct.name}`,
+          public: false,
+          files: { [GIST_FILENAME]: { content } }
+        };
+        const isUpdate = Boolean(cfg.gistId);
+        const url = isUpdate
+          ? `https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`
+          : "https://api.github.com/gists";
+
+        const res = await fetch(url, {
+          method: isUpdate ? "PATCH" : "POST",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const nowStr = formatTimeNow();
+        updateAccount(acct.id, {
+          cloudGistId: json.id || cfg.gistId,
+          cloudLastSync: nowStr
+        });
+        const idInput = document.getElementById("gist-id-input");
+        if (idInput) idInput.value = json.id || cfg.gistId;
+        updateCloudIndicator();
+        if (!silent) showHubToast(`Đã lưu Gist cho "${acct.name}" lúc ${nowStr}!`);
+      } catch (err) {
+        if (!silent) showHubToast("Lỗi đẩy lên Gist — kiểm tra Token (quyền gist) hoặc Gist ID.");
+      } finally {
+        isGistSyncing = false;
+        if (pushBtn) pushBtn.disabled = false;
+      }
+    }
+
+    async function pullFromGist(silent = false) {
+      if (isGistSyncing) return;
+      const acct = getActiveAccount();
+      const cfg = silent ? getActiveGistCfg() : saveGistCfgFromInputs();
+      if (!cfg.token || !cfg.gistId) {
+        if (!silent) showHubToast("Cần nhập đủ GitHub Token và Gist ID để tải về.");
+        return;
+      }
+      isGistSyncing = true;
+      const pullBtn = document.getElementById("btn-cloud-pull");
+      if (!silent && pullBtn) pullBtn.disabled = true;
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const file = json.files && json.files[GIST_FILENAME];
+        if (!file || !file.content) throw new Error("Không tìm thấy file sao lưu.");
+        const parsed = JSON.parse(file.content);
+        applyBackupObject(parsed, silent);
+        const nowStr = formatTimeNow();
+        updateAccount(acct.id, { cloudLastSync: nowStr });
+        updateCloudIndicator();
+        if (!silent) showHubToast(`Đã tải dữ liệu Gist cho "${acct.name}" (${nowStr})!`);
+      } catch (err) {
+        if (!silent) showHubToast("Không tải được từ Gist — kiểm tra Token và Gist ID.");
+      } finally {
+        isGistSyncing = false;
+        if (pullBtn) pullBtn.disabled = false;
+      }
+    }
+
+    function scheduleGistAutoSync() {
+      const cfg = getActiveGistCfg();
+      if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
+      clearTimeout(gistAutoSyncTimer);
+      gistAutoSyncTimer = setTimeout(() => pushToGist(true), 3000);
+    }
+
+    // =========================================================================
+    // BACKUP EXPORT / IMPORT (SINGLE ACCOUNT & ALL ACCOUNTS)
+    // =========================================================================
+    function buildSingleAccountBackup(accountId) {
+      const acct = getAccounts().find(a => a.id === accountId) || getActiveAccount();
+      return {
+        app: "hoc-tieng-duc-a1-a2",
+        version: 1,
+        scope: "account",
+        exportedAt: new Date().toISOString(),
+        activeCourse: activeCourse || "a2",
+        accountMeta: {
+          name: acct.name,
+          avatar: acct.avatar,
+          color: acct.color,
+          goal: acct.goal || "A1 & A2"
+        },
+        data: {
+          [KEY_A2]: readJson(getA2Key(acct.id)),
+          [KEY_A1]: readJson(getA1Key(acct.id))
+        }
+      };
+    }
+
+    function buildAllAccountsBackup() {
+      const accounts = getAccounts().map(a => ({
+        id: a.id,
+        name: a.name,
+        avatar: a.avatar,
+        color: a.color,
+        goal: a.goal || "A1 & A2",
+        pinHash: a.pinHash || "",
+        createdAt: a.createdAt,
+        lastActiveAt: a.lastActiveAt,
+        data: {
+          [KEY_A2]: readJson(getA2Key(a.id)),
+          [KEY_A1]: readJson(getA1Key(a.id))
+        }
+      }));
+      return {
+        app: "hoc-tieng-duc-a1-a2",
+        version: 2,
+        scope: "all-accounts",
+        exportedAt: new Date().toISOString(),
+        activeAccountId: getActiveAccountId(),
+        accounts
+      };
+    }
+
+    function applyBackupObject(parsed, silent = false) {
+      if (!parsed || typeof parsed !== "object") {
+        throw new Error("Dữ liệu sao lưu không hợp lệ.");
+      }
+      // v2 multi-account restore
+      if (parsed.scope === "all-accounts" && Array.isArray(parsed.accounts) && parsed.accounts.length > 0) {
+        const currentList = getAccounts();
+        let importedCount = 0;
+        parsed.accounts.forEach(item => {
+          if (!item || !item.id) return;
+          const existingIdx = currentList.findIndex(a => a.id === item.id);
+          const meta = {
+            id: item.id,
+            name: String(item.name || "Học viên").slice(0, 28),
+            avatar: item.avatar || "🇩🇪",
+            color: item.color || "#3B82F6",
+            goal: item.goal || "A1 & A2",
+            pinHash: item.pinHash || "",
+            createdAt: item.createdAt || new Date().toISOString(),
+            lastActiveAt: item.lastActiveAt || new Date().toISOString()
+          };
+          if (existingIdx >= 0) {
+            currentList[existingIdx] = Object.assign({}, currentList[existingIdx], meta);
+          } else {
+            currentList.push(Object.assign({
+              cloudToken: "", cloudGistId: "", cloudAutoSync: true, cloudLastSync: "",
+              remoteUserId: "", remoteEmail: "", remoteProvider: ""
+            }, meta));
+          }
+          if (item.data && item.data[KEY_A2]) writeJson(getA2Key(item.id), item.data[KEY_A2]);
+          if (item.data && item.data[KEY_A1]) writeJson(getA1Key(item.id), item.data[KEY_A1]);
+          importedCount++;
+        });
+        saveAccounts(currentList);
+        const targetId = parsed.activeAccountId && currentList.some(a => a.id === parsed.activeAccountId)
+          ? parsed.activeAccountId
+          : currentList[0].id;
+        performSwitchAccount(targetId, true);
+        if (!silent) showHubToast(`Đã khôi phục ${importedCount} tài khoản học viên!`);
+        return;
+      }
+
+      // v1 single-account restore (into active account)
+      if (!parsed.data) throw new Error("Dữ liệu sao lưu không hợp lệ.");
+      const acct = getActiveAccount();
+      if (parsed.data[KEY_A2]) writeJson(getA2Key(acct.id), parsed.data[KEY_A2]);
+      if (parsed.data[KEY_A1]) writeJson(getA1Key(acct.id), parsed.data[KEY_A1]);
+      broadcastReloadState(acct.id);
+      refreshAllUI();
+      if (!silent) showHubToast(`Đã khôi phục dữ liệu cho "${acct.name}"!`);
+    }
+
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSingleAccountFile() {
+      const acct = getActiveAccount();
+      const safeName = acct.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "hoc-vien";
+      const d = new Date().toISOString().slice(0, 10);
+      downloadJson(buildSingleAccountBackup(acct.id), `hoc-tieng-duc-${safeName}-${d}.json`);
+      showHubToast(`Đã xuất file sao lưu cho "${acct.name}"!`);
+    }
+
+    function exportAllAccountsFile() {
+      const d = new Date().toISOString().slice(0, 10);
+      downloadJson(buildAllAccountsBackup(), `hoc-tieng-duc-tat-ca-tai-khoan-${d}.json`);
+      showHubToast(`Đã xuất sao lưu tất cả ${getAccounts().length} tài khoản!`);
+    }
+
+    async function copyBackupToClipboard() {
+      try {
+        const text = JSON.stringify(buildSingleAccountBackup(getActiveAccountId()));
+        await navigator.clipboard.writeText(text);
+        showHubToast("Đã sao chép mã sao lưu của tài khoản này!");
+      } catch (e) {
+        showHubToast("Không sao chép tự động được — hãy dùng nút Xuất file.");
+      }
+    }
+
+    function importBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          applyBackupObject(parsed, false);
+          closeDataModal();
+        } catch (err) {
+          showHubToast("File không đúng định dạng sao lưu JSON.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function refreshStats() {
+      const acct = getActiveAccount();
+      const s = getAccountStats(acct.id);
+
+      document.getElementById("badge-a2").textContent = `${s.a2Pct}%`;
+      document.getElementById("badge-a1").textContent = `${s.a1Nights}/30`;
+
+      document.getElementById("modal-a2-main").textContent = `${s.a2Days}/60 ngày (${s.a2Pct}%)`;
+      document.getElementById("modal-a2-sub").textContent = `${s.a2Chapters}/12 chương · ${s.a2Vocab} từ thuộc`;
+
+      document.getElementById("modal-a1-main").textContent = `${s.a1Nights}/30 đêm`;
+      document.getElementById("modal-a1-sub").textContent = `${s.a1Quizzes} câu đã làm · ${s.a1Drafts} bài viết nháp`;
+
+      const bar = document.getElementById("data-active-acct-bar");
+      if (bar) {
+        bar.innerHTML = `<span style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="avatar-circle sm" style="background:${escHtml(acct.color)};width:30px;height:30px;font-size:15px;">${escHtml(acct.avatar)}</span>
+          <span style="font-weight:800;color:#F8FAFC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(acct.name)}</span>
+        </span>
+        <span style="font-size:11.5px;color:#7DD3FC;font-weight:700;flex-shrink:0;">Đang sao lưu hồ sơ này</span>`;
+      }
+    }
+
+    function renderNavAccount() {
+      const acct = getActiveAccount();
+      const av = document.getElementById("nav-avatar");
+      av.style.background = acct.color || "#3B82F6";
+      document.getElementById("nav-avatar-emoji").textContent = acct.avatar || "🇩🇪";
+      document.getElementById("nav-account-name").textContent = acct.name || "Học viên 1";
+      updateOnlineIndicator();
+    }
+
+    function renderProfilesTab() {
+      const list = getAccounts();
+      const active = getActiveAccount();
+      const activeStats = getAccountStats(active.id);
+      const online = getOnlineCfg();
+      const isLinked = isOnlineSignedIn(online) && active.remoteUserId === online.session.uid;
+
+      document.getElementById("acct-count-label").textContent = `${list.length} tài khoản`;
+
+      const statusBadge = isLinked
+        ? `<span class="mini-badge green">● Online</span>`
+        : active.remoteEmail
+          ? `<span class="mini-badge amber">☁ ${escHtml(active.remoteEmail)}</span>`
+          : `<span class="mini-badge">Trên máy</span>`;
+
+      document.getElementById("active-account-hero").innerHTML = `
+        <div class="active-card">
+          <div class="avatar-circle" style="background:${escHtml(active.color)};">${escHtml(active.avatar)}</div>
+          <div class="active-info">
+            <div class="active-name-row">
+              <span class="active-name">${escHtml(active.name)}</span>
+              ${active.pinHash ? '<span title="Có khóa mã PIN">🔒</span>' : ''}
+              ${statusBadge}
+            </div>
+            <div class="active-meta">A2: <strong>${activeStats.a2Days}/60 ngày</strong> (${activeStats.a2Pct}%) · A1: <strong>${activeStats.a1Nights}/30 đêm</strong></div>
+            <div class="active-sub">Mục tiêu: ${escHtml(active.goal || "A1 & A2")} · ${activeStats.a2Vocab} từ thuộc · ${activeStats.totalPct}% tổng lộ trình</div>
+          </div>
+          <button type="button" class="icon-btn" title="Sửa hồ sơ đang học" onclick="openEditAccountForm('${escHtml(active.id)}')">✏️</button>
+        </div>
+      `;
+
+      const rowsHtml = list.map(acct => {
+        const s = getAccountStats(acct.id);
+        const isCurrent = acct.id === active.id;
+        return `
+          <div class="acct-row ${isCurrent ? "is-active" : ""}">
+            <div class="avatar-circle sm" style="background:${escHtml(acct.color)};">${escHtml(acct.avatar)}</div>
+            <div class="acct-row-info">
+              <div class="acct-row-name">
+                <span>${escHtml(acct.name)}</span>
+                ${acct.pinHash ? '<span style="font-size:11px;" title="Đã khóa PIN">🔒</span>' : ''}
+                ${acct.remoteUserId ? '<span style="font-size:11px;color:#7DD3FC;" title="Liên kết Online">🌐</span>' : ''}
+              </div>
+              <div class="acct-row-stats">A2 ${s.a2Pct}% · A1 ${s.a1Nights}/30 · Tạo ${formatDateShort(acct.createdAt)}</div>
+              <div class="mini-bars">
+                <div class="mini-bar-wrap">
+                  <span>A2</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill a2" style="width:${s.a2Pct}%"></div></div>
+                </div>
+                <div class="mini-bar-wrap">
+                  <span>A1</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill a1" style="width:${s.a1Pct}%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="acct-row-actions">
+              ${isCurrent
+                ? `<span class="switch-pill-btn current">Đang học</span>`
+                : `<button type="button" class="switch-pill-btn" onclick="requestSwitchAccount('${escHtml(acct.id)}')">Chuyển</button>`
+              }
+              <button type="button" class="icon-btn" title="Chỉnh sửa" onclick="openEditAccountForm('${escHtml(acct.id)}')">✏️</button>
+              <button type="button" class="icon-btn danger" title="Xóa tài khoản" ${list.length <= 1 ? "disabled" : ""} onclick="confirmDeleteAccount('${escHtml(acct.id)}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("account-list").innerHTML = rowsHtml;
+    }
+
+    function renderLeaderboardTab() {
+      const list = getAccounts();
+      const activeId = getActiveAccountId();
+      const enriched = list.map(a => ({ acct: a, stats: getAccountStats(a.id) }));
+      enriched.sort((x, y) => {
+        if (y.stats.totalPct !== x.stats.totalPct) return y.stats.totalPct - x.stats.totalPct;
+        const xScore = x.stats.a2Vocab + x.stats.a1Quizzes;
+        const yScore = y.stats.a2Vocab + y.stats.a1Quizzes;
+        return yScore - xScore;
+      });
+
+      const totalDays = enriched.reduce((sum, x) => sum + x.stats.a2Days + x.stats.a1Nights, 0);
+      const totalVocab = enriched.reduce((sum, x) => sum + x.stats.a2Vocab, 0);
+      document.getElementById("lb-stat-users").textContent = String(list.length);
+      document.getElementById("lb-stat-days").textContent = String(totalDays);
+      document.getElementById("lb-stat-vocab").textContent = String(totalVocab);
+
+      const medals = ["🥇", "🥈", "🥉"];
+      document.getElementById("leaderboard-list").innerHTML = enriched.map((item, idx) => {
+        const { acct, stats } = item;
+        const rank = idx < 3 ? medals[idx] : `#${idx + 1}`;
+        return `
+          <div class="lb-row ${acct.id === activeId ? "is-active" : ""}">
+            <div class="lb-rank">${rank}</div>
+            <div class="avatar-circle sm" style="background:${escHtml(acct.color)};">${escHtml(acct.avatar)}</div>
+            <div class="lb-body">
+              <div class="lb-top">
+                <span class="lb-name">${escHtml(acct.name)}${acct.id === activeId ? " (bạn)" : ""}</span>
+                <span class="lb-pct">${stats.totalPct}%</span>
+              </div>
+              <div class="lb-track"><div class="lb-fill" style="width:${Math.max(2, stats.totalPct)}%"></div></div>
+              <div class="lb-sub">A2: ${stats.a2Days}/60 ngày · A1: ${stats.a1Nights}/30 đêm · ${stats.a2Vocab} từ thuộc · ${stats.a1Quizzes} câu A1</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderOnlineTab() {
+      const cfg = getOnlineCfg();
+      const banner = document.getElementById("online-status-banner");
+      const signedInBox = document.getElementById("online-signed-in-box");
+      const authBox = document.getElementById("online-auth-box");
+      const cfgDetails = document.getElementById("online-cfg-details");
+
+      // Populate config inputs
+      document.getElementById("online-provider-select").value = cfg.provider || "none";
+      document.getElementById("sb-url-input").value = cfg.supabaseUrl || "";
+      document.getElementById("sb-key-input").value = cfg.supabaseAnonKey || "";
+      document.getElementById("fb-key-input").value = cfg.firebaseApiKey || "";
+      document.getElementById("fb-project-input").value = cfg.firebaseProjectId || "";
+      toggleProviderFields(cfg.provider || "none");
+
+      if (isOnlineSignedIn(cfg)) {
+        banner.className = "online-banner connected";
+        banner.innerHTML = `✅ Đã kết nối <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong>. Tài khoản của bạn đồng bộ được trên mọi điện thoại, iPad &amp; máy tính.`;
+        signedInBox.style.display = "block";
+        authBox.style.display = "none";
+        document.getElementById("online-user-provider").textContent = cfg.provider === "supabase" ? "SUPABASE CLOUD" : "FIREBASE CLOUD";
+        document.getElementById("online-user-email").textContent = cfg.session.email || cfg.session.uid;
+        document.getElementById("online-user-sync").textContent = cfg.lastSync
+          ? `Đồng bộ gần nhất lúc ${cfg.lastSync}`
+          : "Sẵn sàng đồng bộ lên Cloud";
+        document.getElementById("online-autosync-check").checked = cfg.autoSync !== false;
+      } else if (isOnlineConfigured(cfg)) {
+        banner.className = "online-banner";
+        banner.innerHTML = `🌐 Máy chủ <strong>${cfg.provider === "supabase" ? "Supabase" : "Firebase"}</strong> đã sẵn sàng! Đăng ký hoặc đăng nhập để học tiếp trên mọi thiết bị.`;
+        signedInBox.style.display = "none";
+        authBox.style.display = "block";
+      } else {
+        banner.className = "online-banner";
+        banner.innerHTML = `💡 <strong>Đang chạy chế độ nhiều tài khoản trên thiết bị.</strong> Nếu muốn nhiều người tự đăng ký bằng Email/Mật khẩu &amp; đồng bộ giữa nhiều máy, mở phần <strong>Cấu hình Server Online</strong> ngay bên dưới (miễn phí).`;
+        signedInBox.style.display = "none";
+        authBox.style.display = "none";
+        cfgDetails.open = true;
+      }
+    }
+
+    function toggleProviderFields(provider) {
+      document.getElementById("cfg-supabase-fields").style.display = provider === "supabase" ? "block" : "none";
+      document.getElementById("cfg-firebase-fields").style.display = provider === "firebase" ? "block" : "none";
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode === "register" ? "register" : "login";
+      document.getElementById("btn-auth-mode-login").classList.toggle("active", authMode === "login");
+      document.getElementById("btn-auth-mode-register").classList.toggle("active", authMode === "register");
+      document.getElementById("auth-name-wrap").style.display = authMode === "register" ? "block" : "none";
+      document.getElementById("btn-auth-submit").textContent = authMode === "register" ? "✨ Tạo tài khoản Online" : "🔑 Đăng nhập";
+      document.getElementById("auth-error").textContent = "";
+    }
+
+    function renderPickers() {
+      document.getElementById("avatar-picker").innerHTML = AVATAR_CHOICES.map(em => `
+        <button type="button" class="emoji-opt ${em === formAvatar ? "selected" : ""}" onclick="selectFormAvatar('${em}')">${em}</button>
+      `).join("");
+      document.getElementById("color-picker").innerHTML = COLOR_CHOICES.map(col => `
+        <button type="button" class="color-opt ${col === formColor ? "selected" : ""}" style="background:${col};" onclick="selectFormColor('${col}')" aria-label="${col}"></button>
+      `).join("");
+    }
+
+    function selectFormAvatar(em) { formAvatar = em; renderPickers(); }
+    function selectFormColor(col) { formColor = col; renderPickers(); }
+
+    function openCreateAccountForm() {
+      const list = getAccounts();
+      document.getElementById("acct-form-id").value = "";
+      document.getElementById("acct-form-title").textContent = "➕ Tạo tài khoản mới";
+      document.getElementById("acct-name-input").value = "";
+      document.getElementById("acct-goal-select").value = "A1 & A2";
+      document.getElementById("acct-pin-input").value = "";
+      document.getElementById("acct-pin-label").textContent = "Mã PIN khóa hồ sơ (tùy chọn, 4 chữ số)";
+      document.getElementById("acct-remove-pin-wrap").style.display = "none";
+      document.getElementById("acct-remove-pin-check").checked = false;
+      document.getElementById("acct-form-error").textContent = "";
+      formAvatar = AVATAR_CHOICES[list.length % AVATAR_CHOICES.length];
+      formColor = COLOR_CHOICES[list.length % COLOR_CHOICES.length];
+      renderPickers();
+      const box = document.getElementById("acct-form-box");
+      box.classList.add("open");
+      setTimeout(() => {
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("acct-name-input").focus();
+      }, 60);
+    }
+
+    async function openEditAccountForm(accountId) {
+      const acct = getAccounts().find(a => a.id === accountId);
+      if (!acct) return;
+      if (acct.pinHash) {
+        const ok = await verifyAccountPin(acct, `Nhập mã PIN hiện tại để chỉnh sửa "${acct.name}".`);
+        if (!ok) return;
+      }
+      document.getElementById("acct-form-id").value = acct.id;
+      document.getElementById("acct-form-title").textContent = `✏️ Sửa hồ sơ: ${acct.name}`;
+      document.getElementById("acct-name-input").value = acct.name;
+      document.getElementById("acct-goal-select").value = acct.goal || "A1 & A2";
+      document.getElementById("acct-pin-input").value = "";
+      document.getElementById("acct-pin-label").textContent = acct.pinHash
+        ? "Đổi mã PIN mới (để trống nếu giữ PIN cũ)"
+        : "Mã PIN khóa hồ sơ (tùy chọn, 4 chữ số)";
+      document.getElementById("acct-remove-pin-wrap").style.display = acct.pinHash ? "flex" : "none";
+      document.getElementById("acct-remove-pin-check").checked = false;
+      document.getElementById("acct-form-error").textContent = "";
+      formAvatar = acct.avatar || "🇩🇪";
+      formColor = acct.color || "#3B82F6";
+      renderPickers();
+      const box = document.getElementById("acct-form-box");
+      box.classList.add("open");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeAccountForm() {
+      document.getElementById("acct-form-box").classList.remove("open");
+      document.getElementById("acct-form-error").textContent = "";
+    }
+
+    async function saveAccountForm() {
+      const id = (document.getElementById("acct-form-id").value || "").trim();
+      const name = (document.getElementById("acct-name-input").value || "").trim();
+      const goal = document.getElementById("acct-goal-select").value || "A1 & A2";
+      const pinRaw = (document.getElementById("acct-pin-input").value || "").trim();
+      const removePin = document.getElementById("acct-remove-pin-check").checked;
+      const errEl = document.getElementById("acct-form-error");
+      errEl.textContent = "";
+
+      if (!name) {
+        errEl.textContent = "Vui lòng nhập tên người học.";
+        return;
+      }
+      if (pinRaw && !/^\d{4}$/.test(pinRaw)) {
+        errEl.textContent = "Mã PIN cần đúng 4 chữ số (ví dụ: 1234).";
+        return;
+      }
+
+      if (id) {
+        const patch = { name: name.slice(0, 28), goal, avatar: formAvatar, color: formColor };
+        if (removePin) patch.pinHash = "";
+        else if (pinRaw) patch.pinHash = await hashPin(pinRaw);
+        updateAccount(id, patch);
+        closeAccountForm();
+        refreshAllUI();
+        showHubToast(`Đã cập nhật hồ sơ "${name}"!`);
+      } else {
+        const list = getAccounts();
+        const newAcct = {
+          id: generateId(),
+          name: name.slice(0, 28),
+          avatar: formAvatar,
+          color: formColor,
+          pinHash: pinRaw ? await hashPin(pinRaw) : "",
+          goal,
+          createdAt: new Date().toISOString(),
+          lastActiveAt: new Date().toISOString(),
+          cloudToken: "",
+          cloudGistId: "",
+          cloudAutoSync: true,
+          cloudLastSync: "",
+          remoteUserId: "",
+          remoteEmail: "",
+          remoteProvider: ""
+        };
+        list.push(newAcct);
+        saveAccounts(list);
+        closeAccountForm();
+        performSwitchAccount(newAcct.id, true);
+        showHubToast(`Đã tạo & chuyển sang tài khoản ${newAcct.avatar} ${newAcct.name}!`);
+      }
+    }
+
+    async function confirmDeleteAccount(accountId) {
+      const list = getAccounts();
+      if (list.length <= 1) {
+        showHubToast("Cần giữ lại ít nhất 1 tài khoản.");
+        return;
+      }
+      const acct = list.find(a => a.id === accountId);
+      if (!acct) return;
+      if (acct.pinHash) {
+        const ok = await verifyAccountPin(acct, `Nhập mã PIN để xác nhận xóa "${acct.name}".`);
+        if (!ok) return;
+      }
+      const stats = getAccountStats(acct.id);
+      const ok = await openConfirmModal(
+        "🗑️ Xóa tài khoản",
+        `Xóa tài khoản "${acct.name}" (${stats.a2Days}/60 ngày A2, ${stats.a1Nights}/30 đêm A1)? Dữ liệu trên thiết bị này sẽ mất vĩnh viễn.`,
+        "Xóa tài khoản"
+      );
+      if (!ok) return;
+
+      removeKey(getA2Key(acct.id));
+      removeKey(getA1Key(acct.id));
+      const remaining = list.filter(a => a.id !== acct.id);
+      saveAccounts(remaining);
+      if (getActiveAccountId() === acct.id) {
+        performSwitchAccount(remaining[0].id, true);
+      } else {
+        refreshAllUI();
+      }
+      showHubToast(`Đã xóa tài khoản "${acct.name}".`);
+    }
+
+    function switchAccountTab(tabName) {
+      document.querySelectorAll(".acct-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-acct-tab") === tabName);
+      });
+      document.querySelectorAll(".acct-pane").forEach(pane => {
+        pane.classList.toggle("active", pane.id === `acct-pane-${tabName}`);
+      });
+      if (tabName === "profiles") renderProfilesTab();
+      if (tabName === "board") renderLeaderboardTab();
+      if (tabName === "online") renderOnlineTab();
+    }
+
+    function openAccountModal(tab = "profiles") {
+      closeAccountForm();
+      switchAccountTab(tab);
+      document.getElementById("account-modal").classList.add("open");
+    }
+
+    function closeAccountModal() {
+      document.getElementById("account-modal").classList.remove("open");
+    }
+
+    function refreshAllUI() {
+      renderNavAccount();
+      refreshStats();
+      if (document.getElementById("account-modal").classList.contains("open")) {
+        renderProfilesTab();
+        renderLeaderboardTab();
+        renderOnlineTab();
+      }
+    }
+
+    // =========================================================================
+    // ONLINE CONFIG SAVE & SHAREABLE INVITE LINK
+    // =========================================================================
+    function saveOnlineConfigFromUI() {
+      const provider = document.getElementById("online-provider-select").value;
+      const errEl = document.getElementById("cfg-error");
+      errEl.textContent = "";
+      const prev = getOnlineCfg();
+
+      if (provider === "none") {
+        saveOnlineCfg(Object.assign(prev, { provider: "none", session: null }));
+        renderOnlineTab();
+        showHubToast("Đã tắt kết nối Server Online.");
+        return;
+      }
+      if (provider === "supabase") {
+        const supabaseUrl = normalizeSupabaseUrl(document.getElementById("sb-url-input").value);
+        const supabaseAnonKey = (document.getElementById("sb-key-input").value || "").trim();
+        if (!supabaseUrl || !supabaseAnonKey) {
+          errEl.textContent = "Cần nhập đủ Supabase Project URL và Anon Public Key.";
+          return;
+        }
+        saveOnlineCfg(Object.assign(prev, { provider: "supabase", supabaseUrl, supabaseAnonKey }));
+        renderOnlineTab();
+        showHubToast("Đã lưu cấu hình Supabase! Bạn có thể đăng ký/đăng nhập ngay.");
+        return;
+      }
+      if (provider === "firebase") {
+        const firebaseApiKey = (document.getElementById("fb-key-input").value || "").trim();
+        const firebaseProjectId = (document.getElementById("fb-project-input").value || "").trim();
+        if (!firebaseApiKey || !firebaseProjectId) {
+          errEl.textContent = "Cần nhập đủ Firebase Web API Key và Project ID.";
+          return;
+        }
+        saveOnlineCfg(Object.assign(prev, { provider: "firebase", firebaseApiKey, firebaseProjectId }));
+        renderOnlineTab();
+        showHubToast("Đã lưu cấu hình Firebase! Bạn có thể đăng ký/đăng nhập ngay.");
+      }
+    }
+
+    async function copyInviteWithConfig() {
+      const cfg = getOnlineCfg();
+      if (!isOnlineConfigured(cfg)) {
+        showHubToast("Hãy lưu cấu hình Supabase hoặc Firebase trước.");
+        return;
+      }
+      const publicCfg = cfg.provider === "supabase"
+        ? { p: "supabase", u: cfg.supabaseUrl, k: cfg.supabaseAnonKey }
+        : { p: "firebase", k: cfg.firebaseApiKey, i: cfg.firebaseProjectId };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(publicCfg))))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const base = window.location.origin + window.location.pathname;
+      const inviteUrl = `${base}#${activeCourse || "a2"}&cfg=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        showHubToast("Đã sao chép link mời kèm cấu hình Online!");
+      } catch (e) {
+        showHubToast("Không sao chép tự động được — kiểm tra quyền clipboard.");
+      }
+    }
+
+    function parseInviteConfigFromHash() {
+      const rawHash = window.location.hash || "";
+      const match = rawHash.match(/cfg=([A-Za-z0-9_-]+)/);
+      if (!match) return null;
+      try {
+        let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const json = decodeURIComponent(escape(atob(b64)));
+        const obj = JSON.parse(json);
+        if (obj.p === "supabase" && obj.u && obj.k) {
+          return { provider: "supabase", supabaseUrl: normalizeSupabaseUrl(obj.u), supabaseAnonKey: String(obj.k) };
+        }
+        if (obj.p === "firebase" && obj.k && obj.i) {
+          return { provider: "firebase", firebaseApiKey: String(obj.k), firebaseProjectId: String(obj.i) };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // =========================================================================
+    // COURSE SWITCHER & DATA MODAL
+    // =========================================================================
     function switchCourse(course, savePref = true) {
       if (course !== "a1" && course !== "a2") course = "a2";
       activeCourse = course;
@@ -790,13 +2991,11 @@
 
       btnA2.classList.toggle("active-a2", course === "a2");
       btnA2.setAttribute("aria-selected", String(course === "a2"));
-
       btnA1.classList.toggle("active-a1", course === "a1");
       btnA1.setAttribute("aria-selected", String(course === "a1"));
 
       const targetFrame = course === "a2" ? frameA2 : frameA1;
       const otherFrame = course === "a2" ? frameA1 : frameA2;
-
       otherFrame.classList.remove("visible");
       targetFrame.classList.add("visible");
 
@@ -830,7 +3029,7 @@
 
     function openDataModal() {
       refreshStats();
-      const cfg = getCloudCfg();
+      const cfg = getActiveGistCfg();
       document.getElementById("gist-token-input").value = cfg.token || "";
       document.getElementById("gist-id-input").value = cfg.gistId || "";
       document.getElementById("cloud-autosync-check").checked = cfg.autoSync !== false;
@@ -842,236 +3041,187 @@
       document.getElementById("data-modal").classList.remove("open");
     }
 
-    function buildBackupPayload() {
-      return {
-        app: "hoc-tieng-duc-a1-a2",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        activeCourse: activeCourse || "a2",
-        data: {
-          [KEY_A2]: readJson(KEY_A2),
-          [KEY_A1]: readJson(KEY_A1)
-        }
-      };
-    }
-
-    function applyBackupObject(parsed, silent = false) {
-      if (!parsed || typeof parsed !== "object" || !parsed.data) {
-        throw new Error("Dữ liệu sao lưu không hợp lệ.");
-      }
-      if (parsed.data[KEY_A2]) {
-        localStorage.setItem(KEY_A2, JSON.stringify(parsed.data[KEY_A2]));
-      }
-      if (parsed.data[KEY_A1]) {
-        localStorage.setItem(KEY_A1, JSON.stringify(parsed.data[KEY_A1]));
-      }
-      ["frame-a2", "frame-a1"].forEach(id => {
-        const f = document.getElementById(id);
-        try {
-          if (f && f.contentWindow) {
-            f.contentWindow.postMessage({ type: "reload-state" }, "*");
-          }
-        } catch (e) {}
-      });
-      refreshStats();
-      if (!silent) {
-        showHubToast("Đã khôi phục dữ liệu A1 & A2 thành công!");
-      }
-    }
-
-    async function pushToCloud(silent = false) {
-      if (isSyncing) return;
-      const cfg = silent ? getCloudCfg() : saveCloudCfgFromInputs();
-      if (!cfg.token) {
-        if (!silent) showHubToast("Hãy dán GitHub Token trước khi đẩy lên Cloud.");
-        return;
-      }
-
-      isSyncing = true;
-      const pushBtn = document.getElementById("btn-cloud-push");
-      if (!silent && pushBtn) pushBtn.disabled = true;
-
-      try {
-        const content = JSON.stringify(buildBackupPayload(), null, 2);
-        const body = {
-          description: "Sao lưu tiến độ Học Tiếng Đức A1 & A2",
-          public: false,
-          files: { [GIST_FILENAME]: { content } }
-        };
-
-        const isUpdate = Boolean(cfg.gistId);
-        const url = isUpdate
-          ? `https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`
-          : "https://api.github.com/gists";
-
-        const res = await fetch(url, {
-          method: isUpdate ? "PATCH" : "POST",
-          headers: {
-            "Authorization": `Bearer ${cfg.token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(body)
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const json = await res.json();
-        const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-        const updated = Object.assign(cfg, { gistId: json.id || cfg.gistId, lastSync: nowStr });
-        writeJson(KEY_CLOUD, updated);
-        const idInput = document.getElementById("gist-id-input");
-        if (idInput) idInput.value = updated.gistId;
-        updateCloudIndicator();
-        if (!silent) showHubToast(`Đã lưu lên Cloud lúc ${nowStr}!`);
-      } catch (err) {
-        if (!silent) showHubToast("Lỗi đẩy lên Cloud — kiểm tra lại Token (quyền gist) hoặc Gist ID.");
-      } finally {
-        isSyncing = false;
-        if (pushBtn) pushBtn.disabled = false;
-      }
-    }
-
-    async function pullFromCloud(silent = false) {
-      if (isSyncing) return;
-      const cfg = silent ? getCloudCfg() : saveCloudCfgFromInputs();
-      if (!cfg.token || !cfg.gistId) {
-        if (!silent) showHubToast("Cần nhập đủ GitHub Token và Gist ID để tải về.");
-        return;
-      }
-
-      isSyncing = true;
-      const pullBtn = document.getElementById("btn-cloud-pull");
-      if (!silent && pullBtn) pullBtn.disabled = true;
-
-      try {
-        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
-          headers: {
-            "Authorization": `Bearer ${cfg.token}`,
-            "Accept": "application/vnd.github+json"
-          }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const file = json.files && json.files[GIST_FILENAME];
-        if (!file || !file.content) throw new Error("Không tìm thấy file sao lưu trong Gist.");
-        const parsed = JSON.parse(file.content);
-        applyBackupObject(parsed, silent);
-        const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-        writeJson(KEY_CLOUD, Object.assign(cfg, { lastSync: nowStr }));
-        updateCloudIndicator();
-        if (!silent) showHubToast(`Đã tải dữ liệu từ Cloud (${nowStr})!`);
-      } catch (err) {
-        if (!silent) showHubToast("Không tải được từ Cloud — kiểm tra lại Token và Gist ID.");
-      } finally {
-        isSyncing = false;
-        if (pullBtn) pullBtn.disabled = false;
-      }
-    }
-
-    function scheduleAutoSync() {
-      const cfg = getCloudCfg();
-      if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
-      clearTimeout(autoSyncTimer);
-      autoSyncTimer = setTimeout(() => {
-        pushToCloud(true);
-      }, 3000);
-    }
-
-    function exportBackupFile() {
-      const payload = buildBackupPayload();
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const d = new Date().toISOString().slice(0, 10);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `hoc-tieng-duc-a1-a2-backup-${d}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showHubToast("Đã tải file sao lưu A1 & A2!");
-    }
-
-    async function copyBackupToClipboard() {
-      try {
-        const text = JSON.stringify(buildBackupPayload());
-        await navigator.clipboard.writeText(text);
-        showHubToast("Đã sao chép mã sao lưu vào bộ nhớ tạm!");
-      } catch (e) {
-        showHubToast("Không thể sao chép tự động — hãy dùng nút Tải file .json.");
-      }
-    }
-
-    function importBackupFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ""));
-          applyBackupObject(parsed, false);
-          closeDataModal();
-        } catch (err) {
-          showHubToast("File không đúng định dạng sao lưu JSON.");
-        } finally {
-          event.target.value = "";
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // Bind UI controls reliably on mobile & desktop
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
     document.getElementById("btn-a2").addEventListener("click", () => switchCourse("a2", true));
     document.getElementById("btn-a1").addEventListener("click", () => switchCourse("a1", true));
+
+    // Account modal bindings
+    document.getElementById("btn-account-modal").addEventListener("click", () => openAccountModal("profiles"));
+    document.getElementById("btn-close-account-modal").addEventListener("click", closeAccountModal);
+    document.getElementById("account-modal").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) closeAccountModal();
+    });
+    document.querySelectorAll(".acct-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchAccountTab(btn.getAttribute("data-acct-tab")));
+    });
+    document.getElementById("btn-open-create-acct").addEventListener("click", openCreateAccountForm);
+    document.getElementById("btn-cancel-acct-form").addEventListener("click", closeAccountForm);
+    document.getElementById("btn-cancel-acct-form-2").addEventListener("click", closeAccountForm);
+    document.getElementById("btn-save-acct-form").addEventListener("click", saveAccountForm);
+    document.getElementById("btn-share-site-link").addEventListener("click", async () => {
+      const shareUrl = window.location.origin + window.location.pathname;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showHubToast("Đã sao chép đường dẫn học để gửi cho bạn bè!");
+      } catch (e) {
+        showHubToast(shareUrl);
+      }
+    });
+
+    // Online tab bindings
+    document.getElementById("btn-auth-mode-login").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("btn-auth-mode-register").addEventListener("click", () => setAuthMode("register"));
+    document.getElementById("btn-auth-submit").addEventListener("click", handleOnlineAuthSubmit);
+    document.getElementById("auth-pass-input").addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") handleOnlineAuthSubmit();
+    });
+    document.getElementById("btn-online-push").addEventListener("click", () => pushToOnline(false));
+    document.getElementById("btn-online-pull").addEventListener("click", () => pullFromOnline(false));
+    document.getElementById("btn-online-logout").addEventListener("click", logoutOnline);
+    document.getElementById("online-autosync-check").addEventListener("change", (ev) => {
+      saveOnlineCfg(Object.assign(getOnlineCfg(), { autoSync: Boolean(ev.target.checked) }));
+    });
+    document.getElementById("online-provider-select").addEventListener("change", (ev) => {
+      toggleProviderFields(ev.target.value);
+    });
+    document.getElementById("btn-save-online-cfg").addEventListener("click", saveOnlineConfigFromUI);
+    document.getElementById("btn-copy-invite-cfg").addEventListener("click", copyInviteWithConfig);
+    document.getElementById("btn-copy-sb-sql").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SUPABASE_SQL);
+        showHubToast("Đã sao chép SQL tạo bảng Supabase!");
+      } catch (e) {
+        showHubToast("Không sao chép tự động được — hãy bôi đen và copy thủ công.");
+      }
+    });
+    document.getElementById("btn-copy-fb-rules").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(FIREBASE_RULES);
+        showHubToast("Đã sao chép Firestore Rules!");
+      } catch (e) {
+        showHubToast("Không sao chép tự động được — hãy bôi đen và copy thủ công.");
+      }
+    });
+
+    // Invite banner bindings
+    document.getElementById("btn-invite-accept").addEventListener("click", () => {
+      if (!pendingInviteCfg) return;
+      saveOnlineCfg(Object.assign(getOnlineCfg(), pendingInviteCfg, { session: null }));
+      pendingInviteCfg = null;
+      document.getElementById("invite-banner").classList.remove("show");
+      history.replaceState(null, "", `#${activeCourse || "a2"}`);
+      openAccountModal("online");
+      showHubToast("Đã bật đăng nhập Online! Hãy đăng ký hoặc đăng nhập.");
+    });
+    document.getElementById("btn-invite-dismiss").addEventListener("click", () => {
+      pendingInviteCfg = null;
+      document.getElementById("invite-banner").classList.remove("show");
+      history.replaceState(null, "", `#${activeCourse || "a2"}`);
+    });
+
+    // Data modal bindings
     document.getElementById("btn-data-modal").addEventListener("click", openDataModal);
     document.getElementById("btn-close-modal").addEventListener("click", closeDataModal);
     document.getElementById("data-modal").addEventListener("click", (ev) => {
       if (ev.target === ev.currentTarget) closeDataModal();
     });
-    document.getElementById("btn-cloud-push").addEventListener("click", () => pushToCloud(false));
-    document.getElementById("btn-cloud-pull").addEventListener("click", () => pullFromCloud(false));
-    document.getElementById("btn-export-file").addEventListener("click", exportBackupFile);
+    document.getElementById("btn-cloud-push").addEventListener("click", () => pushToGist(false));
+    document.getElementById("btn-cloud-pull").addEventListener("click", () => pullFromGist(false));
+    document.getElementById("btn-export-file").addEventListener("click", exportSingleAccountFile);
+    document.getElementById("btn-export-all").addEventListener("click", exportAllAccountsFile);
     document.getElementById("btn-import-file").addEventListener("click", () => {
       document.getElementById("import-file-input").click();
     });
     document.getElementById("import-file-input").addEventListener("change", importBackupFile);
     document.getElementById("btn-copy-backup").addEventListener("click", copyBackupToClipboard);
-    document.getElementById("cloud-autosync-check").addEventListener("change", saveCloudCfgFromInputs);
+    document.getElementById("cloud-autosync-check").addEventListener("change", saveGistCfgFromInputs);
+
+    // PIN modal bindings
+    document.getElementById("btn-close-pin-modal").addEventListener("click", () => closePinPrompt(null));
+    document.getElementById("btn-pin-cancel").addEventListener("click", () => closePinPrompt(null));
+    document.getElementById("btn-pin-confirm").addEventListener("click", () => {
+      const val = (document.getElementById("pin-prompt-input").value || "").trim();
+      if (!/^\d{4}$/.test(val)) {
+        document.getElementById("pin-modal-error").textContent = "Mã PIN gồm 4 chữ số.";
+        const inp = document.getElementById("pin-prompt-input");
+        inp.classList.remove("shake");
+        void inp.offsetWidth;
+        inp.classList.add("shake");
+        return;
+      }
+      closePinPrompt(val);
+    });
+    document.getElementById("pin-prompt-input").addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") document.getElementById("btn-pin-confirm").click();
+    });
+
+    // Confirm modal bindings
+    document.getElementById("btn-close-confirm-modal").addEventListener("click", () => closeConfirmModal(false));
+    document.getElementById("btn-confirm-cancel").addEventListener("click", () => closeConfirmModal(false));
+    document.getElementById("btn-confirm-ok").addEventListener("click", () => closeConfirmModal(true));
+
+    // Close top modal with Escape key
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      if (document.getElementById("pin-modal").classList.contains("open")) closePinPrompt(null);
+      else if (document.getElementById("confirm-modal").classList.contains("open")) closeConfirmModal(false);
+      else if (document.getElementById("account-modal").classList.contains("open")) closeAccountModal();
+      else if (document.getElementById("data-modal").classList.contains("open")) closeDataModal();
+    });
 
     // Listen for live progress updates from child iframes & other tabs
     window.addEventListener("message", (ev) => {
       if (ev.data && ev.data.type === "study-state-updated") {
         refreshStats();
-        scheduleAutoSync();
+        scheduleGistAutoSync();
+        scheduleOnlineAutoSync();
       }
     });
-    window.addEventListener("storage", refreshStats);
+    window.addEventListener("storage", refreshAllUI);
 
     window.addEventListener("hashchange", () => {
-      const h = window.location.hash.replace("#", "").toLowerCase();
+      const h = window.location.hash.replace("#", "").split("&")[0].toLowerCase();
       if ((h === "a1" || h === "a2") && h !== activeCourse) {
         switchCourse(h, true);
       }
     });
 
-    // Initial course selection: URL hash -> saved preference -> time of day
+    // =========================================================================
+    // INIT
+    // =========================================================================
     (function init() {
-      const hash = window.location.hash.replace("#", "").toLowerCase();
+      document.getElementById("sb-sql-snippet").textContent = SUPABASE_SQL;
+      document.getElementById("fb-rules-snippet").textContent = FIREBASE_RULES;
+      ensureAccountsInitialized();
+
+      const rawHash = window.location.hash.replace("#", "");
+      const hashCourse = rawHash.split("&")[0].toLowerCase();
       let saved = null;
       try { saved = localStorage.getItem(KEY_HUB); } catch (e) {}
 
       let initial = "a2";
-      if (hash === "a1" || hash === "a2") {
-        initial = hash;
+      if (hashCourse === "a1" || hashCourse === "a2") {
+        initial = hashCourse;
       } else if (saved === "a1" || saved === "a2") {
         initial = saved;
       } else {
         const hour = new Date().getHours();
         initial = (hour >= 21 || hour < 5) ? "a1" : "a2";
       }
-      updateCloudIndicator();
+
+      // Detect optional invite link carrying public Supabase/Firebase config
+      const invite = parseInviteConfigFromHash();
+      if (invite) {
+        pendingInviteCfg = invite;
+        document.getElementById("invite-banner-text").textContent =
+          `🔗 Link mời có sẵn cấu hình ${invite.provider === "supabase" ? "Supabase" : "Firebase"}. Bật đăng nhập Online để đồng bộ đa thiết bị?`;
+        document.getElementById("invite-banner").classList.add("show");
+      }
+
+      renderNavAccount();
+      renderPickers();
       switchCourse(initial, false);
     })();
   </script>

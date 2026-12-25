@@ -5968,6 +5968,22 @@
     // 4. APPLICATION STATE & SAFE PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = "netzwerk_neu_a2_state_v1";
+    const ACTIVE_ACCOUNT_KEY = "german_hub_active_account_v1";
+    let currentAccountId = null;
+
+    function resolveActiveAccountId() {
+      if (currentAccountId) return currentAccountId;
+      try {
+        const saved = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return "default";
+    }
+
+    function getStorageKey() {
+      const id = resolveActiveAccountId();
+      return (!id || id === "default") ? STORAGE_KEY : `${STORAGE_KEY}__acct_${id}`;
+    }
 
     const DAY_CURRICULUM_MAP = {
       "w1-d1": { chapterId: 1, vocabPart: 1, reviewChapters: [] },
@@ -6193,7 +6209,7 @@
       };
       let merged = defaults;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(getStorageKey());
         if (raw) {
           const parsed = JSON.parse(raw);
           merged = Object.assign(defaults, parsed);
@@ -6241,14 +6257,14 @@
       try {
         if (window.self !== window.top) {
           const m = typeof computeMetrics === "function" ? computeMetrics() : null;
-          window.parent.postMessage({ type: "study-state-updated", app: "a2", metrics: m }, "*");
+          window.parent.postMessage({ type: "study-state-updated", app: "a2", accountId: resolveActiveAccountId(), metrics: m }, "*");
         }
       } catch (e) {}
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(getStorageKey(), JSON.stringify(state));
       } catch (e) { /* ignore storage restrictions */ }
       notifyParentState();
     }
@@ -12545,7 +12561,7 @@
         document.getElementById("reset-modal").classList.add("hidden");
       });
       document.getElementById("confirm-reset-btn").addEventListener("click", () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        try { localStorage.removeItem(getStorageKey()); } catch (e) {}
         state = loadState();
         document.getElementById("reset-modal").classList.add("hidden");
         renderApp();
@@ -12554,6 +12570,11 @@
       });
       window.addEventListener("message", (ev) => {
         if (ev.data && ev.data.type === "reload-state") {
+          if (typeof ev.data.accountId === "string" && ev.data.accountId.trim()) {
+            currentAccountId = ev.data.accountId.trim();
+          } else {
+            currentAccountId = null;
+          }
           state = loadState();
           renderApp();
           notifyParentState();
