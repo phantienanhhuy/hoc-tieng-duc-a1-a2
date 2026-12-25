@@ -1779,6 +1779,34 @@
       `;
     }
 
+    function insertGermanChar(targetId, ch) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const start = typeof el.selectionStart === "number" ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === "number" ? el.selectionEnd : el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      const pos = start + ch.length;
+      try {
+        el.focus();
+        el.setSelectionRange(pos, pos);
+      } catch (e) {}
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function renderDeCharBar(targetId, isDark = true) {
+      const chars = ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü", "„", "“"];
+      const btnCls = isDark
+        ? "min-w-[30px] h-7 px-2 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-slate-100 text-xs font-extrabold transition active:scale-95"
+        : "min-w-[30px] h-7 px-2 rounded-lg bg-white hover:bg-blue-900 hover:text-white border border-slate-300 text-slate-800 text-xs font-extrabold transition active:scale-95";
+      return `
+        <div class="flex flex-wrap items-center gap-1" aria-label="Bàn phím ký tự đặc biệt tiếng Đức">
+          <span class="text-[10px] font-bold ${isDark ? 'text-slate-400' : 'text-slate-500'} mr-1">Chèn nhanh:</span>
+          ${chars.map(ch => `<button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('${targetId}', '${ch}')" class="${btnCls}" title="Chèn ${ch}">${ch}</button>`).join("")}
+          <span class="text-[10px] ${isDark ? 'text-slate-500' : 'text-slate-400'} ml-1 hidden sm:inline">(hoặc gõ ae/oe/ue/ss)</span>
+        </div>
+      `;
+    }
+
     // =========================================================================
     // DICTATION (CHÉP CHÍNH TẢ) MODULE — A1 HÖREN
     // =========================================================================
@@ -2101,7 +2129,8 @@
                     </div>
                   </div>
                   <div id="a1-dict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHint(sent))}</div>
-                  <textarea rows="2"
+                  ${renderDeCharBar(`a1-dict-input-${task.id}-${idx}`, true)}
+                  <textarea id="a1-dict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA1DictDraft('${task.id}', ${idx}, this.value)"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1DictSentence('${task.id}', ${idx}); }"
@@ -2431,7 +2460,8 @@
                     </div>
                   </div>
                   <div id="a1-ldict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHint(sent))}</div>
-                  <textarea rows="2"
+                  ${renderDeCharBar(`a1-ldict-input-${task.id}-${idx}`, true)}
+                  <textarea id="a1-ldict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA1LesenDictDraft('${task.id}', ${idx}, this.value)"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA1LesenDictSentence('${task.id}', ${idx}); }"
@@ -2872,6 +2902,7 @@
                 <span class="text-xs font-bold text-slate-300">Bài viết của bạn:</span>
                 <span id="a1-wc-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${words >= 25 && words <= 45 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${words} từ (Mục tiêu: ~30 từ)</span>
               </div>
+              <div class="mb-2">${renderDeCharBar("a1-writing-box", true)}</div>
               <textarea id="a1-writing-box" rows="6" oninput="updateWDraft('${p.id}', this.value)" placeholder="Viết thư tiếng Đức tại đây (nhớ Anrede mở đầu & Grußformel kết thư)..."
                 class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 text-sm text-white outline-none leading-relaxed">${draft}</textarea>
             </div>

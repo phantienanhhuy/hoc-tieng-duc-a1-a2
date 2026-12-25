@@ -9185,6 +9185,32 @@
       }).join("");
     }
 
+    function insertGermanChar(targetId, ch) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const start = typeof el.selectionStart === "number" ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === "number" ? el.selectionEnd : el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      const pos = start + ch.length;
+      try {
+        el.focus();
+        el.setSelectionRange(pos, pos);
+      } catch (e) {}
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function renderDeCharBar(targetId) {
+      const chars = ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü", "„", "“"];
+      const btnCls = "min-w-[30px] h-7 px-2 rounded-lg bg-white hover:bg-blue-900 hover:text-white border border-slate-300 text-slate-800 text-xs font-extrabold transition active:scale-95";
+      return `
+        <div class="flex flex-wrap items-center gap-1" aria-label="Bàn phím ký tự đặc biệt tiếng Đức">
+          <span class="text-[10px] font-bold text-slate-500 mr-1">Chèn nhanh:</span>
+          ${chars.map(ch => `<button type="button" onmousedown="event.preventDefault()" onclick="insertGermanChar('${targetId}', '${ch}')" class="${btnCls}" title="Chèn ${ch}">${ch}</button>`).join("")}
+          <span class="text-[10px] text-slate-400 ml-1 hidden sm:inline">(hoặc gõ ae/oe/ue/ss)</span>
+        </div>
+      `;
+    }
+
     // =========================================================================
     // DICTATION (CHÉP CHÍNH TẢ) MODULE — A2 HÖREN
     // =========================================================================
@@ -9494,7 +9520,8 @@
                     </div>
                   </div>
                   <div id="a2-dict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-blue-900 bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHintA2(sent))}</div>
-                  <textarea rows="2"
+                  ${renderDeCharBar(`a2-dict-input-${task.id}-${idx}`)}
+                  <textarea id="a2-dict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA2DictDraft('${task.id}', ${idx}, this.value)"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA2DictSentence('${task.id}', ${idx}); }"
@@ -9832,7 +9859,8 @@
                     </div>
                   </div>
                   <div id="a2-ldict-hint-${task.id}-${idx}" class="${showHint ? '' : 'hidden'} text-[11px] font-mono text-blue-900 bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5">Gợi ý: ${escHtmlText(buildDictHintA2(sent))}</div>
-                  <textarea rows="2"
+                  ${renderDeCharBar(`a2-ldict-input-${task.id}-${idx}`)}
+                  <textarea id="a2-ldict-input-${task.id}-${idx}" rows="2"
                     placeholder="Gõ lại câu ${idx + 1} bằng tiếng Đức tại đây..."
                     oninput="updateA2LesenDictDraft('${task.id}', ${idx}, this.value)"
                     onkeydown="if(event.ctrlKey && event.key==='Enter'){ event.preventDefault(); gradeA2LesenDictSentence('${task.id}', ${idx}); }"
@@ -10493,6 +10521,7 @@
                   ${words} từ (Chuẩn: ${p.minWords}–${p.maxWords} từ)
                 </span>
               </div>
+              <div class="mb-2">${renderDeCharBar("writing-area")}</div>
               <textarea id="writing-area" rows="7" oninput="updateWritingDraft('${p.id}', this.value)"
                 placeholder="Viết bài bằng tiếng Đức tại đây (nhớ lời chào mở đầu Anrede và kết thư Grußformel)..."
                 class="w-full p-4 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm leading-relaxed">${draft}</textarea>
